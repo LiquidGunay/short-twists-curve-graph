@@ -1,0 +1,125 @@
+"""Trace the marked 14-strand gluing and check every possible five-step shortcut.
+
+Run with Python 3.9+ and no dependencies. --branches prints one row per
+first move. Face counts below use both the cut and the uncut surface.
+"""
+import argparse
+from collections import Counter, defaultdict
+from functools import lru_cache
+from pathlib import Path
+import subprocess
+
+import verify_distance_six as curves
+
+
+UPPER = (0, 12, 14, 16, 18, 25, 23, 21, 1, 2, 4, 11, 9, 7)
+LOWER = (3, 5, 27, 24, 22, 20, 13, 15, 17, 19, 26, 10, 8, 6)
+
+
+def trace_seed():
+    glue, label = {}, {}
+    for j, u in enumerate(UPPER):
+        v = LOWER[(j - 1) % 14]
+        glue[u], glue[v] = v, u
+        label[u], label[v] = j+1, -j-1
+    ends, word = [], []
+    p = UPPER[0]
+    while p not in ends:
+        ends.append(p)
+        word.append(label[p])
+        p = glue[p ^ 1]
+    assert p == UPPER[0] and len(word) == 14
+    assert tuple(word) == curves.FOURTEEN_CROSSINGS
+    return tuple(word), tuple(ends)
+
+
+@lru_cache(maxsize=8192)
+def face_check(word):
+    assert word
+    lengths = tuple(curves.ribbon_face_lengths(word))
+    assert lengths == tuple(sorted(2*len(f) for f in curves.cut_faces(word)))
+    return len(word), len(lengths)
+
+
+def moves(word, budget):
+    mate, strips = curves.triangulate(curves.cut_faces(word))
+    representatives = [d for d, other in enumerate(mate) if d < other]
+    bound = budget-2 if all(strips) else budget-1
+    for route in curves.normal_curves(mate, bound):
+        hits = Counter(min(d, mate[d]) for d, _, _ in route)
+        weights = tuple(hits[d] for d in representatives)
+        yield weights, curves.neighbour_pair(route, strips)
+
+
+def check_fills(word):
+    n, f = face_check(word)
+    if f != n-2:
+        raise ValueError(f"Nonfilling diagram with {n} crossings and {f} boundary circles")
+    return n
+
+
+def run(show_branches=False, checker=None, atlas=None):
+    seed, ends = trace_seed()
+    print("Successive departure ends:", *ends)
+    print("Signed seed:", *seed)
+    print("Seed face lengths:", dict(Counter(curves.ribbon_face_lengths(seed))))
+    print("Seed first-neighbor weights, intersections, boundary cycles:")
+    for weights, child in moves(seed, 3):
+        check_fills(child)
+        print(" ", "".join(map(str, weights)), *face_check(child))
+    path = seed
+    for weights, budget in [((0,0,0,1,1,0),4), ((0,0,0,1,1,1),3)]:
+        path = dict(moves(path, budget))[weights]
+        print("Seed positive path:", weights, "gives", path)
+    assert len(path) == 1 and face_check(path) == (1, 1)
+
+    twisted = curves.twist_diagram(seed, 1)
+    print("Twisted face lengths:", dict(Counter(curves.ribbon_face_lengths(twisted))))
+    assert len(twisted) == 196 and check_fills(twisted)
+    summary = defaultdict(Counter)
+    terminal_sizes = Counter()
+    first_branch = True
+    for root, child in moves(twisted, 5):
+        check_fills(child)
+        middle, leaves = 0, 0
+        for second, grandchild in moves(child, 4):
+            check_fills(grandchild)
+            middle += 1
+            for third, terminal in moves(grandchild, 3):
+                n = check_fills(terminal)
+                leaves += 1
+                terminal_sizes[n] += 1
+                if first_branch:
+                    print("First five-step branch (weights then N,f):")
+                    for w, pair in [(root,child), (second,grandchild), (third,terminal)]:
+                        print(" ", w, face_check(pair))
+                    print(" Terminal signed word:", terminal)
+                    first_branch = False
+        summary[sum(root)].update(first=1, second=middle, terminal=leaves)
+        if show_branches:
+            print("Branch:", root, len(child), middle, leaves)
+    print("Sum of first weights | first moves | second moves | filling terminals")
+    for s, row in sorted(summary.items()):
+        print(s, row["first"], row["second"], row["terminal"])
+    total = sum(summary.values(), Counter())
+    assert (total["first"],total["second"],total["terminal"]) == (80,2336,14016)
+    print("Total:", total["first"], total["second"], total["terminal"])
+    print("Terminal intersection range:", min(terminal_sizes), max(terminal_sizes))
+    if checker:
+        result = subprocess.run([str(checker.resolve()), str(atlas.resolve()), "uniform", "5"],
+                                input=" ".join(map(str, twisted)), text=True, capture_output=True, check=True)
+        print("Larger uniform coordinate bounds:")
+        print(result.stdout, end="")
+        if "within 5 0" not in result.stdout.splitlines():
+            raise RuntimeError("uniform search found a shortcut")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--branches", action="store_true")
+    parser.add_argument("--checker", type=Path, help="also run the compiled discovery.cpp at uniform bounds")
+    parser.add_argument("--atlas", type=Path, help="atlas generated by computations/minimum/atlas.py")
+    args = parser.parse_args()
+    if bool(args.checker) != bool(args.atlas):
+        parser.error("provide both --checker and --atlas for the uniform shortcut audit")
+    run(args.branches, args.checker, args.atlas)

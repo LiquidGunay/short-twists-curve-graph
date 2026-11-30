@@ -1,0 +1,13 @@
+4563 labeled pairings have two ideal vertices. Checked all 1944 orientation-preserving triangle relabelings.
+Chart 0: balance (0, 1, 1, 1, 1, 1), minimal masks [()]
+Chart 1: balance (1, 1, 1, -1, -1, -1), minimal masks [(0, 1), (0, 2), (1, 2), (3, 4), (3, 5), (4, 5)]
+Chart 2: balance (0, 0, 1, -1, 0, 0), minimal masks [(0, 1), (0, 2, 3, 4), (0, 2, 3, 5), (1, 2, 3, 4), (1, 2, 3, 5), (4, 5)]
+Chart 3: balance (1, 1, 1, 1, 0, 0), minimal masks [()]
+Chart 4: balance (0, -1, 0, 0, -1, 0), minimal masks [(0, 2), (0, 3), (0, 5), (2, 3), (2, 5), (3, 5)]
+Chart 5: balance (1, 0, 0, 1, 1, 0), minimal masks [(1,), (2,), (5,)]
+Census 264..300: {'widths': 3764888, 'shifts': 1107330450, 'connected': 275458418}
+Example: (100, 102, 25, 25, 100, 102) shift 205 intersections 454 faces {4: 448, 6: 4}
+Positive path (weights, new crossing count): [((0, 0, 0, 1, 1, 0), 202), ((1, 0, 1, 1, 0, 1), 47), ((1, 1, 0, 0, 0, 0), 20), ((0, 0, 0, 1, 1, 0), 5), ((1, 0, 1, 0, 0, 0), 1)] terminal (N,f): (1, 1)
+within 6 0
+calls by budget 6=1 5=192 4=14712 3=429456 2=2583544
+The displayed seven-edge path and the six-edge exclusion give exact distance seven.

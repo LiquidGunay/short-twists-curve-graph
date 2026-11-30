@@ -4,6 +4,10 @@
 
 **What changes if one curve must be a twist of the other?** Start with curves $a,b$ four moves apart. Twist $a$ once about $b$, then measure the distance from $a$ to its image. The least starting intersection number giving distance six is **14**, producing **196** endpoint crossings. Mahanta had proved that her 12-crossing example reaches distance five in one turn. The sharp small-twist results and their relation to her conjectures appear in our first paper. [Short-twist paper](paper/short-twists.pdf) · [LaTeX](paper/short-twists.tex) · [Literature and priority](paper/literature-and-priority.md)
 
+The new proof note traces all fourteen strands, proves the seed has distance four with a six-case table and constructs a six-edge path after one twist. It gives the finite shortcut exclusion and a worked terminal diagram. It also gives exact algorithms for the distance of a specified pair and for the minimum at any prescribed distance. The earliest general algorithm we verified for closed surfaces of genus at least two is Leasure's 2002 thesis, Corollary 3.2.6. [Illustrated proof note](paper/distance-questions.pdf) · [LaTeX](paper/distance-questions.tex) · [Fourteen-crossing replay](computations/explain_fourteen.py) · [Primary-source review](paper/distance-questions-sources.md)
+
+At distance seven on the double torus the current bounds are **301 to 454 crossings**. Every connected gluing in the exclusion range through 300 admits a walk of at most six moves. A separate 454-crossing example has an explicit seven-edge path and no six-edge shortcut. A weighted graph argument then gives $m_n(2)\ge301\cdot2^{n-7}$ for every $n\ge7$. The exact value of $m_7(2)$ remains undetermined. [Proof and bounds](paper/distance-questions.pdf) · [Per-size results](computations/minimum/seven-census.csv) · [Seven-edge witness and audit](computations/minimum/seven.py)
+
 [![Six moves on a double torus. A two-handled surface and the sharp 14-crossing threshold.](video/poster.jpg)](video/six-moves.mp4)
 
 [Watch the narrated film](video/six-moves.mp4) · [English captions](video/captions.vtt) · [Animation and narration source](video/)
@@ -52,6 +56,9 @@ python computations/generate_seeds.py
 python computations/certificates.py
 python computations/verify_distance_six.py --distance 7
 python computations/minimum/verify_witnesses.py --uniform-bound
+python computations/explain_fourteen.py --branches
+python computations/curve_questions.py distance --word 1,-9,-3,-11,-5,-6,-7,-8,-2,-10,-4,12,13,14
+python computations/curve_questions.py minimum 4 --through 12
 ~~~
 
 The first command checks the marked twist examples. The second enumerates the small starting intersection counts. The command with argument 7 prints twist words for any requested nonnegative distance. The final command reconstructs the 40- and 132-crossing examples and checks their exact distances with two choices of search bound. Instructions for reproducing the global minimum use a C++17 compiler and the released per-size counts. [Twist verification transcripts](computations/audit/) · [Unrestricted census](computations/minimum/)

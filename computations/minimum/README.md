@@ -27,7 +27,22 @@ Each output directory contains one transcript per intersection count and a combi
 
 The proof only needs the implication that a short path found by the program exists in the surface graph. For each connected pair the code computes the ribbon genus or follows explicit embedded circuits through parallel bands. An established threshold at a smaller target can finish the path argument early. The target being proved is disabled as an input threshold. No width-vector symmetry reduction is used in this verifier.
 
-## Reproduce the separate discovery computation
+## Distance seven
+
+The direct verifier rules out all sizes from 264 through 300, with 275,458,418 connected presentations and zero survivors. Below 264 the doubling inequality applies. An independent width sum checks the coverage of both remaining charts at every size. To verify the 454-crossing example, the endpoint audit disables all intersection thresholds, uses the BMM bounds, and counts terminal faces directly on the uncut four-valent graph. Five explicit normal moves leave one crossing. Two moves via the boundary of a one-holed torus finish the seven-edge path. [Proof, chart inequalities and coordinates](../../paper/distance-questions.pdf) · [Seven-distance ledger](seven-census.csv) · [Endpoint transcript](seven-audit.txt)
+
+~~~sh
+c++ -std=c++17 -O3 computations/minimum/certify_lower.cpp -o certify_lower
+python computations/minimum/run_census.py ./certify_lower 7 300 audit-seven --first 264 --jobs 8 --verify
+./certify_lower 7 264 264 all generic
+python computations/minimum/atlas.py atlas.txt
+c++ -std=c++17 -O3 computations/minimum/discovery.cpp -o discovery
+python computations/minimum/seven.py --checker ./discovery --atlas atlas.txt
+~~~
+
+The last command reconstructs the marked pair from the chart. It reports 2,583,544 filling terminals at budget two. Add `--word` to print all 454 signed labels. The optional `generic` argument asks the lower verifier to enumerate all six charts before filtering by their original circuit inequalities.
+
+## Reproduce the separate discovery computation at distances five and six
 
 ~~~sh
 python computations/minimum/atlas.py atlas.txt

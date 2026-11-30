@@ -238,9 +238,48 @@ void neighbor(const Chart &c, const Route &r, Word &out, vector<pair<int, int>> 
 struct Engine {
     array<int, 8> lower = {0, 0, 0, 4, 12, 24, 48, 96};
     array<Scratch, 8> work;
+    bool audit = false;
+    bool uniform = false;
+    array<uint64_t, 8> visits{};
+    Word reverseDart, rotation;
+    vector<unsigned char> dartSeen;
+
+    // Independent terminal calculation on the uncut four-valent graph.
+    bool ribbonFills(const Word &w) {
+        const int n = static_cast<int>(w.size());
+        if (n == 0) return false;
+        reverseDart.resize(4*n);
+        rotation.resize(n);
+        dartSeen.assign(4*n,0);
+        for (int j=0;j<n;++j) {
+            int v=abs(w[j])-1, u=abs(w[j+1==n ? 0 : j+1])-1;
+            int next=v+1==n ? 0 : v+1;
+            reverseDart[4*v]=4*next+2;
+            reverseDart[4*next+2]=4*v;
+            reverseDart[4*v+1]=4*u+3;
+            reverseDart[4*u+3]=4*v+1;
+            rotation[v]=w[j]>0 ? 1 : 3;
+        }
+        int faces=0;
+        for (int start=0;start<4*n;++start) {
+            if (dartSeen[start]) continue;
+            ++faces;
+            int d=start;
+            do {
+                dartSeen[d]=1;
+                int q=reverseDart[d], v=q/4;
+                d=4*v+((q+rotation[v])&3);
+            } while (d!=start);
+        }
+        return faces==n-2;
+    }
     // Low intersections imply a short path by a previously established threshold.
     // If limited=true, failure to find a short path is inconclusive.
     bool within(const Word &w, int b, bool limited = false) {
+        if (audit) {
+            ++visits[b];
+            if (b==2) return !ribbonFills(w);
+        }
         if (int(w.size()) < lower[b + 1])
             return true;
         Scratch &s = work[b];
@@ -259,7 +298,7 @@ struct Engine {
         const Shape &shape = shapes[s.chart.shape];
         if (shortCircuit(shape, s.chart.w, lower[b]))
             return true;
-        int bound = limited ? 1 : b - (s.chart.fullSupport() ? 2 : 1);
+        int bound = limited ? 1 : b - (!uniform && s.chart.fullSupport() ? 2 : 1);
         const auto &routes = shape.routes[bound];
         s.order.clear();
         for (size_t i = 0; i < routes.size(); ++i)
@@ -448,7 +487,7 @@ int main(int argc, char **argv) {
         atlas(argv[1]);
         Engine e;
         string mode = argv[2];
-        if (mode == "check") {
+        if (mode == "check" || mode == "audit" || mode == "uniform") {
             if (argc != 4)
                 throw runtime_error("expected check BUDGET and a signed permutation on stdin");
             int b = stoi(argv[3]);
@@ -464,7 +503,17 @@ int main(int argc, char **argv) {
                     throw runtime_error("not a signed permutation");
                 present[abs(v)] = true;
             }
+            if (mode!="check") {
+                e.audit=true;
+                e.uniform=mode=="uniform";
+                e.lower.fill(0);
+            }
             cout << "within " << b << " " << e.within(w, b) << endl;
+            if (e.audit) {
+                cout << "calls by budget";
+                for (int k=b;k>=2;--k) cout << " " << k << "=" << e.visits[k];
+                cout << endl;
+            }
             return 0;
         }
         if (mode != "census" || argc < 7)

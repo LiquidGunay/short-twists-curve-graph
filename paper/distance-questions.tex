@@ -1,0 +1,534 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,xcolor}
+\definecolor{pine}{RGB}{18,86,84}
+\definecolor{rust}{RGB}{156,72,45}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine]{hyperref}
+\hypersetup{pdftitle={Counting crossings and certifying distance in the curve graph}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\repo}{https://github.com/LiquidGunay/short-twists-curve-graph}
+\newtheorem{prop}{Proposition}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Counting crossings and certifying distance\\[3pt] in the curve graph\par}
+\vspace{6pt}
+{\small Research note \(\cdot\) 30 November 2026}
+\end{center}
+\begin{abstract}
+We reconstruct a fourteen-crossing pair on the closed double torus and show why
+a single Dehn twist gives vertices at distance six. We give the six cases
+proving the seed's lower bound, a geometric six-edge path after twisting,
+and a reproducible exhaustion of five-edge shortcuts. We explain an exact
+distance algorithm and a terminating algorithm for the intersection minimum
+at any prescribed distance. A weighted spine relates successive minima.
+At distance seven we give a finite exclusion range and an explicit upper
+witness. The exact value there remains open in this work.
+\end{abstract}
+
+\section{Where the fourteen crossings come from}
+Work on a closed, connected, orientable surface \(S_g\), \(g\ge2\). A vertex
+is an isotopy class of essential simple closed curves. An edge is a disjoint
+move between distinct vertices. Write \(d\) for the fewest moves and \(i\)
+for the fewest crossings of representatives. Choose \(g=2\) for the example.
+
+Cut along a curve \(a\). The second curve \(b\) becomes a collection of
+strands with ends on the two boundary circles. Start with the six arc
+families obtained by cutting Mahanta's Figure~18 and collapsing parallel arcs
+\cite{Mah,ST}. Make \(1,2,3,4,3,1\) parallel copies respectively. Give strand
+\(k\) ends \(2k,2k+1\), starting at \(k=0\). The two rows below are the ends
+in boundary order, with the second circle read in reverse so it can be glued
+to the first. They specify the construction without the original drawing.
+
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=.83cm, every node/.style={font=\small}]
+\foreach \j in {1,...,13} \draw[pine!68] (\j,.95)--(\j-1,0);
+\draw[rust,thick] (0,.95)--(-.5,.48);
+\draw[rust,thick] (13,0)--(13.5,.48);
+\foreach \j/\v in {0/0,1/12,2/14,3/16,4/18,5/25,6/23,7/21,8/1,9/2,10/4,11/11,12/9,13/7}
+ {\fill[pine] (\j,.95) circle (2pt); \node[above] at (\j,.95){\v};}
+\foreach \j/\v in {0/3,1/5,2/27,3/24,4/22,5/20,6/13,7/15,8/17,9/19,10/26,11/10,12/8,13/6}
+ {\fill[pine] (\j,0) circle (2pt); \node[below] at (\j,0){\v};}
+\end{tikzpicture}
+\end{center}
+Glue top position \(j\) to bottom position \(j-1\bmod14\). The two brown
+ends of the diagram join across its seam. Label this crossing \(j+1\).
+Starting at end 0, traverse its strand to end 1, then cross the gluing to
+end 15. Traverse that strand to 14, then cross to 5. Repeating gives the
+successive departure ends
+\[
+0,\ 15,\ 5,\ 19,\ 24,\ 22,\ 20,\ 13,\ 3,\ 17,\ 27,\ 11,\ 9,\ 7 .
+\]
+They meet all fourteen strands in one cycle, so \(b\) is one simple curve.
+Read a positive crossing on departing from the top row and a negative one
+from the bottom. The resulting signed word is
+\[
+P=(1,-9,-3,-11,-5,-6,-7,-8,-2,-10,-4,12,13,14).
+\]
+Alternatively, number crossings in order on \(a\), join consecutive entries
+of \(P\) along \(b\), and use the signs to order the four half-edges at each
+crossing. Thicken and cap the boundary cycles. There are eight squares and
+four hexagons. Thus \(V-E+F=14-28+12=-2\). The surface has genus two and
+the absence of disk bigons proves \(i(a,b)=14\).
+
+\clearpage
+\section{A path of six edges}
+We first prove \(d(a,b)=4\). A useful test for two intersecting curves
+\(x,y\) in minimal position is to count the boundary circles \(f\) of a
+regular neighborhood of their union. With \(N\) crossings the neighborhood
+has \(N\) vertices and \(2N\) edges, hence its genus is
+\[
+                     h=(2+N-f)/2.
+\]
+Indeed \(g-h=\sum_j(g_j+b_j-1)\), where the complementary components have
+genera \(g_j\) and \(b_j\) boundary circles. Each summand is nonnegative
+and vanishes exactly for a disk. Thus \(h=g\) means that every complementary
+region is a disk. Such curves \emph{fill} the surface. Otherwise an essential
+curve misses both. For an intersecting minimal pair, this decides whether
+two moves suffice.
+
+Suppose there were a path of length at most three from \(a\) to \(b\).
+The pair fills, so its length would be three. Birman--Margalit--Menasco
+(BMM) guarantee a first neighbor meeting each cut arc of \(b\) at most
+once \cite[Prop.~3.7]{BMM}. The cut surface here has four triangles and
+six original bands. In each triangle the chosen sides are either absent
+or joined in a pair. Matching the choices across the bands and retaining
+one circle gives precisely the following six rows. Edge order is the
+order of first appearance in the deterministic cut described on page~3.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+First-neighbor weights & 000110&011000&101011&101101&110011&110101\\
+\midrule
+Crossings \(N\) with \(b\)&7&5&8&9&7&8\\
+Boundary circles \(f\)&5&3&6&7&5&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every row has \(f=N-2\), hence \(h=2\). None of the six neighbors can
+reach \(b\) in two further edges. For the other inequality choose \(000110\).
+Its signed word with \(b\) is \((-2,-4,-5,-6,-7,-1,-3)\). Recompute the
+triangulation for that pair and choose \(000111\). Its word with \(b\)
+is \((1)\). Two curves meeting once have a one-holed torus neighborhood.
+Its essential boundary misses both. These two explicit moves and the
+boundary give a four-edge path \(a,u,v,w,b\). This proves the equality.
+
+Let \(T_b\) be one Dehn twist about \(b\). The curve \(w\) misses \(b\),
+so twisting fixes it. A homeomorphism preserves disjointness. Follow the
+first three edges towards \(w\) and then follow the twisted path backwards.
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=.79cm]
+\draw[pine,line width=1.1pt] (0,0)--(3,0);
+\draw[rust,line width=1.1pt] (3,0)--(6,0);
+\draw[dashed,gray] (3,0)--(3,.9);
+\foreach \i/\v in {0/a,1/u,2/v,3/w,4/T_bv,5/T_bu,6/T_ba}
+ {\fill (\i,0) circle (2pt); \node[below] at (\i,0){\(\v\)};}
+\fill[gray] (3,.9) circle (2pt); \node[right] at (3,.9){\(b\)};
+\end{tikzpicture}
+\end{center}
+This proves \(d(a,T_ba)\le6\). In a collar of \(b\) there are 14 strands
+of \(a\). Each of the 14 strands of the twisted copy crosses each original
+strand once. The twist intersection formula
+\(i(a,T_ba)=i(a,b)^2\) gives the geometric count \(196\)
+\cite[\S4]{AT}. Fourteen belongs to the seed, 196 to the distance-six
+endpoints. The next step is to rule out leaving this path and arriving sooner.
+
+\clearpage
+\section{Why five edges cannot suffice}
+For an intersecting pair put \(R_B(x,y)=[d(x,y)\le B]\), \(B\ge2\).
+The ribbon calculation decides \(R_2\). For larger \(B\), a nonfilling
+pair already satisfies \(R_B\). For a filling pair cut along \(x\).
+Collapse parallel \(y\)-arcs to bands and fan-triangulate the remaining
+polygons. If a shortest path has length \(\ell\le B\), BMM give one whose
+first neighbor meets each reference arc at most \(\ell-1\) times. For
+original \(y\)-arcs the bound is \(\ell-2\). Thus use \(B-2\) on a
+triangulation made entirely of original bands, and \(B-1\) otherwise
+\cite[Thm.~1.1, Prop.~3.7]{BMM}.
+
+Enumerate the integer hit counts on the triangulation edges up to that
+bound. If a triangle has counts \(u,v,w\), the number of strands joining
+its first two sides must be \((u+v-w)/2\), with cyclic analogues.
+All three must be nonnegative integers. They determine a unique
+noncrossing matching. Glue slots in reverse order across a common
+side and retain the systems consisting of one circle \(z\). This is an
+essential or boundary-parallel normal curve on the cut surface. In the
+latter case it represents \(x\) and a repeated vertex may be deleted.
+
+Trace \(z\) to number its crossings with \(y\), then read the numbers in
+order on \(y\). These representatives are minimal. A bigon missing \(x\)
+would give a bigon with a band arc, excluded by normal position. A bigon
+meeting \(x\) has an outermost subarc of \(x\) with both ends on \(y\),
+giving a bigon of \(x,y\). Test \(R_{B-1}(z,y)\) for every candidate.
+A successful branch yields a walk. Conversely, if a short path exists,
+BMM put the first move of some shortest one in the list and induction
+finds its tail. This proves the decision rule at every budget.
+
+For \(P\), form \((a,T_ba)\) in the collar as on page~2. Number fixed
+strands at \(4j\) on a circle of length \(56\), in order along \(b\).
+Start a pushed-off strand at \(4j\pm1\) according to its sign, then move
+once around the collar. Reading the crossings by height on each strand,
+in reverse for downward travel, gives the input word without a drawing.
+Its 190 squares and four hexagons give \(h=2\). The following exhaustion
+starts at \(B=5\). A move means an occurrence, so repeated curves count.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr|r}
+\toprule
+Sum of first weights&2&4&6&8&10&12&14&Total\\
+\midrule
+First moves &2&4&10&16&22&18&8&80\\
+Second moves &60&120&300&480&596&540&240&2,336\\
+Filling terminals &360&720&1,800&2,880&3,576&3,240&1,440&14,016\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every intermediate diagram also fills. For example, the first branch uses
+\(000110\) three times and gives \((N,f)=(98,96),(31,29),(16,14)\).
+Its terminal word is
+\[
+(11,-9,-4,-15,-10,-5,-16,14,3,8,13,2,7,12,1,6).
+\]
+Reverse every edge half, then take the next half-edge around the arrival
+crossing. The cycles give twelve squares and two octagons, hence 14 circles.
+The replay checks \emph{every} terminal this way and also with a
+two-dart cut-surface count. In each case \(f=N-2\). Thus \(R_5\) is false,
+and the path on page~2 proves \(d(a,T_ba)=6\). This last table is a
+computer-assisted finite lemma. Repeating the search with the larger
+bound \(B-1\) on every edge gives 429,456 filling terminals, again
+excluding a shortcut. Both checks are in \href{\repo/blob/main/computations/explain_fourteen.py}{the replay}.
+
+\clearpage
+\section{Computing a distance and constructing any distance}
+For two specified curves, first put them in minimal position. With no
+crossings, equality of the isotopy classes gives distance zero and distinct
+classes give distance one. For an intersecting pair, test
+\(R_2,R_3,\ldots\) and return the first successful budget. Section~3
+proves each answer correct. The curve graph is connected and each
+individual test is finite, so this procedure terminates. A signed crossing
+order suffices for this implementation when the genus and minimality are
+known. A nonfilling intersecting pair immediately has distance two.
+
+The earliest general algorithm we located for closed \(S_g\), \(g\ge2\),
+is Leasure's 2002 thesis, Corollary~3.2.6, printed p.~44 \cite{Lea}.
+Shackleton credits Leasure and treats marked surfaces \cite{Sha}. BMM
+give the practical bounded-first-move argument used here. Bell--Webb
+prove a polynomial-time tight-geodesic theorem for a fixed surface and
+explain the passage to closed surfaces by allowing isotopy across an
+auxiliary marked point \cite[\S1.1]{BW}. The exhaustive implementation
+here makes no polynomial runtime claim.
+
+Even on a fixed surface, the intersection count cannot decide the
+distance of a pair. In a single handle take slopes \((1,0)\) and
+\((1,14)\). The determinant gives fourteen crossings, while the
+essential boundary of the handle misses both, giving distance two.
+The pair on page~1 has the same number of crossings and distance four.
+
+\subsection*{A geometric construction at every distance}
+Here is a second way to obtain a six, and to continue indefinitely.
+Start from a geodesic \(a=v_0,\ldots,v_r=c\), \(r\ge3\), and set
+\(F=T_c^k\), with \(|k|\ge2r+2\). The vertex \(v_{r-1}\) misses \(c\).
+Reflecting the prefix there gives a path of length \(2r-2\) from \(a\)
+to \(Fa\). Any competing path that visits a vertex missing \(c\), or
+visits \(c\) itself, has length at least \((r-1)+(r-1)\) by the triangle
+inequality. If all vertices cross \(c\), project to its annular cover.
+Adjacent vertices have projections at distance at most one. Twisting
+\(k\) times separates endpoint projections by at least \(|k|-2\), which
+already exceeds \(2r-2\) for the chosen power. This proves the reflected
+path is geodesic \cite[\S2.4]{MM}, \cite[\S5]{AT}.
+
+Use the distance-four path on page~2 as the starting path. The successive
+lengths are \(4,6,10,18,\ldots\). For any integer \(n\ge0\), take the
+initial \(n\) edges of the first path long enough. A shortcut to its
+\(n\)-th vertex would shorten the whole path. This proves the prescribed
+distance with named curves and works using arbitrarily large twist powers.
+The construction has precedents \cite{AT,ST}. The proof for a unit twist
+on page~3 answers the more restrictive small-power question.
+
+\subsection*{An exact procedure for the minimum}
+For \(n\ge3\) every candidate fills. For each successive crossing count
+\(N\), enumerate the finite signed cyclic permutations of \(1,\ldots,N\).
+Thicken and cap each ribbon graph. Keep those with \(N+2-2g\) face cycles
+and no disk bigons. Every minimal filling pair on \(S_g\) occurs because
+its complementary disks reconstruct the surface by capping. Run the
+distance algorithm and stop at the first \(N\) exhibiting distance \(n\).
+For every \(g\ge2\) the connected curve graph has infinite diameter
+\cite[Thm.~1.1]{MMI}, so a sufficiently long geodesic has a prefix of
+length \(n\). This proves termination. The increasing order of \(N\) proves minimality.
+This gives an exact algorithm for every \(n\). Computing its output for
+large \(n\) is a separate problem. A six-chart implementation accelerates
+the enumeration in genus two \cite{Min}. If the genus is also allowed to
+vary, a filling diagram has at least one face, hence \(2g\le N+1\).
+At each \(N\) the same finite enumeration therefore covers all eligible
+genera. The numerical values below fix genus two.
+
+\clearpage
+\section{Why the minimum grows}
+Put \(m_n(g)=\min_{d(x,y)=n}i(x,y)\) and
+\(L_n(g)=\min_{d(x,y)\ge n}i(x,y)\). Here and below \(g\ge2\).
+
+\begin{prop}
+For every filling pair \(x,y\) with \(N>0\) crossings there is a neighbor
+\(z\) of \(x\) with \(2i(z,y)\le N\).
+\end{prop}
+\begin{proof}
+Cut along \(x\), group parallel \(y\)-arcs, and add diagonals of weight zero
+to triangulate. Give each original edge its band width. The weights sum to
+\(N\). The dual graph is a spine of the cut surface. A simple cycle in
+this graph can be rounded to an embedded curve crossing each band in
+the cycle once, meeting \(y\) at most the sum of those widths. It is
+essential because a simple graph cycle is noncontractible in the spine
+and the cut surface injects on fundamental groups. If its cost is less
+than \(N\), it cannot become isotopic to \(x\).
+
+If \(x\) separates, both cut components have positive genus. Each has a
+cycle, and their costs sum to at most \(N\). If \(x\) is nonseparating, the
+connected trivalent spine has rank \(2g-1\ge3\). Keep a spanning tree and
+three extra edges, prune leaves, then suppress degree-two vertices, adding
+the weights along suppressed paths. This leaves a connected trivalent
+multigraph of rank three, hence four vertices and six edges. Its total
+weight is at most \(N\), and its cycles lift to simple cycles in the spine.
+
+If it has a loop, removing that vertex leaves three vertices supporting
+at least four edges and therefore a cycle disjoint from the loop. If it
+has parallel edges but no loop, the other two vertices have six incident
+edge ends and at most two leading outside. At least two edges are internal,
+giving a second cycle disjoint from the first. In both cases one cycle costs
+at most \(N/2\). The remaining graph is \(K_4\). Its four triangles use
+each edge twice, so their average cost is at most \(N/2\).
+\end{proof}
+
+\begin{prop}
+For \(n\ge3\), \(m_n(g)=L_n(g)\) and
+\(m_{n+1}(g)\ge2m_n(g)\).
+\end{prop}
+\begin{proof}
+Choose a pair attaining \(L_n\). If it were at distance at least \(n+1\),
+the neighbor just constructed would still be at distance at least \(n\)
+from the other endpoint and have strictly fewer intersections. Hence the
+chosen pair has distance \(n\). Next apply the same move to an
+\(L_{n+1}\)-minimizer. Its neighbor must have at least \(L_n\) crossings,
+which gives the claimed inequality.
+\end{proof}
+
+For the double torus the values starting at \(n=0\) are
+\[
+\begin{array}{c|rrrrrrr}
+n&0&1&2&3&4&5&6\\ \hline
+m_n(2)&0&0&1&4&12&40&132 .
+\end{array}
+\]
+The filling minimum is four, and Glenn--Menasco--Morrell--Morse
+establish twelve at distance four \cite{GMMM}. The last two values are
+computer-assisted results of the companion manuscript \cite{Min}.
+Jin--Menasco prove the earlier genus-two bound \(12\,2^{n-4}\)
+\cite[Thm.~1.3]{JM}. The six-distance base gives
+\(m_n(2)\ge132\,2^{n-6}\) for \(n\ge6\).
+On a one-holed torus the three ideal arcs are the three slopes of a Farey
+triangle. A closed curve parallel to the most numerous arc meets each other
+arc at most once. If \(x\) separates \(S_2\), each side contains \(N/2\)
+arcs of \(y\), so this construction costs at most \(N/3\). In particular a
+distance-seven pair with a separating endpoint needs at least 396 crossings.
+
+\clearpage
+\section{The first unresolved value on the double torus}
+To exclude small distance-seven pairs, set \(t=L_6(2)=132\).
+By the preceding proposition \(N\ge264\). Every elementary circle missing
+the first endpoint and meeting each band at most once must have total
+band cost at least \(t\). A smaller cost would put the circle within five
+moves of the other endpoint, giving a path of at most six.
+There are six gluings of four oriented ideal triangles up to relabeling
+\cite[\S2]{Min}. Number their six edges \(0,\ldots,5\) in order of the
+first half-edge. The following are the inclusion-minimal supports of
+elementary circles after deleting forced zero widths. For example
+\(01\) requires \(w_0+w_1\ge t\). The end totals on the two boundary
+circles must agree. The table is reproduced by matching zero-or-one
+slots in each triangle, exactly as on page~2.
+
+\begin{center}\small
+\begin{tabular}{cll}
+\toprule
+Chart & Consequence of end balance & Minimal supports\\
+\midrule
+0 & \(w_1=w_2=w_3=w_4=w_5=0\) & empty\\
+1 & \(w_0+w_1+w_2=w_3+w_4+w_5\) & \(01,02,12,34,35,45\)\\
+2 & \(w_2=w_3\) & \(01,45,\ i23j\quad(i=0,1;\ j=4,5)\)\\
+3 & \(w_0=w_1=w_2=w_3=0\) & empty\\
+4 & \(w_1=w_4=0\) & \(02,03,05,23,25,35\)\\
+5 & \(w_0=w_3=w_4=0\) & \(1,2,5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+An empty support contradicts \(t>0\). Chart 1 gives \(2N\ge6t\) by
+adding its six inequalities. Chart 5 gives \(N\ge3t\). Thus for
+\(264\le N<396\) only charts 2 and 4 survive. In chart 2 write
+\[
+w=(a,L-a,c,c,b,R-b),\qquad L+R+2c=N,\quad L,R\ge t .
+\]
+The four remaining inequalities reduce to
+\(\min(a,L-a)+2c+\min(b,R-b)\ge t\).
+Chart 4 has \(w=(a,0,L-a,b,0,R-b)\) and the same conditions with \(c=0\).
+These are explicit finite ranges. Try every integer width vector in
+them and every one of its \(N\) cyclic shifts. Discard disconnected
+second curves. For each connected case the census constructs a path of
+at most six by following real disjoint moves or invoking an established
+smaller-distance intersection threshold. A failure to construct a path
+would leave a survivor, so the exclusion accepts only completed
+zero-survivor rows. As a check, at 264 the unrestricted and reduced enumerations each
+find two width vectors, 528 shifts, 160 connected curves and zero survivors.
+A second proof of the 264 case uses slopes on a four-square cover
+\cite{Sources}.
+
+\paragraph{Finite results.}
+The completed interval and the explicit upper witness below are bounds on
+the unrestricted minimum. The gluing of a witness uses the chart-2
+numbering in the table and the reversed boundary convention of page~1.
+Its signed word, four-dart face calculation and bounded-distance audit can
+be regenerated from its six widths and one shift.
+
+For \(264\le N\le300\), there were 3,764,888 admissible width vectors,
+1,107,330,450 cyclic shifts and 275,458,418 connected presentations.
+Every connected case was excluded. Chart 2 with widths
+\((100,102,25,25,100,102)\) and shift 205 gives \(N=454\).
+Its 448 squares and four hexagons certify a minimal filling pair.
+At budgets \(6,5,4,3,2\) the full search makes respectively
+\(1,192,14\,712,429\,456,2\,583\,544\) calls. Every terminal fills,
+and this audit uses no intersection-minimum cutoff. Thus \(d\ge7\).
+For the reverse inequality the five elementary moves in the next section
+end at one crossing. The torus boundary supplies two further moves.
+Consequently the example has distance exactly seven, and
+\[
+ \boxed{301\le m_7(2)\le454},\qquad
+ m_n(2)\ge301\,2^{n-7}\quad(n\ge7).
+\]
+The lower census exhausts its range. The upper example came from a
+targeted search. Its proof requires only its specified gluing and audit.
+
+\clearpage
+\section{Local coordinates for checking the paths by hand}
+The following conventions specify every choice of labeling in the
+fourteen-strand and seven-distance calculations. For a cyclic signed word
+\(s_0,\ldots,s_{N-1}\), dart \(2j\) follows the segment of the second
+curve from \(s_j\) to \(s_{j+1}\), and dart \(2j+1\) is its reverse. All
+indices of crossings are cyclic. At label \(i=|s_j|\), put
+\((P_i,M_i)=(2j,2j-1)\) for a positive sign and interchange the entries
+for a negative sign. Write \(\bar d\) for the other dart of the same
+segment. The cut face cycles are the orbits of
+\[
+              \bar P_i\longmapsto P_{i+1},\qquad
+              \bar M_i\longmapsto M_{i-1}.
+\]
+Read each orbit from its smallest dart and take the orbits in order of
+that dart. A cycle of length two on the cut represents parallel copies,
+which combine into one band. Fan each remaining polygon from the corner
+between its last and first sides. Number the triangles in polygon and
+fan order, their sides in boundary order, and number each edge on its
+first appearance. The explicit pairings and strips below also suffice
+to reproduce the two moves of the seed proof independently of fan choices.
+
+For \(P\) the four ordered triangles have side labels
+\((0,1,2),(3,4,5),(6,7,8),(9,10,11)\). The ordered list of opposite sides,
+indexed from 0, is \((3,6,7,0,9,10,1,2,11,4,5,8)\). On the lower-numbered
+side of each of the six edges the crossed darts, in order, are
+\[
+(0),\quad(17,5),\quad(27,25,23),\quad(15,3,19,7),\quad(12,10,8),\quad(21).
+\]
+On the opposite side reverse the list and flip each dart.
+For the seven-crossing child word on page~2, the opposite sides are
+\((7,10,3,2,11,6,5,0,9,8,1,4)\), and the strips are
+\[
+(0,10),\quad(3,5,7,9),\quad(),\quad(12),\quad(),\quad().
+\]
+An empty strip is an added diagonal. The labels are recomputed after
+each move, so the Figure~18 discovery template on page~1 and the marked
+seed's own triangulation can have different side numberings.
+
+To read a child word, walk once around the normal circle and number
+its crossings with the strips from 1. In the order on the original
+second curve, a crossing on dart \(d\) belongs to segment
+\(\lfloor d/2\rfloor\). Use a positive label for an even dart and a
+negative one for an odd dart. Within a segment use the slot number on
+the exiting triangle side, reversed for an odd dart. Sorting by segment
+and slot gives the child word up to the choices of orientation and
+starting point. To reproduce the recorded orientation start with the first
+nonempty triangle in order, choose the first occupied corner in cyclic
+side-pair order \((0,1),(1,2),(2,0)\), and start at the nearest slot on
+its first side, exiting that triangle.
+
+For the 454-crossing pair, here is a seven-edge path certificate in the
+same local coordinates. Each column records one move away from the
+current first endpoint.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Normal weights &000110&101101&110000&000110&101000\\
+Crossings with the fixed endpoint&202&47&20&5&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The terminal pair meets once and is supported on a one-holed torus. Its
+boundary gives the last two edges. This positive path and the exhaustive
+negative test establish the example's distance independently of the global
+minimum-intersection census.
+
+\clearpage
+\section*{Reproducing the arguments}
+The following commands start in the repository root. The first prints
+each of the 80 first moves of the twisted diagram and checks both
+face-counting rules. The second evaluates a specified minimal pair.
+The third recovers the four-crossing filling minimum from an enumeration.
+The last two commands replay the seven-distance exclusion and the
+endpoint test after building the C++17 programs and the atlas as in
+the \href{\repo/tree/main/computations/minimum}{computation instructions}.
+\begin{verbatim}
+python computations/explain_fourteen.py --branches
+python computations/curve_questions.py distance --word 1,2,4,3
+python computations/curve_questions.py minimum 3 --genus 2
+./certify_lower 7 264 300 all
+python computations/minimum/seven.py --checker ./discovery --atlas atlas.txt
+\end{verbatim}
+The existing Lean code checks
+the fourteen-crossing finite examples and gives a conditional transfer to
+the topological curve graph. The topological completeness of the normal
+search uses BMM in the mathematical proof. The distance-seven census and
+endpoint audit are computational results provided for independent review.
+Lean also checks the seven-edge positive certificate and the deduction of
+exact-distance minima and the iterated inequality from the stated
+geometric halving hypothesis.
+
+\begin{thebibliography}{99}\small
+\bibitem{AT} T. Aougab and S. J. Taylor, \emph{Small intersection numbers in the
+curve graph}. \href{https://arxiv.org/abs/1310.4711}{arXiv:1310.4711}.
+\bibitem{BW} M. Bell and R. C. H. Webb, \emph{Polynomial-time algorithms
+for the curve graph}. \href{https://arxiv.org/abs/1609.09392}{arXiv:1609.09392}.
+\bibitem{BMM} J. Birman, D. Margalit and W. Menasco, \emph{Efficient geodesics
+and an effective algorithm for distance in the complex of curves}.
+\href{https://arxiv.org/abs/1408.4133}{arXiv:1408.4133}.
+\bibitem{GMMM} P. Glenn, W. Menasco, K. Morrell and M. Morse,
+\emph{MICC: A tool for computing short distances in the curve complex}.
+\href{https://arxiv.org/abs/1408.4134}{arXiv:1408.4134}.
+\bibitem{JM} X. Jin and W. Menasco, \emph{Super efficiency of efficient
+geodesics in the complex of curves}. \href{https://arxiv.org/pdf/2008.09665v4}{Version 4}.
+\bibitem{Lea} J. P. Leasure, \emph{Geodesics in the Complex of Curves of a
+Surface}, PhD thesis, University of Texas at Austin (2002), Cor.~3.2.6.
+\href{https://hdl.handle.net/2152/1700}{University repository}.
+\bibitem{Mah} K. Mahanta, \emph{Distance 5 curves in the curve graph of
+closed surfaces}. \href{https://arxiv.org/pdf/2211.15290v3}{Version 3}.
+\bibitem{MMI} H. A. Masur and Y. N. Minsky, \emph{Geometry of the complex
+of curves I: hyperbolicity}. \href{https://arxiv.org/abs/math/9804098}{arXiv:math/9804098}.
+\bibitem{MM} H. A. Masur and Y. N. Minsky, \emph{Geometry of the complex
+of curves II: hierarchical structure}.
+\href{https://arxiv.org/abs/math/9807150}{arXiv:math/9807150}.
+\bibitem{Sha} K. J. Shackleton, \emph{Tightness and computing distances in
+the curve complex}. \href{https://arxiv.org/abs/math/0412078}{arXiv:math/0412078}.
+\bibitem{ST} Companion manuscript, \href{\repo/blob/main/paper/short-twists.pdf}
+{\emph{Short Dehn twists at distances five and six on the closed genus-two surface}}.
+\bibitem{Min} Companion manuscript, \href{\repo/blob/main/paper/minimum-six.pdf}
+{\emph{Minimum intersections at distances five and six on the double torus}}.
+\bibitem{Sources} \href{\repo/blob/main/paper/distance-questions-sources.md}
+{Primary sources, equality analysis, and the three-slope argument}.
+\end{thebibliography}
+\end{document}

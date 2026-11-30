@@ -212,12 +212,12 @@ struct Level {
 };
 
 class ShortPaths {
-    std::array<Level,6> levels;
+    std::array<Level,7> levels;
     Circuits &library;
-    const std::array<int,7> &threshold;
+    const std::array<int,8> &threshold;
 
 public:
-    ShortPaths(Circuits &bank, const std::array<int,7> &lower) : library(bank), threshold(lower) {}
+    ShortPaths(Circuits &bank, const std::array<int,8> &lower) : library(bank), threshold(lower) {}
 
     bool found(const List &word, int budget) {
         if (static_cast<int>(word.size()) < threshold[budget+1]) return true;
@@ -392,26 +392,57 @@ class CheckSize {
         }
     }
 
+    // For N < 3t, the six chart inequalities in the companion note leave
+    // only charts 2 and 4. This enumerates their integer widths directly.
+    // check_widths still verifies every original circuit inequality.
+    void near_double() {
+        if (chart_number != 2 && chart_number != 4) return;
+        const bool doubled = chart_number == 2;
+        const int last_c = doubled ? (n-2*cutoff)/2 : 0;
+        for (int c=0; c<=last_c && !stopped; ++c) {
+            const int remaining = n-2*c;
+            for (int left=cutoff; left<=remaining-cutoff && !stopped; ++left) {
+                const int right = remaining-left;
+                const int a_min = std::max(0,cutoff-2*c-right/2);
+                for (int a=a_min; a<=left-a_min && !stopped; ++a) {
+                    const int b_min = std::max(0,cutoff-2*c-std::min(a,left-a));
+                    for (int b=b_min; b<=right-b_min && !stopped; ++b) {
+                        width = doubled ? Six{a,left-a,c,c,b,right-b}
+                                        : Six{a,0,left-a,b,0,right-b};
+                        check_widths();
+                    }
+                }
+            }
+        }
+    }
+
 public:
     CheckSize(const Chart &c, ShortPaths &finder, int size, int d, int minimum,
               int type, Counts &sum, bool first) :
         chart(c), paths(finder), n(size), distance(d), cutoff(minimum), chart_number(type),
         gluing(c,size), counts(sum), inverse(size), stop_first(first) {}
-    bool run() {extend(0,n,0);return stopped;}
+    bool run(bool generic) {
+        if (distance==7 && n<3*cutoff && !generic) near_double();
+        else extend(0,n,0);
+        return stopped;
+    }
 };
 
 int main(int argc, char **argv) {
     try {
-        if (argc<4 || argc>5) throw std::runtime_error("usage: certify_lower DISTANCE FIRST LAST [first|all]");
+        if (argc<4 || argc>6) throw std::runtime_error("usage: certify_lower DISTANCE FIRST LAST [first|all] [generic]");
         int d=std::stoi(argv[1]), lo=std::stoi(argv[2]), hi=std::stoi(argv[3]);
-        if (d<4 || d>6 || lo<1 || hi<lo) throw std::runtime_error("expected distance 4..6 and positive sizes");
+        if (d<4 || d>7 || lo<1 || hi<lo) throw std::runtime_error("expected distance 4..7 and positive sizes");
         bool first=argc==4 || std::string(argv[4])=="first";
-        if (argc==5 && !first && std::string(argv[4])!="all") throw std::runtime_error("expected first or all");
+        if (argc>=5 && !first && std::string(argv[4])!="all") throw std::runtime_error("expected first or all");
+        bool generic=argc==6;
+        if (generic && std::string(argv[5])!="generic") throw std::runtime_error("expected generic");
         // Only established strictly lower distances may be used in this run.
-        std::array<int,7> threshold{};
+        std::array<int,8> threshold{};
         threshold[3]=4;
         if (d>=5) threshold[4]=12;
         if (d>=6) threshold[5]=40;
+        if (d>=7) threshold[6]=132;
         Circuits bank;
         ShortPaths paths(bank,threshold);
         std::vector<Chart> charts;
@@ -421,7 +452,7 @@ int main(int argc, char **argv) {
             bool stopped=false;
             for (int i=0; i<static_cast<int>(charts.size()) && !stopped; ++i) {
                 CheckSize check(charts[i],paths,n,d,threshold[d-1],i,counts,first);
-                stopped=check.run();
+                stopped=check.run(generic);
             }
             std::cout << "ROW " << d << ' ' << n << " widths " << counts.widths << " shifts " << counts.shifts
                 << " connected " << counts.connected << " rejected " << counts.rejected

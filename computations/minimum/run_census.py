@@ -10,7 +10,7 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("binary", type=Path, help="compiled certify_lower executable")
-    parser.add_argument("distance", type=int, choices=[4, 5, 6])
+    parser.add_argument("distance", type=int, choices=[4, 5, 6, 7])
     parser.add_argument("last", type=int, help="last intersection count, inclusive")
     parser.add_argument("output", type=Path, help="per-size transcripts and combined CSV")
     parser.add_argument("--first", type=int, default=1)
@@ -44,7 +44,7 @@ def main():
         writer.writerows(rows)
     print("Unresolved diagrams:", sum(r["survivors"] for r in rows), flush=True)
     if args.verify:
-        release = Path(__file__).with_name("census.csv")
+        release = Path(__file__).with_name("seven-census.csv" if args.distance == 7 else "census.csv")
         with release.open(encoding="utf-8") as stream:
             expected = {int(r["crossings"]): {key:int(value) for key,value in r.items()}
                         for r in csv.DictReader(stream) if int(r["distance"]) == args.distance}
