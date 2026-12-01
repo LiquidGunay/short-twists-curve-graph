@@ -158,6 +158,8 @@ python computations/minimum/genus_three_six.py --replay ./surface_distance
 
 The 560-crossing example has a five-edge path. The first program tries all 9,215 possible first neighbors of a four-edge shortcut and all 712,752 resulting terminal diagrams. For the second check Python reconstructs the first neighbors, then a C++ program pairs marked sides of the untriangulated complementary polygons and counts cycles on four darts per crossing. Both calculations give the same totals and every terminal pair fills. [Three-page proof](../../paper/square-bound.pdf) · [Signed word](genus-four-five.word) · [Coordinates and replay](genus_four.py) · [Independent polygon verifier](polygon_three.cpp)
 
+The Lean proof also computes the full exclusion directly from the 560-crossing word. Its route cache holds a proof that each stored array is the result of enumerating the bounded normal curves. [Lean finite check](../../proof/FourHandleDistance.lean)
+
 ~~~sh
 c++ -O3 -std=c++17 computations/minimum/surface_distance.cpp -o surface_distance
 c++ -O3 -std=c++17 computations/minimum/polygon_three.cpp -o polygon_three

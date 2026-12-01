@@ -51,6 +51,8 @@ The fixed-twist module derives the symmetric geodesic length from projection gat
 
 The successive-minima module proves the square bound in all genera and at every distance from three onward, given the geometric inequalities and the three small-genus estimates stated in its theorem. It also reads the 560-crossing genus-four word and reconstructs its five-edge path. The weighted-spine and annular-projection arguments establishing the geometric inputs are in the paper. [Square-bound deductions](SquareBound.lean) · [Geometric proof](../paper/square-bound.pdf)
 
+Lean independently evaluates the complete finite four-edge exclusion for the genus-four word. It reconstructs all 9,215 first moves and all 712,752 terminal diagrams, and finds that each fills by the Euler face count. For the 400-crossing genus-three twist, Lean constructs the seed, tests its distance-four recurrence, traces the twist, and matches the multiset of crossing counts of its 6,338 possible first moves to the ledger. The 58,357,014 terminal tests in that ledger run in C++. The geometric interpretation of the face counts and the efficient-geodesic theorem still enter through the paper. [Genus-four finite proof](FourHandleDistance.lean) · [Bounded normal curves](BoundedNormals.lean) · [Genus-three finite proof](ThreeHandleTurn.lean)
+
 Run these commands in the directory containing `lakefile.lean` and `lean-toolchain`. The cache command downloads precompiled mathlib dependencies. The build checks the local proof sources.
 
 ~~~sh
