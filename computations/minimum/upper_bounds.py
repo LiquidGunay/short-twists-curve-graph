@@ -186,7 +186,7 @@ def marked_upper_bounds():
 def upper_table(last, mixed):
     # Each fold is an actual pair at distance 2r-2. Doubling sends an
     # upper bound backwards to every lower distance, using integer division.
-    bounds = {3:4, 4:12, 5:40, 6:132, 7:454, **mixed}
+    bounds = {3:4, 4:12, 5:40, 6:132, 7:454, 8:2304, **mixed}
     for n in range(8, last+1):
         candidates = [bounds[n]] if n in bounds else []
         for r in range((n+3)//2, n):

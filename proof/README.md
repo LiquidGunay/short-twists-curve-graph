@@ -39,6 +39,8 @@ Lean verifies that six listed triangulation types cover the eligible labeled sid
 
 ## Build and trust
 
+At distance eight, Lean reconstructs the 48-crossing seed, the 2,304-crossing twist, its eight-edge path and all 402 possible initial moves of a shorter path. It checks the completeness and arithmetic of the 402-row exclusion ledger. The recursive six-edge exclusions for those children run in C++. [Lean module](EightExample.lean) · [Branch ledger](../computations/minimum/eight-twist-branches.csv)
+
 For the 17-crossing genus-three word, Lean constructs the 496 possible first moves under the uniform reference-arc bound and computes that all 496 child ribbons carry three handles. It also constructs a four-edge route. The passage from the genus-dependent crossing estimates to the global minimum of 132 is formalized with its numerical hypotheses displayed. The surface coverage and the genus-three exclusions are proved in the paper with the accompanying finite computation. [Genus-three Lean module](GenusThree.lean) · [Proof across genera](../paper/minimum-across-genera.pdf)
 
 Given the geometric neighbor-halving lemma, Lean proves that an at-least-distance minimizer has exact distance and that successive minima at least double. It reconstructs both 454-crossing minimizers, computes their signed sums up to absolute value and checks both seven-edge paths. It also constructs both 1,600-crossing twists of the minimizing distance-five pair and checks a seven-edge path for each. The six-edge exclusions for these four diagrams run in C++. [Growth deductions](IntersectionBounds.lean) · [Seven-edge positive certificates](SevenExample.lean) · [Topological arguments and numerical bounds](../paper/progressive-bounds.pdf)

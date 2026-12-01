@@ -210,14 +210,57 @@ bounds are 80 and 267. The genus-two witnesses for 40 and 132 have
 the claimed exact distances and match the genus-two lower bounds
 \cite{Min}.
 \end{proof}
-There is also a consequence for Mahanta's twist question. If
+
+\clearpage
+\section{The next bounds}
+A further complete run at 50 crossings tests 915,781 weight vectors
+and 45,789,050 shifts. All 9,983,165 connected presentations have a
+path of length at most four. Thus \(L_5(3)\ge51\) and
+\(L_6(3)\ge136\). \codefile{computations/minimum/genus-three-extra.txt}{Additional census row}.
+
+Multiplication by \(8/3\) with upward rounding now gives \(L_7(3)\ge363\)
+and \(L_8(3)\ge968\). In genus at least four, multiplication by
+\(10/3\) gives \(L_7(g)\ge890\) and \(L_8(g)\ge2{,}967\).
+Combine these bounds with the genus-two results to obtain the following
+intervals. A single entry denotes an exact value.
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Surface or family & Distance six & Distance seven & Distance eight\\\midrule
+Genus two & 132 & 454 & \([1{,}025,2{,}304]\)\\
+Genus three & \([136,1{,}156]\) & \(\ge363\) & \(\ge968\)\\
+Genus at least four & \(\ge267\) & \(\ge890\) & \(\ge2{,}967\)\\
+Minimum over all genera & 132 & \([363,454]\) & \([968,2{,}304]\)\\\bottomrule
+\end{tabular}
+\end{center}
+In particular only genus three can improve on the genus-two value at
+distance seven. At distance eight, a smaller example can still occur in
+either genus two or genus three.
+
+\paragraph{Upper witnesses in genus three.}
+One 119-crossing pair gives a five-edge path whose first three moves
+leave 35, 8 and 1 crossings. Varying the band widths and boundary
+shift gives an 89-crossing pair with residuals 23, 5 and 1. Its
+ribbon has 77 squares and eight hexagons. The independent four-edge
+test examines 532 first moves and 14,858 terminal diagrams, all filling.
+Thus \(51\le m_5(3)\le89\).
+\codefile{computations/minimum/genus-three-upper.txt}{Both signed words} and
+\codefile{computations/minimum/genus_three_witness.py}{exact distance tests}.
+For distance six, twist our 17-crossing distance-four pair four times.
+Its folded path has six edges. Any path meeting the one-neighborhood
+of the axis uses at least three edges on either side. Any path avoiding
+that neighborhood has length at least six by annular projection
+\cite[Eq.~(2.6)]{MM}. This gives the upper bound \(4\cdot17^2=1{,}156\).
+
+\paragraph{Requiring a twist.} If
 \(d(x,T_c^jx)=6\) with \(j\ne0\), the folded path gives \(d(x,c)\ge4\).
 The twist intersection number is \(|j|i(x,c)^2\), at least \(17^2\)
 in genus three and \(24^2\) in higher genus. Thus the sharp genus-two
 twist cost of 196 is also the overall twist cost at six. At seven
 or eight the axis must be at distance at least five, so outside
-genus two the twist cost is at least \(50^2\). The genus-two
-distance-seven twist of cost 1,600 is therefore globally optimal as well.
+genus two the twist cost is at least \(50^2\). The genus-two twists
+of costs 1,600 and 2,304 at distances seven and eight are therefore
+globally optimal. \codefile{paper/progressive-bounds.pdf}{Distance-seven and eight proofs}.
 
 \clearpage
 \section*{Appendix. Integer certificates for the width search}
@@ -272,6 +315,8 @@ tests the last pair by counting the faces of its ribbon.
 \href{https://arxiv.org/pdf/2212.08152#page=3}{Positive curvature, torus symmetry, and matroids}, Theorem B.
 \bibitem{MP} K. Mahanta and S. Palaparthi,
 \href{https://doi.org/10.1016/j.topol.2022.108137}{Distance 4 curves on closed surfaces of arbitrary genus}.
+\bibitem{MM} H. Masur and Y. Minsky,
+\href{https://arxiv.org/pdf/math/9807150#page=17}{Geometry of the complex of curves II: Hierarchical structure}.
 \bibitem{Min} \codefile{paper/minimum-six.pdf}{Minimum intersections at distances five and six on the double torus}.
 \end{thebibliography}
 \end{document}

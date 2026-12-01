@@ -37,7 +37,11 @@ def witness(distance, use_catalog=True):
     if distance < 4:
         raise ValueError("the generator takes a target at least four")
     if use_catalog:
-        if distance >= 7 and distance%2:
+        if distance >= 8 and distance%2 == 0:
+            from verify_witnesses import census, chart_word
+            seed = chart_word(*census.triangulations()[2], (5,10,9,9,5,10), 27)
+            start = 8
+        elif distance >= 7 and distance%2:
             import json
             from pathlib import Path
             samples = json.loads(Path(__file__).with_name("witnesses.json").read_text(encoding="utf-8"))

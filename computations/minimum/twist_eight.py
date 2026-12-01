@@ -56,8 +56,11 @@ def ordered_key(word):
 
 
 def candidate():
+    from fixed_twist import nonseparating_first
+    from upper_bounds import transposed
     chart = census.triangulations()[2]
     seed = chart_word(*chart, (5,10,9,9,5,10), 27)
+    assert nonseparating_first(seed) and nonseparating_first(transposed(seed))
     path = elementary_path(seed,5)
     assert path and [count for _, count in path[0]] == [15,5,1]
     assert not curves.reachable(seed,4,audit=True)

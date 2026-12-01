@@ -28,8 +28,8 @@ An exhaustive cut-surface census gives exactly two unordered minimizing
 classes, distinguished by absolute algebraic intersection 0 and 226.
 If one endpoint must be a twist power of the other, the distance-seven
 minimum is 1,600. One twist of either member of a minimizing
-distance-five pair realizes it. At distance eight the
-minimum lies between 1,025 and 9,600 crossings. At distance nine
+distance-five pair realizes it. At distance eight the twist minimum
+is exactly 2,304 and the unrestricted minimum lies between 1,025 and 2,304. At distance nine
 we improve the upper bound from 69,696 to 39,804 by superimposing
 two marked diagrams and changing one diagonal. For every prescribed
 distance we give computable two-sided bounds and show that the
@@ -67,7 +67,7 @@ supply the numerical bounds.
 Distance & Lower bound & Upper bound & Upper construction\\
 \midrule
 7 & \(\lseven\) & 454 & marked seven-edge example\\
-8 & 1,025 & 9,600 & six twists of a distance-five pair\\
+8 & 1,025 & 2,304 & one twist of a 48-crossing distance-five pair\\
 9 & 2,242 & 39,804 & two marked systems and one diagonal flip\\
 10 & 4,928 & 139,392 & eight twists of a distance-six pair\\
 11 & 10,823 & 569,630 & two marked systems and two flips\\
@@ -484,26 +484,27 @@ At distance eight the lower estimate from the square is again
 1,600. Equality would require \(i(x,c)=40\) and \(|j|=1\).
 The two seven-edge paths rule this out. If \(i(x,c)>40\), the
 square is at least \(41^2\), and if \(|j|\ge2\) the cost is at
-least \(2\cdot40^2\). This first raises the bound for \(q_8\) to
-1,681. To improve it, run the distance-five seed census through 47
+least \(2\cdot40^2\). This gives \(q_8\ge1{,}681\). Run the distance-five seed census through 47
 crossings. Its retained ordered classes number
 \(2,0,4,0,34,11,49,20\) at sizes 40 through 47 respectively.
 These are all the cases that could have starting distance at least
 five. For the image of each under one twist the positive-path search
 finds a route of length at most seven. Thus a one-twist example at
 distance eight must start with at least 48 crossings. Combining
-\(48^2\) with the bound \(2\cdot40^2\) for higher powers gives
-\[
-                  2{,}304\le q_8\le9{,}600 .
-\]
-The unrestricted minimum \(m_8\) retains the lower bound 1,025.
-One remaining candidate has chart-2 widths \((5,10,9,9,5,10)\)
-and shift 27 before the twist. Its starting distance is five
-(three disjoint moves give \(15,5,1\) crossings and the endpoint
-audit excludes all paths of length at most four). One twist gives 2,304 crossings and a path of length
-eight. Deciding whether it admits a seven-edge path would test
-sharpness at this lower endpoint.
-\filelink{computations/minimum/twist_lower.py}{Marked-seed census and path replay}.
+\(48^2\) with the bound for higher powers gives \(q_8\ge2{,}304\).
+\filelink{computations/minimum/twist_lower.py}{Marked-seed census}.
+
+For equality, take chart 2 with widths \((5,10,9,9,5,10)\) and shift 27.
+The seed is at distance five: three moves leave \(15,5,1\) crossings
+and the distance test excludes four edges. Both curves are nonseparating.
+Twist once. Six disjoint moves leave \(720,237,52,17,4,1\) crossings,
+followed by a common neighbor. For a seven-edge shortcut the full-support
+triangulation admits 402 efficient first moves. The Python and C++ constructions
+give the same signed child ribbons up to homeomorphism, with multiplicities.
+For every resulting child the recursive distance test excludes six edges.
+Thus \(\boxed{q_8=2{,}304}\) and \(1{,}025\le m_8\le2{,}304\).
+\filelink{computations/minimum/eight-twist-branches.csv}{All 402 answers} and
+\filelink{computations/minimum/twist_eight.py}{signed-diagram replay}.
 
 \clearpage
 \section{A lower bound from three test slopes}
@@ -679,13 +680,13 @@ if \(|k|=44\), Jin's bound applies. A path visiting the one-neighborhood
 of the core pays the full increment in either case. The integer
 upper-bound program takes the best of these constructions and the folds.
 
-Inequality~\eqref{branches} gives \(H\ge\rho\). Fold the 454-crossing seed successively
-with powers \(10,20,40\). The resulting distances are \(12,22,42\)
-and the last intersection count is \(J=9080^8/160\). Further folds
-of power 43 give distances \(2+40\cdot2^j\) and intersection
+Inequality~\eqref{branches} gives \(H\ge\rho\). Fold the 2,304-crossing
+distance-eight pair twice, with powers 12 and 24. The resulting distances
+are 14 and 26, and the last count is \(J=24\cdot12^2\cdot2{,}304^4\). Further folds
+of power 43 give distances \(2+24\cdot2^j\) and intersection
 counts \((43J)^{2^j}/43\). Taking roots in this subsequence yields
 \[
-          2.19638 < \rho \ \le\ H\ \le\ (43J)^{1/40}<5.989.
+          2.19638 < \rho \ \le\ H\ \le\ (43J)^{1/24}<5.970.
 \]
 The bounds \(m_r^2\le q_{2r-2}\le\min(2r-4,43)m_r^2\) give the same
 rate \(H\) for the even twist minima upon taking \((2r-2)\)-th roots.

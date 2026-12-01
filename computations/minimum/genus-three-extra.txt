@@ -1,0 +1,2 @@
+CHARTS 21819 rooted 384168 complete 1
+ROW 50 widths 915781 shifts 45789050 connected 9983165 paths 9983165 survivors 0

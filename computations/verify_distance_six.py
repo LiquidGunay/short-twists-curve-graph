@@ -11,7 +11,6 @@ the normal coordinates, and the terminal Euler characteristic test.
 """
 from collections import Counter
 from functools import lru_cache
-from itertools import product
 
 
 # Section 6, Figures 18 and 22-27 of arXiv:2211.15290v3.
@@ -137,6 +136,35 @@ def triangulate(faces):
     return tuple(opposite), strips
 
 
+def triangle_weights(edge, count, bound):
+    """Generate bounded edge weights in lexicographic order.
+
+    A triangle with sides a,b,c carries noncrossing normal arcs precisely
+    when the three triangle inequalities hold and a+b+c is even. Check
+    a triangle as soon as its last distinct edge has been assigned.
+    """
+    completed = [[] for _ in range(count)]
+    for start in range(0, len(edge), 3):
+        triangle = edge[start:start+3]
+        completed[max(triangle)].append(triangle)
+    weights = [0] * count
+
+    def extend(index):
+        if index == count:
+            yield tuple(weights)
+            return
+        for value in range(bound+1):
+            weights[index] = value
+            for i, j, k in completed[index]:
+                a, b, c = weights[i], weights[j], weights[k]
+                if (a+b+c) % 2 or a+b<c or b+c<a or c+a<b:
+                    break
+            else:
+                yield from extend(index+1)
+
+    yield from extend(0)
+
+
 @lru_cache(maxsize=None)
 def normal_curves(opposite, bound):
     """Enumerate connected normal curves with at most 'bound' hits per edge.
@@ -152,7 +180,7 @@ def normal_curves(opposite, bound):
             edge[d] = edge[other] = count
             count += 1
     patterns = []
-    for weights in product(range(bound + 1), repeat=count):
+    for weights in triangle_weights(edge, count, bound):
         total = sum(weights)
         if not total:
             continue

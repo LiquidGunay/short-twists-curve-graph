@@ -74,7 +74,7 @@ python computations/minimum/boundary_seven.py --seam ./seam_sieve --checker ./di
 python computations/minimum/five_twists.py --checker ./discovery --atlas atlas.txt
 ~~~
 
-The separate distance-eight twist calculation uses the direct checker to enumerate eligible ordered seeds. It twists each representative once and uses the proved distance-seven threshold to find short paths. The resulting restricted lower bound is 2,304 crossings. [Seed counts](twist-eight-seeds.csv) · [Positive paths for the two 40-crossing orders](five_twists.py)
+The distance-eight twist calculation enumerates all eligible ordered seeds through 47 crossings and finds a short path after twisting each representative once. A 48-crossing seed reaches eight, so 2,304 endpoint crossings is sharp. [Small-seed exclusions](twist-eight-seeds.csv) · [All 402 branches at the upper endpoint](eight-twist-branches.csv)
 
 ### Checking the 48-crossing seed
 
@@ -90,7 +90,7 @@ python computations/minimum/twist_eight.py --word eight.word
 python computations/minimum/twist_eight.py --audit-log branches.txt --ledger checked.csv --compare-roots ./branch_audit --atlas atlas.txt
 ~~~
 
-The fourth command tests whether an efficient first move leaves a route of at most six edges. Jobs can be split by appending a half-open interval such as `0 100` after the thread count. The last command accepts multiple logs, requires an answer for every index and independently compares the complete signed child diagrams across the Python and C++ enumerations.
+The fourth command tests whether an efficient first move leaves a route of at most six edges. All 402 answers are negative. Jobs can be split by appending a half-open interval such as `0 100` after the thread count. The last command accepts multiple logs, requires an answer for every index and compares the complete signed child diagrams across the Python and C++ enumerations. To check the published ledger and all its root equivalences directly, pass `--ledger computations/minimum/eight-twist-branches.csv --compare-roots ./branch_audit --atlas atlas.txt` to `twist_eight.py`.
 
 The checker groups homeomorphic root diagrams only after comparing their cyclic sequences of signed crossing-label differences. The differences and one choice of initial label recover the entire signed word. At deeper levels it may reuse a completed exclusion for a homeomorphic pair. Cutting the first curve puts the ends of the second curve's arcs on two boundary circles. On each interval of parallel strands the matching advances one position per crossing, forward on opposite sides and backward on the same side. The stored interval lengths, starting images on both circles and side labels reconstruct the entire matching. Matching keys are compared in full. Capping the complementary disks extends a ribbon isomorphism to a surface homeomorphism.
 
@@ -112,12 +112,27 @@ The genus-three verifier enumerates every connected positive-band spine, its int
 c++ -O3 -std=c++17 computations/minimum/genus_three.cpp -o genus_three
 python computations/minimum/genus_charts.py 3
 python computations/minimum/genus_three_witness.py --all-classes --checker ./genus_three
+python computations/minimum/genus_three_witness.py --upper
 ./genus_three 3 46 49 five
+./genus_three 3 50 50 five
 ./genus_three 3 46 49 five-girth > girth.txt
 python computations/minimum/genus_three_witness.py --five-girth girth.txt
 ~~~
 
 In the last two commands, checking the shortest circuit after cutting at each endpoint leaves 772 presentations, or 92 unordered classes. The Python program constructs a path of length at most four for each class using triangulated polygons and the full ribbon face count. [Retained words and per-size totals](genus-three-girth.txt)
+
+The additional row at 50 crossings accounts for 9,983,165 connected gluings and raises the genus-three lower bounds to 51 at distance five and 136 at distance six. [Size-50 census](genus-three-extra.txt)
+
+The 119- and 89-crossing upper examples both have distance five. The `--upper` command reconstructs their face counts, exhibits a path and runs the full four-edge exclusion. [Signed words](genus-three-upper.txt)
+
+For an individual pair in minimal position, the native distance test accepts the closed orientable genus, an edge budget of at least two, and one signed word per input line. It checks whether the distance is at most the supplied budget. Running successive budgets determines the exact distance of a filling pair. The following example tests a four-edge shortcut for the 89-crossing pair. Its output has 532 calls at budget three and 14,858 filling terminal diagrams. [Native checker](surface_distance.cpp) · [Geometric justification and the cases at distance at most two](../../paper/distance-questions.pdf)
+
+~~~sh
+c++ -O3 -std=c++17 computations/minimum/surface_distance.cpp -o surface_distance
+tail -1 computations/minimum/genus-three-upper.txt | cut -d ' ' -f 2- | ./surface_distance 3 4
+~~~
+
+Appending `bands` uses the first-neighbor bound on each original arc in Birman–Margalit–Menasco, Proposition 3.7. For edge budget $B$, some first neighbor crosses each original band representative at most $B-2$ times. An added diagonal divides a complementary polygon into two lists of $p$ and $q$ original sides. Draw the neighbor’s disjoint segments as chords. Each crossing of that diagonal uses one chord endpoint on each list, so there are at most $(B-2)\min(p,q)$ crossings. The normal-curve enumeration uses those separate bounds and requires one closed component. This variant also covers polygons larger than triangles. [Proposition 3.7](https://arxiv.org/pdf/1408.4133#page=24)
 
 ## Reproduce the separate discovery computation at distances five and six
 

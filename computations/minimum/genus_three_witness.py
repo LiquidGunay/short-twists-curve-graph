@@ -1,6 +1,7 @@
 """Verify the genus-three distance-four minimum and identify its unordered classes."""
 import argparse
 from collections import Counter
+import csv
 from pathlib import Path
 import subprocess
 
@@ -81,12 +82,65 @@ def verify_five(path):
     print("Explicit four-edge paths for the remaining unordered classes:", dict(sorted(by_size.items())))
 
 
+def verify_upper():
+    records = (HERE/"genus-three-upper.txt").read_text(encoding="ascii").splitlines()
+    for line, expected, steps in zip(records, (119,89), ([35,8,1],[23,5,1])):
+        n, *word = map(int, line.split())
+        assert n == len(word) == expected and sorted(map(abs,word)) == list(range(1,n+1))
+        faces = curves.ribbon_face_lengths(word)
+        assert len(faces) == n-4 and min(faces)>=4
+        visits = Counter()
+        assert not curves.reachable(word,4,genus=3,stats=visits,audit=True)
+        assert elementary(word,5) == steps
+        print(f"Distance five at {n} crossings: positive path {steps}, negative calls {dict(visits)}.")
+    assert len(records) == 2
+
+
+def audit_twists(words, path, checker=None):
+    ordered = {ordered_key(v): v for word in words for v in (word, transposed(word))}
+    summary = Counter()
+    with path.open("w", encoding="ascii", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(("ordered_class","axis_crossings","endpoint_crossings","distance",
+                         "budget4_calls","budget3_calls","budget2_calls","five_path_residuals"))
+        for j, (_, seed) in enumerate(sorted(ordered.items())):
+            twisted = curves.twist_diagram(seed,1)
+            assert len(seed)==17 and len(twisted)==289
+            if checker is None:
+                calls = Counter()
+                short = curves.reachable(twisted,4,genus=3,stats=calls,audit=True)
+            else:
+                result = subprocess.check_output([str(checker.resolve()),"3","4","bands"],
+                    input=" ".join(map(str,twisted))+"\n",text=True).split()
+                assert result[:4]==["crossings","289","within","4"] and result[5]=="calls"
+                assert len(result)==9 and result[4] in ("0","1")
+                short = result[4]=="1"
+                calls = dict(zip((4,3,2),map(int,result[6:])))
+            steps = elementary(twisted,5)
+            if steps is None:
+                steps = elementary(transposed(twisted),5)
+            if steps is None:
+                raise ValueError(f"five-edge path missing for class {j}")
+            # Mahanta's lower bound for the twist of a filling pair is four.
+            distance = 4 if short else 5
+            writer.writerow((j,17,289,distance,calls[4],calls[3],calls[2]," ".join(map(str,steps))))
+            stream.flush()
+            summary[distance] += 1
+    assert sum(summary.values())==31
+    print("One positive twist of the 31 marked genus-three minimizers:", dict(sorted(summary.items())))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--checker", type=Path, help="rerun genus_three.cpp with both width enumeration methods")
     p.add_argument("--all-classes", action="store_true", help="test every extremal representative")
     p.add_argument("--five-girth", type=Path, help="independently finish the five-girth transcript for 46..49")
+    p.add_argument("--upper", action="store_true", help="verify the genus-three distance-five upper examples")
+    p.add_argument("--twist-ledger", type=Path, help="audit one turn of every marked 17-crossing minimizer")
+    p.add_argument("--distance-checker", type=Path, help="use compiled surface_distance.cpp for the twist exclusions")
     args = p.parse_args()
+    if args.distance_checker and not args.twist_ledger:
+        p.error("--distance-checker requires --twist-ledger")
     text = (HERE/"genus-three-four.txt").read_text(encoding="ascii")
     rows, words = read_ledger(text)
     assert set(rows) == {14,15,16,17}
@@ -115,6 +169,10 @@ def main():
         print("All 18 unordered minimizing classes have distance four.")
     if args.five_girth:
         verify_five(args.five_girth)
+    if args.upper:
+        verify_upper()
+    if args.twist_ledger:
+        audit_twists(words,args.twist_ledger,args.distance_checker)
 
 
 if __name__ == "__main__":

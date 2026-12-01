@@ -98,14 +98,15 @@ info: .\.\.\proof\FixedTwist.lean:104:0: 'FixedTwist.displacement_spectrum' depe
 info: .\.\.\proof\FixedTwist.lean:105:0: 'FixedTwist.spectrum_of_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\proof\FixedTwist.lean:106:0: 'FixedTwist.base_four_crossing_word' depends on axioms: [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
 ℹ [1338/1503] Replayed EightExample
-info: .\.\.\proof\EightExample.lean:41:0: 'ShortTwists.Minimum.eight_seed_distance' depends on axioms: [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
-info: .\.\.\proof\EightExample.lean:42:0: 'ShortTwists.Minimum.eight_positive_search' depends on axioms: [propext, Quot.sound, Lean.ofReduceBool]
-info: .\.\.\proof\EightExample.lean:43:0: 'ShortTwists.Minimum.eight_root_list' depends on axioms: [propext, Lean.ofReduceBool]
-info: .\.\.\proof\EightExample.lean:44:0: 'ShortTwists.Minimum.eight_of_branch_exclusions' depends on axioms: [propext,
+info: .\.\.\proof\EightExample.lean:63:0: 'ShortTwists.Minimum.eight_seed_distance' depends on axioms: [propext, Quot.sound, Classical.choice, Lean.ofReduceBool]
+info: .\.\.\proof\EightExample.lean:64:0: 'ShortTwists.Minimum.eight_positive_search' depends on axioms: [propext, Quot.sound, Lean.ofReduceBool]
+info: .\.\.\proof\EightExample.lean:65:0: 'ShortTwists.Minimum.eight_root_list' depends on axioms: [propext, Lean.ofReduceBool]
+info: .\.\.\proof\EightExample.lean:66:0: 'ShortTwists.Minimum.all_branch_rows' depends on axioms: [propext, Lean.ofReduceBool]
+info: .\.\.\proof\EightExample.lean:67:0: 'ShortTwists.Minimum.eight_of_branch_exclusions' depends on axioms: [propext,
  Quot.sound,
  Classical.choice,
  Lean.ofReduceBool]
-ℹ [1495/1503] Replayed TranslationRatio
+ℹ [1488/1503] Replayed TranslationRatio
 info: .\.\.\proof\TranslationRatio.lean:51:0: 'TranslationRatio.growth_eq_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 ℹ [1501/1503] Replayed FixedTwistGrowth
 info: .\.\.\proof\FixedTwistGrowth.lean:140:0: 'FixedTwist.controlled_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -113,10 +114,16 @@ info: .\.\.\proof\FixedTwistGrowth.lean:141:0: 'FixedTwist.quadratic_cost' depen
 info: .\.\.\proof\FixedTwistGrowth.lean:142:0: 'FixedTwist.log_rate_on_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: .\.\.\proof\FixedTwistGrowth.lean:143:0: 'FixedTwist.fixed_twist_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 ℹ [1502/1503] Built GenusThree
-info: .\.\.\proof\GenusThree.lean:81:0: 'GenusThree.all_first_moves_fill' depends on axioms: [propext, Lean.ofReduceBool]
-info: .\.\.\proof\GenusThree.lean:82:0: 'GenusThree.four_edge_path' depends on axioms: [propext, Lean.ofReduceBool]
-info: .\.\.\proof\GenusThree.lean:83:0: 'GenusThree.genus_three_ledger' depends on axioms: [propext, Lean.ofReduceBool]
-info: .\.\.\proof\GenusThree.lean:84:0: 'GenusThree.genus_three_distance_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: .\.\.\proof\GenusThree.lean:85:0: 'GenusThree.larger_genera' depends on axioms: [Classical.choice, propext, Quot.sound]
-info: .\.\.\proof\GenusThree.lean:86:0: 'GenusThree.overall_distance_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\proof\GenusThree.lean:115:0: 'GenusThree.all_first_moves_fill' depends on axioms: [propext, Lean.ofReduceBool]
+info: .\.\.\proof\GenusThree.lean:116:0: 'GenusThree.four_edge_path' depends on axioms: [propext, Lean.ofReduceBool]
+info: .\.\.\proof\GenusThree.lean:117:0: 'GenusThree.distance_five_upper_computation' depends on axioms: [propext,
+ Quot.sound,
+ Classical.choice,
+ Lean.ofReduceBool]
+info: .\.\.\proof\GenusThree.lean:118:0: 'GenusThree.genus_three_ledger' depends on axioms: [propext, Lean.ofReduceBool]
+info: .\.\.\proof\GenusThree.lean:119:0: 'GenusThree.genus_three_distance_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\proof\GenusThree.lean:120:0: 'GenusThree.genus_three_through_fifty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\proof\GenusThree.lean:121:0: 'GenusThree.higher_distances' depends on axioms: [Classical.choice, propext, Quot.sound]
+info: .\.\.\proof\GenusThree.lean:122:0: 'GenusThree.larger_genera' depends on axioms: [Classical.choice, propext, Quot.sound]
+info: .\.\.\proof\GenusThree.lean:123:0: 'GenusThree.overall_distance_six' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully.
