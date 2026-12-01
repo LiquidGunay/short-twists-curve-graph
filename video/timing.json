@@ -1,7 +1,7 @@
 {
   "fps": 30,
   "sample_rate": 24000,
-  "frames": 7815,
+  "frames": 9374,
   "voice": "af_heart",
   "speed": 1.01,
   "scenes": {
@@ -260,6 +260,42 @@
           "start": 1139,
           "end": 1391,
           "text": "On the double torus, forty crossings suffice for distance five. For distance six, the least possible number is a hundred and thirty-two."
+        }
+      ]
+    },
+    "MoreHandles": {
+      "start": 7815,
+      "frames": 1559,
+      "beats": [
+        {
+          "id": "question",
+          "start": 6,
+          "end": 138,
+          "text": "Could adding another handle bring the minimum below a hundred and thirty-two?"
+        },
+        {
+          "id": "loop",
+          "start": 138,
+          "end": 543,
+          "text": "Cut along one curve and group parallel strands into bands. In this seventeen-crossing example, the highlighted loop crosses two strands here and three here. It is disjoint from the first curve and meets the second only five times."
+        },
+        {
+          "id": "fraction",
+          "start": 543,
+          "end": 879,
+          "text": "In genus three, a theorem on weighted graphs always gives a loop costing at most three eighths of the crossings. From a pair six moves apart, this leaves at least five moves to the other endpoint."
+        },
+        {
+          "id": "count",
+          "start": 879,
+          "end": 1221,
+          "text": "The genus-three census excludes every distance-five pair below fifty crossings. So three eighths of the original count must be at least fifty. Rounding up gives a hundred and thirty-four."
+        },
+        {
+          "id": "answer",
+          "start": 1221,
+          "end": 1559,
+          "text": "With four or more handles the lower bound is two hundred and sixty-seven. The double torus attains a hundred and thirty-two. That is the minimum on any closed orientable surface."
         }
       ]
     }

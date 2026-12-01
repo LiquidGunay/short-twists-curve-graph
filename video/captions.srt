@@ -376,3 +376,64 @@ distance five.
 00:04:15,906 --> 00:04:19,765
 For distance six, the least possible number is a
 hundred and thirty-two.
+
+85
+00:04:20,700 --> 00:04:24,701
+Could adding another handle bring the minimum
+below a hundred and thirty-two?
+
+86
+00:04:25,100 --> 00:04:28,447
+Cut along one curve and group parallel strands
+into bands.
+
+87
+00:04:28,617 --> 00:04:33,752
+In this seventeen-crossing example, the
+highlighted loop crosses two strands here and
+three here.
+
+88
+00:04:33,922 --> 00:04:38,200
+It is disjoint from the first curve and meets the
+second only five times.
+
+89
+00:04:38,600 --> 00:04:44,870
+In genus three, a theorem on weighted graphs
+always gives a loop costing at most three eighths
+of the crossings.
+
+90
+00:04:45,040 --> 00:04:49,410
+From a pair six moves apart, this leaves at least
+five moves to the other endpoint.
+
+91
+00:04:49,800 --> 00:04:54,767
+The genus-three census excludes every
+distance-five pair below fifty crossings.
+
+92
+00:04:54,937 --> 00:04:58,378
+So three eighths of the original count must be at
+least fifty.
+
+93
+00:04:58,548 --> 00:05:00,781
+Rounding up gives a hundred and thirty-four.
+
+94
+00:05:01,200 --> 00:05:05,352
+With four or more handles the lower bound is two
+hundred and sixty-seven.
+
+95
+00:05:05,522 --> 00:05:08,324
+The double torus attains a hundred and
+thirty-two.
+
+96
+00:05:08,494 --> 00:05:11,707
+That is the minimum on any closed orientable
+surface.

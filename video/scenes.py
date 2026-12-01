@@ -513,6 +513,76 @@ class Minimum(Timed):
         self.finish()
 
 
+class MoreHandles(Timed):
+    """Use the actual eight band weights of the 17-crossing genus-three pair."""
+    def construct(self):
+        title = strip_title('Could another handle lower the minimum?')
+        self.add(title)
+        self.cue('question')
+        baseline = words('132',0,.28,103,GOLD,True)
+        caption = words('attained on the double torus',0,-1.11,31,MUTED)
+        self.play(FadeIn(baseline),FadeIn(caption),run_time=.85)
+
+        self.cue('loop')
+        self.play(FadeOut(baseline),FadeOut(caption),run_time=.35)
+        nodes = [pos(-5.45,.85),pos(-1.7,.85),pos(-3.55,-1.86),pos(-3.55,.02)]
+        # The numbered edges are the bands of genus_three_witness.WITNESS.
+        edges = [(0,1,2,.68),(0,1,3,0),(2,3,3,.24),(2,3,3,-.24),
+                 (0,2,2,0),(1,3,2,0),(1,2,1,0),(0,3,1,0)]
+        labels = [(-3.56,1.76),(-3.56,1.00),(-3.97,-.97),(-3.13,-.97),
+                  (-4.76,-.63),(-2.46,.66),(-2.29,-.74),(-4.46,.35)]
+        bands, numbers = VGroup(),VGroup()
+        for (a,b,weight,bend),(lx,ly) in zip(edges,labels):
+            v = nodes[b]-nodes[a]
+            normal = pos(-v[1],v[0])/np.linalg.norm(v)
+            points = [nodes[a]+t*v+4*t*(1-t)*bend*normal for t in np.linspace(0,1,36)]
+            bands.add(path(points,LINE,4))
+            numbers.add(words(weight,lx,ly,25,WHITE))
+        vertices = VGroup(*(dot(p,BLUE,.09) for p in nodes))
+        panel = words('17 crossings',3.13,.95,43,WHITE,True)
+        self.play(LaggedStart(*(Create(b) for b in bands),lag_ratio=.10),
+                  FadeIn(vertices),FadeIn(numbers),FadeIn(panel),run_time=1.65)
+        self.cue('loop',.38)
+        self.play(bands[0].animate.set_stroke(GOLD,width=8),numbers[0].animate.set_color(GOLD),run_time=.6)
+        self.play(bands[1].animate.set_stroke(GOLD,width=8),numbers[1].animate.set_color(GOLD),run_time=.6)
+        cost = words('2 + 3 = 5',3.13,-.07,51,GOLD,True)
+        self.play(FadeIn(cost),FadeIn(words('crossings after one move',3.13,-.94,24,MUTED)),run_time=.55)
+        self.cue('fraction')
+        self.play(FadeOut(Group(*self.mobjects)),run_time=.38)
+        self.add(strip_title('What survives one move in genus three?'))
+        line = stroke(pos(-4.6,.57),pos(2.14,.57),LINE,6)
+        short = stroke(pos(-4.6,.57),pos(-4.6+6.74*3/8,.57),AQUA,9)
+        self.play(Create(line),FadeIn(words('N crossings',3.77,.6,39,WHITE,True)),run_time=.70)
+        self.play(Create(short),FadeIn(words('at most ⅜ N',-3.29,1.21,35,AQUA,True)),run_time=.75)
+        self.cue('fraction',.55)
+        self.play(FadeIn(words('6 moves',-3.55,-1.07,38,GOLD,True)),
+                  Create(stroke(pos(-2.03,-1.04),pos(-.90,-1.04),MUTED,3)),
+                  FadeIn(words('at least 5 remain',1.62,-1.07,36,WHITE,True)),run_time=.75)
+        self.cue('count')
+        self.play(FadeOut(Group(*self.mobjects)),run_time=.32)
+        self.add(strip_title('Fifty crossings must still remain'))
+        inequality = words('⅜ N ≥ 50',0,.68,72,AQUA,True)
+        self.play(FadeIn(inequality),run_time=.65)
+        self.cue('count',.60)
+        numeric = words('N ≥ 133⅓',0,-.55,48,WHITE,True)
+        integer = words('N ≥ 134',0,-.54,60,GOLD,True)
+        self.play(TransformFromCopy(inequality,numeric),run_time=.85)
+        self.cue('count',.80)
+        self.play(Transform(numeric,integer),run_time=.70)
+        self.cue('answer')
+        self.play(FadeOut(Group(*self.mobjects)),run_time=.35)
+        self.add(strip_title('Six moves on a closed orientable surface'))
+        for x,name,value,color in [(0,'3 handles','≥ 134',AQUA),(4.32,'4 or more','≥ 267',BLUE)]:
+            self.play(FadeIn(words(name,x,.89,28,MUTED)),
+                      FadeIn(words(value,x,-.16,54,color,True)),run_time=.42)
+        self.cue('answer',.41)
+        self.play(FadeIn(words('2 handles',-4.32,.89,28,MUTED)),
+                  FadeIn(words('132',-4.32,-.16,76,GOLD,True)),run_time=.60)
+        self.cue('answer',.65)
+        self.play(FadeIn(words('The overall minimum is 132',0,-1.85,37,GOLD,True)),run_time=.60)
+        self.finish()
+
+
 class Poster(Scene):
     def construct(self):
         self.camera.background_color=BG

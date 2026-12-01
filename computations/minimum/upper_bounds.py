@@ -15,7 +15,7 @@ from seven import SHIFT, WIDTHS
 MIXED_CASES = [
     (5, 6, ((4,9,7,7,4,9),22), ((29,30,7,7,30,29),13),
      (0,), (4,3,2,1,0,5,6,7,8,9,10,11), -8),
-    (6, 7, ((30,30,6,6,30,30),13), ((102,100,25,25,102,100),47),
+    (6, 7, ((30,30,6,6,30,30),59), ((101,102,24,24,100,103),205),
      (2,3), (4,10,9,1,7,6,5,11,3,2,8,0), -10)
 ]
 
@@ -165,7 +165,8 @@ def marked_upper_bounds():
     mate, circles = census.triangulations()[2]
     samples = json.loads(Path(__file__).with_name("witnesses.json").read_text(encoding="utf-8"))
     known = {d:set() for d in (5,6,7)}
-    for sample in samples+[dict(distance=7, word=chart_word(mate, circles, WIDTHS, SHIFT))]:
+    seven_seeds = [(WIDTHS, SHIFT), ((100,103,24,24,101,102),204)]
+    for sample in samples+[dict(distance=7,word=chart_word(mate,circles,w,s)) for w,s in seven_seeds]:
         word = tuple(sample["word"])
         known[sample["distance"]].update((crossing_key(word),crossing_key(transposed(word))))
     bounds = {}
@@ -213,9 +214,9 @@ def lower_table(last, seven, eight):
     bounds = {3:4,4:12,5:40,6:132,7:seven,8:eight}
     for n in range(7,last+1):
         t, u = bounds[n-1], bounds[n-2]
-        recurrence = (40*t+8*u-16+20)//21
+        recurrence = (16*t+8*u+8)//9
         # At least one of these two slope estimates holds for each diagram.
-        two_branches = min((30*t+8*u-12+15)//16, (60*t+10*u-24+30)//31)
+        two_branches = min((12*t+8*u+6)//7, (24*t+10*u+12)//13)
         bounds[n] = max(bounds.get(n,0),2*t,recurrence,two_branches)
     return bounds
 

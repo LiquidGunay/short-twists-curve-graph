@@ -15,7 +15,7 @@ The subsequent census in this project obtains \(m_5=40\) and \(m_6=132\), with m
 
 The project's previous 196-crossing example gives a concrete upper bound for \(m_6\). Its optimality proof in §7 applies when one endpoint is a single twist of the other about an axis at distance four. The unrestricted genus-two lower bound supplied by Jin and Menasco is 48. For \(g\ge3\) their theorem gives \(8(2g-1)\) at distance six. Taking the minimum over all connected closed orientable surfaces of genus at least two therefore yields a literature lower bound of 40, attained as a *bound* at genus three. [Previous manuscript, §§2 and 7](short-twists.pdf) · [Jin and Menasco, Theorem 1.3](https://arxiv.org/pdf/2008.09665v4#page=3)
 
-If the genus is allowed to vary among closed orientable surfaces with genus at least two, the new genus-two example gives an upper bound of 132. Jin and Menasco's bound gives \(8(2g-1)\ge136\) for \(g\ge9\). Therefore any improvement on 132 must occur in genera three through eight. The exact minimum across those surfaces is outside the present census. [Jin–Menasco, Theorem 1.3](https://arxiv.org/pdf/2008.09665v4#page=3)
+When genus was allowed to vary, the genus-two example initially supplied an upper bound of 132. Jin and Menasco's bound already gave \(8(2g-1)\ge136\) for \(g\ge9\), leaving genera three through eight to check. The 2 December companion note resolves those cases by combining the weighted graph systole theorem with a genus-three census. It proves that the overall minimum is 132 and that every minimizing pair lies in genus two. [Jin–Menasco, Theorem 1.3](https://arxiv.org/pdf/2008.09665v4#page=3) · [Proof across genera](minimum-across-genera.pdf)
 
 ## Two deductions for an exhaustive search
 

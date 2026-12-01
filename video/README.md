@@ -1,6 +1,6 @@
 # Six moves on a double torus
 
-This animated companion follows a particular pair of curves from twelve initial crossings through one and two Dehn twists. It compares the twelve- and thirteen-crossing starting pairs with the fourteen-crossing example that attains six. The final chapter reconstructs an unrestricted minimizer from six bands and explains why all smaller pairs admit a shortcut. The MP4 has eight chapters and selectable English subtitles. [Watch the film](six-moves.mp4) · [Captions](captions.vtt) · [Spoken script](script.json)
+This animated companion follows a particular pair of curves from twelve initial crossings through one and two Dehn twists. It compares the twelve- and thirteen-crossing starting pairs with the fourteen-crossing example that attains six. The eighth chapter reconstructs a minimizer from six bands. The ninth animates the weighted cut graph of a 17-crossing genus-three pair and shows why extra handles cannot lower the answer below 132. The 5 minute 12 second MP4 has nine chapters and selectable English subtitles. [Watch the film](six-moves.mp4) · [Captions](captions.vtt) · [Spoken script](script.json)
 
 ## Chapters
 
@@ -14,6 +14,7 @@ This animated companion follows a particular pair of curves from twelve initial 
 | 2:23 | The census and the 14-crossing witness |
 | 3:03 | A geodesic of length seven |
 | 3:34 | The unrestricted minimum of 132 crossings |
+| 4:20 | Can another handle do better? |
 
 ## Rebuild the film
 

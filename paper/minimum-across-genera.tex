@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{pine}{RGB}{17,85,83}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\repo}{https://github.com/LiquidGunay/short-twists-curve-graph}
+\newcommand{\codefile}[2]{\href{\repo/blob/main/#1}{#2}}
+\setlength{\parskip}{3pt}\setlength{\emergencystretch}{1.7em}\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Minimum crossings when the genus may vary}\\[7pt]
+{\small Computer-assisted research note \(\cdot\) 2 December 2026}
+\end{center}
+\begin{abstract}
+Let \(m_d(g)\) be the least geometric intersection number of vertices
+at distance \(d\) in the curve graph of a closed orientable surface of
+genus \(g\ge2\). On the genus-three surface \(m_4(3)=17\). Exactly
+eighteen unordered pairs attain it up to homeomorphism. Across
+all \(g\ge2\), the least intersection number at distance six is
+\(\mathbf{132}\). A genus-two example attains it. A weighted graph
+systole estimate and a second genus-three census show that higher
+genera require more crossings.
+\end{abstract}
+
+\section{A bound that distinguishes genera}
+Write \(L_d(g)\) for the minimum over distances \emph{at least} \(d\).
+A pair \(a,b\) at distance at least three fills the surface: a complementary
+essential curve would give a path of at most two edges. Put \(N=i(a,b)\).
+The union has \(N\) vertices and \(2N\) edges, and all its faces are disks.
+Euler's formula gives \(N\ge2g-1\). Genus two has the stronger
+\(L_3(2)=4\).
+
+\begin{lemma}\label{spine}
+Let \(2\le r\le\min(9,2g-1)\). For \(d\ge4\),
+\[
+       L_d(g)\ \ge\ \left\lceil L_{d-1}(g)/s(r)\right\rceil ,
+\]
+where \(s(4)=4/9,\ s(5)=3/8,\ s(7)=3/10,\ s(9)=1/4\).
+\end{lemma}
+\begin{proof}
+Cut along \(a\) and group the resulting arcs of \(b\) into parallel bands.
+Shrink each complementary polygon to a vertex and each band to its dual
+edge. This graph is a spine of the cut surface. Give the edge the number
+of arcs in its band as weight; total weight is \(N\). Each vertex-simple
+circuit can be drawn as an embedded curve \(z\) disjoint from \(a\),
+with at most its weight in crossings with \(b\). Its reduced edge path
+is nontrivial in the spine. The cut surface is incompressible, so \(z\)
+is essential on the closed surface.
+
+If \(a\) is nonseparating, the spine is connected of rank \(2g-1\). If
+\(a\) separates, join the two spines by a formal bridge of weight zero.
+The result has rank \(2g\), and every simple circuit belongs to one
+original component. Keep a spanning tree and \(r\) other edges.
+This connected subgraph has rank \(r\) and total weight at most \(N\).
+The weighted graph theorem of Kennard, Wiemeler and Wilking
+\cite[Theorem B]{KWW} gives a simple circuit of weight at most \(s(r)N\).
+As \(s(r)<1\), its curve cannot represent \(a\), since \(i(a,b)=N\).
+Then \(d(z,b)\ge d(a,b)-1\) and \(L_{d-1}(g)\le i(z,b)\le s(r)N\).
+\end{proof}
+
+In genus three the factor is \(8/3\). For \(g\ge4\) it is at least
+\(10/3\), so \(L_3(g)\ge7\) gives \(L_4(g)\ge24,\ L_5(g)\ge80,\)
+and \(L_6(g)\ge267\). For \(g\ge5\) one can use the factor four.
+These geometric deductions use the published weighted graph estimates
+with no new graph systole constants.
+Under the disjointness convention the sphere has no vertices and the
+torus has no edges between distinct essential curve classes.
+
+\clearpage
+\section{The genus-three minimum at distance four}
+\begin{theorem}\label{four}
+On the closed surface of genus three \(m_4(3)=L_4(3)=17\).
+There are eighteen unordered minimizing classes under homeomorphisms
+of either orientation.
+\end{theorem}
+Mahanta and Palaparthi give \(m_4(3)\le25\) by twisting a minimally
+intersecting filling pair \cite{MP}. Glenn, Menasco, Morrell and Morse
+had given \(m_4(3)\le29\) \cite[Theorem 1.8]{MICC}. Here is one
+17-crossing pair. Number crossings in order along \(a\), then read
+these labels along \(b\), with the signs indicating crossing orientation:
+\[
+ (1,12,8,15,5,11,7,3,9,16,6,2,13,14,4,10,17).
+\]
+The cyclic orders at the crossings determine an oriented ribbon.
+Capping its boundary circles specifies the closed surface.
+
+\paragraph{The lower bound.}
+Lemma~\ref{spine} and Euler's bound \(L_3(3)\ge5\) give \(L_4(3)\ge14\).
+If \(a\) separates, the genus-two side of the cut has one boundary
+circle and its spine has rank four. The arcs on that side have total
+weight \(N/2\), since traversal of \(b\) alternates sides of \(a\).
+Consequently its shortest circuit has weight at most \(2N/9\).
+At target four the weight must be at least five, ruling out \(N\le22\)
+with a separating endpoint.
+
+For the nonseparating case the positive bands have a connected oriented
+spine of rank five with two boundary cycles. Minimal position rules
+out one-sided polygons in the cut diagram. Two-sided polygons merely
+record parallel bands and disappear when those bands are combined.
+Every vertex in the resulting graph has degree at least three. Writing
+\(V,E\) for its numbers of vertices and edges gives
+\(1\le V\le8,\ E=V+4\). Conversely such a ribbon graph and positive
+integral edge weights prescribe the arcs in the cut surface. The weights
+on each boundary must sum to \(N\). After numbering the ends in compatible
+directions, every order-preserving reattachment is a cyclic shift.
+Only shifts giving a single second curve need a distance test.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+\(N\)&Admissible weights&Shifts&Connected&Short paths&Retained\\\midrule
+14&2&28&8&8&0\\
+15&279&4,185&970&970&0\\
+16&3,954&63,264&13,445&13,445&0\\
+17&26,933&457,861&104,420&104,292&128\\\bottomrule
+\end{tabular}
+\end{center}
+Here a weight is admissible if both boundaries balance and every
+vertex-simple circuit has weight at least five. For each connected gluing
+try such circuits on each endpoint's cut surface. For the resulting
+neighbor \(z\), count the boundary cycles \(F\) of the ribbon for
+\(z\cup b\). If it has \(I>0\) crossings, its capped genus is
+\((2+I-F)/2\). When this is less than three there is a common disjoint
+vertex, giving a path of length at most three from \(a\) to \(b\).
+Disjoint or equal last vertices also finish the path. These explicit
+positive tests account for every connected gluing through 16.
+The signed cyclic orders identify the 128 remaining gluings with
+eighteen unordered ribbon classes. Minimal filling ribbons determine
+their ambient surface up to homeomorphism by capping disks.
+
+\paragraph{Certifying the boundary cases.}
+On each of the eighteen signed words the first-neighbor algorithm of
+Birman, Margalit and Menasco excludes every three-edge path \cite{BMM}.
+Independently, one checks that \(L_5(3)\ge\lceil(8/3)17\rceil=46\)
+after the lower exclusion through 16. Thus every such word has distance
+exactly four. For the displayed word two disjoint moves leave five
+and then one crossing. A common disjoint curve supplies the last two
+edges. The larger uniform reference-arc bound of two produces 496
+possible first moves for a three-edge shortcut; all 496 children fill.
+\codefile{computations/minimum/genus-three-four.txt}{Four-distance census} and
+\codefile{computations/minimum/genus_three_witness.py}{boundary verifier}.
+
+\clearpage
+\section{Checking the coverage and the overall minimum}
+\paragraph{Two ways to count the spines.}
+At a root dart name its polygon first and give its darts cyclic numbers
+starting at the root. Pair the first unused named dart either to another
+unused named dart or to the first dart of a new polygon. In the second
+case choose the new polygon's degree and name its darts in cyclic order.
+This procedure finds every connected rooted rotation system exactly once.
+Retain the systems with exactly two boundary cycles. Forgetting the root
+by comparing the cyclic rotation and edge pairing from every possible dart
+gives 21,819 oriented systems.
+
+Independently fix the labeled vertex cycles and count the pairings with
+one or two faces. Pairing their first dart to a dart on another vertex
+merges lists of lengths \(d,h\) into a list of length \(d+h-2\), in \(h\)
+ways. Pairing within its own list splits it into lengths \(j,d-2-j\)
+for \(0\le j\le d-2\). These operations preserve the boundary components
+of the thickened graph. An isolated vertex contributes one face.
+To obtain connected two-face pairings, subtract every split into two
+one-face components, distinguishing the part containing the first vertex.
+For \(n_j\) vertices of degree \(j\), multiply by
+\(2E/\prod_j j^{n_j}n_j!\) to mark a root and remove vertex labels
+and starting darts. A connected orientable map has trivial stabilizer
+once a dart is fixed. This gives the rooted counts for \(V=1,\ldots,8\):
+\[
+    483,\quad6{,}324,\quad31{,}500,\quad80{,}511,\quad
+    116{,}640,\quad97{,}137,\quad43{,}461,\quad8{,}112 .
+\]
+Their sum, 384,168, agrees with the generating program.
+\codefile{computations/minimum/genus_charts.py}{Independent exact recurrence}.
+
+\paragraph{The four crossing counts that decide distance six.}
+Theorem~\ref{four} gives \(L_5(3)\ge46\). To show \(L_5(3)\ge50\),
+use the same genus-three spines, this time requiring every simple circuit
+to have weight at least 17. If a cut endpoint separates, the genus-two
+side gives \(2N/9\ge17\), already excluding all four counts.
+For a connected gluing, a first move leaving fewer than 17 crossings
+gives distance at most four by Theorem~\ref{four}. Otherwise repeat
+the vertex-simple circuit search and terminal ribbon test used above.
+Every successful test is an upper path; the list of such paths need
+not be complete for this exclusion.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+\(N\)&Admissible weights&Shifts&Connected&Found a path of length \(\le4\)\\\midrule
+46&2&92&32&32\\
+47&752&35,344&8,542&8,542\\
+48&16,055&770,640&170,310&170,310\\
+49&153,582&7,525,518&1,665,088&1,665,088\\\bottomrule
+\end{tabular}
+\end{center}
+The equality in the last two columns accounts for every connected pair
+at these sizes. The
+\codefile{computations/minimum/genus_three.cpp}{checker} and
+\codefile{computations/minimum/genus-three-five.txt}{ledger} reproduce
+the four rows. The appendix explains the integer pruning for this table.
+
+\begin{theorem}
+Over all closed, connected, orientable surfaces of genus at least two,
+the respective minimum intersection numbers at distances five and six
+are \(40\) and \(132\). Every minimizing pair lies in genus two.
+\end{theorem}
+\begin{proof}
+The genus-three exclusion gives \(L_5(3)\ge50\), hence
+\(L_6(3)\ge\lceil(8/3)50\rceil=134\). In genus at least four the
+bounds are 80 and 267. The genus-two witnesses for 40 and 132 have
+the claimed exact distances and match the genus-two lower bounds
+\cite{Min}.
+\end{proof}
+There is also a consequence for Mahanta's twist question. If
+\(d(x,T_c^jx)=6\) with \(j\ne0\), the folded path gives \(d(x,c)\ge4\).
+The twist intersection number is \(|j|i(x,c)^2\), at least \(17^2\)
+in genus three and \(24^2\) in higher genus. Thus the sharp genus-two
+twist cost of 196 is also the overall twist cost at six. At seven
+or eight the axis must be at distance at least five, so outside
+genus two the twist cost is at least \(50^2\). The genus-two
+distance-seven twist of cost 1,600 is therefore globally optimal as well.
+
+\clearpage
+\section*{Appendix. Integer certificates for the width search}
+For each vertex-simple circuit \(C\), a candidate positive width \(w\)
+must satisfy \(\sum_{e\in C} w_e\ge t\), with \(t=17\) at target five.
+The balance equation is \(\sum b_e w_e=0\), where \(b_e\) is the
+number of ends of \(e\) on the first boundary minus one.
+Put \(x_e=w_e-1\ge0\), and write \(E\) for the number of edges.
+Choose nonnegative integers \(d_C\), an integer \(v\), and a positive
+integer \(D\) at least every load \(\ell_e=\sum_{C\ni e}d_C+v b_e\).
+For every admissible positive vector of total \(N\),
+\[
+\begin{split}
+ D(N-E)-\sum_C d_C(t-|C|)+v\sum_e b_e
+ &=\sum_e(D-\ell_e)x_e\\
+ &\quad+\sum_C d_C\left(\sum_{e\in C}w_e-t\right).
+\end{split}
+\]
+Every summand on the right is nonnegative. Replace \(N\) on the left
+by the largest size under test. A negative result excludes the entire
+chart. Otherwise it bounds each summand separately, giving integral
+upper bounds on individual widths and circuit sums. The implementation
+uses a simplex tableau to propose multipliers, rounds them to integers,
+then sets \(D=\max(3600,\max_e\ell_e)\). The displayed identity
+justifies each exclusion for \emph{any} proposed multipliers.
+
+Finally impose the circumference range, balance, and all the circuit
+inequalities. On an integer box, bound a variable using the largest
+and smallest possible contribution of the other variables in the same
+constraint. Empty boxes are excluded. Whenever a variable still has two
+or more possible values, bisect its integer interval and search both
+halves. A singleton box produces one gluing test for every shift.
+At target four an independent direct composition enumeration produces the
+same per-size counts and the same multiset of all 128 boundary words.
+\codefile{computations/minimum/width_constraints.hpp}{Integer search and identities}.
+
+For a second distance check at target five, require the shortest circuit
+on \emph{both} cut spines to have weight at least 17. At sizes 46 through
+49 this leaves, respectively, 0, 26, 148 and 598 presentations. These
+represent 0, 3, 20 and 69 unordered classes. A separate normal-curve
+program constructs a path of length at most four for each class; it
+tests the last pair by counting the faces of its ribbon.
+\codefile{computations/minimum/genus-three-girth.txt}{Remaining words} and
+\codefile{computations/minimum/genus_three_witness.py}{path verifier}.
+
+\begin{thebibliography}{9}\small
+\bibitem{BMM} J. Birman, D. Margalit and W. Menasco,
+\href{https://arxiv.org/abs/1408.4133}{Efficient geodesics and an effective algorithm for distance in the complex of curves}.
+\bibitem{MICC} P. Glenn, W. Menasco, K. Morrell and M. Morse,
+\href{https://arxiv.org/abs/1408.4134}{MICC: A tool for computing short distances in the curve complex}.
+\bibitem{KWW} L. Kennard, M. Wiemeler and B. Wilking,
+\href{https://arxiv.org/pdf/2212.08152#page=3}{Positive curvature, torus symmetry, and matroids}, Theorem B.
+\bibitem{MP} K. Mahanta and S. Palaparthi,
+\href{https://doi.org/10.1016/j.topol.2022.108137}{Distance 4 curves on closed surfaces of arbitrary genus}.
+\bibitem{Min} \codefile{paper/minimum-six.pdf}{Minimum intersections at distances five and six on the double torus}.
+\end{thebibliography}
+\end{document}

@@ -29,6 +29,13 @@ The proof only needs the implication that a short path found by the program exis
 
 ## Distances seven and eight
 
+The paper's three-slope lower recurrence can be replayed in exact rational arithmetic. At each vertex of the two width polytopes, the mean displacement error on the admissible sheets is at most half the excess over twice the previous minimum. The second command constructs the test loops for one specified gluing. [Geometric proof](../../paper/progressive-bounds.pdf#page=8)
+
+~~~sh
+python computations/minimum/midpoint_slopes.py
+python computations/minimum/midpoint_slopes.py --diagram 132 2 77 78 20 20 77 78 159
+~~~
+
 The minimum at distance seven is 454. The C++17 checker measures short loops in the weighted dual graph, then tests remaining connected gluings for a short path. At distance seven the ledger covers every integer from 301 through 453. At distance eight doubling gives 908, and the next ledger excludes 908 through 1,024. [Proof](../../paper/progressive-bounds.pdf) · [Distance-seven rows](seven-seams.csv) · [Distance-eight rows](eight-seams.csv)
 
 ~~~sh
@@ -71,6 +78,8 @@ The separate distance-eight twist calculation uses the direct checker to enumera
 
 ### Checking the 48-crossing seed
 
+For integer multiples of its six band widths, an independent shift census examines every one of the 54,144 gluings at smaller scales. Each either fails to produce a single curve or admits at most seven moves. At scale 48, the only two shifts retained represent the same unordered pair. Run `python computations/minimum/scaled_widths.py --checker ./seam_sieve` to compare their entire signed diagrams after exchanging the endpoints. [Per-scale counts](scaled-eight.csv)
+
 In chart 2 use widths $(5,10,9,9,5,10)$ and shift 27. The starting curves have distance five. After a unit twist their 2,304-crossing diagram admits six disjoint moves leaving 720, 237, 52, 17, 4 and 1 crossings with the other endpoint. A curve meeting the endpoint once has a common neighbor with it, so the route uses eight edges. Lean independently constructs this path. It also enumerates 402 possible first moves for a seven-edge shortcut. [Witness replay](twist_eight.py) · [Lean checks](../../proof/EightExample.lean)
 
 ~~~sh
@@ -94,6 +103,21 @@ To generate a curve moved a prescribed number of edges by one fixed nonseparatin
 ~~~sh
 python computations/minimum/fixed_twist.py 6 --from-base
 ~~~
+
+## Minimum when the genus may vary
+
+The genus-three verifier enumerates every connected positive-band spine, its integral widths and every boundary shift. Its two enumeration modes at target four give the same width counts, connected counts and individual retained words. An independent recurrence counts all 384,168 rooted spines. At target five the completed 46–49 census excludes 1,843,972 connected presentations. The graph systole lemma in the paper covers separating cuts and larger genera. [Proof across genera](../../paper/minimum-across-genera.pdf) · [Four-distance output](genus-three-four.txt) · [Five-distance output](genus-three-five.txt)
+
+~~~sh
+c++ -O3 -std=c++17 computations/minimum/genus_three.cpp -o genus_three
+python computations/minimum/genus_charts.py 3
+python computations/minimum/genus_three_witness.py --all-classes --checker ./genus_three
+./genus_three 3 46 49 five
+./genus_three 3 46 49 five-girth > girth.txt
+python computations/minimum/genus_three_witness.py --five-girth girth.txt
+~~~
+
+In the last two commands, checking the shortest circuit after cutting at each endpoint leaves 772 presentations, or 92 unordered classes. The Python program constructs a path of length at most four for each class using triangulated polygons and the full ribbon face count. [Retained words and per-size totals](genus-three-girth.txt)
 
 ## Reproduce the separate discovery computation at distances five and six
 

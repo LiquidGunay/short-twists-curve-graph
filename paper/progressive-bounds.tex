@@ -68,10 +68,10 @@ Distance & Lower bound & Upper bound & Upper construction\\
 \midrule
 7 & \(\lseven\) & 454 & marked seven-edge example\\
 8 & 1,025 & 9,600 & six twists of a distance-five pair\\
-9 & 2,130 & 39,804 & two marked systems and one diagonal flip\\
-10 & 4,453 & 139,392 & eight twists of a distance-six pair\\
-11 & 9,306 & 569,642 & two marked systems and two flips\\
-12 & 19,448 & 2,061,160 & ten twists of a distance-seven pair\\
+9 & 2,242 & 39,804 & two marked systems and one diagonal flip\\
+10 & 4,928 & 139,392 & eight twists of a distance-six pair\\
+11 & 10,823 & 569,630 & two marked systems and two flips\\
+12 & 23,772 & 2,061,160 & ten twists of a distance-seven pair\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -372,7 +372,7 @@ listed as images of \(0,\ldots,11\).
 \toprule Target & \(x\) & \(y\)\\
 \midrule
 9 & \((4,9,7,7,4,9),\ 22\) & \((29,30,7,7,30,29),\ 13\)\\
-11 & \((30,30,6,6,30,30),\ 13\) & \((102,100,25,25,102,100),\ 47\)\\
+11 & \((30,30,6,6,30,30),\ 59\) & \((101,102,24,24,100,103),\ 205\)\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -410,15 +410,17 @@ distinct. Sum over the \(PQ\) pairs and add the exterior cost \(E\).
 \toprule Target & \(PQ\) & \(E\) & \(\sum h\) & Powers & Drawn intersections\\
 \midrule
 9 & 5,280 & 120 & \(-2,556\) & \(-8,7\) & 39,804 and 39,636\\
-11 & 59,928 & 300 & \(-29,990\) & \(-10,9\) & 569,590 and 569,642\\
+11 & 59,928 & 288 & \(-29,938\) & \(-10,9\) & 569,630 and 569,578\\
 \bottomrule
 \end{tabular}
 \end{center}
 All offsets satisfy \(|h|\le2\), so each column can use
-\(E+|\sum h-kPQ|\). The combined \(y\)-shifts are 116 and 249.
+\(E+|\sum h-kPQ|\). The combined \(y\)-shifts are 116 and 407.
 With no flip, \(x=(2,11,7,7,2,11)\) at shift 4 and
 \(y=(30,30,6,6,30,30)\) at shift 59 give the intermediate distance-nine
-bound 40,120. The single flip lowers that to 39,804.
+bound 40,120. The single flip lowers that to 39,804. At distance eleven,
+using the other 454-crossing class lowers the former bound of 569,642
+to 569,630.
 \filelink{computations/minimum/upper_bounds.py}{The integer replay}
 checks the side relabelings, marked words, endpoint orders and all
 individual strand counts.
@@ -504,151 +506,139 @@ sharpness at this lower endpoint.
 \filelink{computations/minimum/twist_lower.py}{Marked-seed census and path replay}.
 
 \clearpage
-\section{A quantitative improvement on doubling}
-For \(n\ge5\) the genus-two charts give the uniform inequality
+\section{A lower bound from three test slopes}
+Put \(N=m_n,\ t=m_{n-1},\ u=m_{n-2}\), where \(n\ge5\). We prove
 \begin{equation}\label{stablebound}
-       21m_n \ \ge\ 40m_{n-1}+8m_{n-2}-16 .
+  9N\ge16t+8u
 \end{equation}
-Here the coefficients are explicit and can be improved if the displacement
-of the band ends is estimated more precisely.
-
-\paragraph{Comparison with four equal bands.}
-Put \(N=m_n,\ t=m_{n-1},\ \Delta=N-2t\ge0\). If \(N\ge3t\),
-\eqref{stablebound} follows already from \(m_{n-2}\le t/2\).
-Otherwise only charts 2 and 4 are possible, with the constraints
-on page 3 now using \(t\). Write \(L=t+u,\ R=t+v\), so that
-\(u+v+2c=\Delta\), with \(c=0\) in chart 4. Write the four main
-widths as \(L/2\pm\alpha,\ R/2\pm\beta\). The four-cycle constraint gives
+and the stronger pair of alternatives
+\begin{equation}\label{branches}
+   7N\ge12t+8u\qquad\text{or}\qquad13N\ge24t+10u .
+\end{equation}
+If \(N\ge3t\), all three inequalities follow from \(2u\le t\).
+Otherwise put \(\Delta=N-2t\) and \(k=N/4\). Only charts 2 and 4
+are possible. Their four main bands have widths \(L/2\pm\alpha\)
+and \(R/2\pm\beta\). Write \(L=t+v,\ R=t+w\). The circuit constraints give
 \[
+       v+w+2c=\Delta,\qquad
        |\alpha|+|\beta|\le\Delta/2+c .
 \]
-Give each main band reference width \(k=N/4\) and the other bands
-reference width zero. Both boundary partitions have circumference \(N\).
-At either boundary let \(F\) be cumulative actual width minus cumulative
-reference width, interpolating linearly along each band's fractional
-position. Write \(R_T,R_B\) for its ranges (maximum minus minimum)
-on the top and bottom. We claim \((R_T+R_B)/2\le5\Delta/4\).
+Here \(c\) is the width of each connector in chart 2 and \(c=0\) in chart 4.
 
-For \(\Delta=0\) this is immediate. Otherwise scale to \(\Delta=1\).
-The four differences of main widths are \(u/2-1/4\pm\alpha\) and
-\(v/2-1/4\pm\beta\). In chart 2 each added band has difference \(c\).
-The range of prefix sums is a maximum of linear functions, so the
-claimed left side is convex. Test the simplex vertices of
-\(u+v+2c=1\), taking at each the four diamond vertices
-\((\alpha,\beta)=(\pm(1/2+c),0),(0,\pm(1/2+c))\).
-These generate the full polytope by convex combinations because the
-diamond radius is affine in \(c\). The table gives the maximum over
-its four vertices, evaluating the two cyclic band lists.
+\paragraph{Four squares and three circles.}
+Give the four main bands reference width \(k\) and collapse the connectors.
+In units of \(k\) the two sides of the seam have circumference four.
+The cyclic orders of the through bands are \(0123\) and \(0321\) after
+choosing compatible origins and relabeling. Thus the four rectangles form
+a square-tiled cover of the torus. Advancing horizontally sends sheet
+\(j\) to \(j+1\); crossing vertically sends it to \(-j\bmod4\).
+A primitive slope \((p,q)\) with \(q\) odd returns after \(q\) seam
+crossings by a permutation \(j\mapsto-j+b\) with \(b\equiv p\bmod2\).
+For even \(p\) two sheets give degree-one lifts. For odd \(p\) all four
+give degree-two lifts. Each lifted circle is simple and crosses the
+seam coherently, so it is essential.
+
+On sheet \(j\), start at \(x=j+1/(2q)\). A strand runs in the collar
+from \(x\) to \(y=x+p/q\). Its next starting point is
+\((-\lfloor y\rfloor\bmod4)+\{y\}\). Retain every starting sheet that
+returns to itself after \(eq\) strands, where \(e\) is the degree just
+specified. In the original chart, place each end at the same fraction
+of its main band. Outside the collar the strands follow parallel arcs
+and avoid the second curve. A zero-width band still accommodates a
+parallel test arc. The circular order and hence simplicity are preserved.
+
+For a real reference shift \(s_0\), choose \(j,\varepsilon,h\) with
+\(s_0=2jk+\varepsilon h,\ 0\le h\le k,\ \varepsilon=\pm1\).
+The horizontal displacement relative to \(s_0\), summed in absolute
+value along one lifted circle, is \(e|kp-qs_0|\). We use three slopes:
 \begin{center}\small
-\begin{tabular}{lccc}
-\toprule & \((u,v,c)=(1,0,0)\)&\((0,1,0)\)&\((0,0,1/2)\)\\
-\midrule
-Chart 2 & \(3/4\)&\(3/4\)&\(5/4\)\\
-Chart 4 & \(3/4\)&\(3/4\)&---\\
-\bottomrule
-\end{tabular}
-\end{center}
-The boundary lists in band labels are \(012452,134530\) in chart 2
-and \(0352,13451240\) in chart 4.
-The \filelink{computations/minimum/progress.py}{rational arithmetic replay}
-evaluates the two charts from their side pairings. Reversing or rotating
-a cyclic list leaves its range unchanged.
-
-\paragraph{Three short test slopes.}
-Contract the zero connectors of the reference diagram. The four main
-arcs have cyclic order \(0123\) at the top and \(0321\) on the reversed
-bottom, up to cyclic origins and relabeling, by the two chart lists.
-They are the vertical bands in a four-square torus cover. Its horizontal
-sheet permutation is \(j\mapsto j+1\), its vertical permutation is
-\(j\mapsto-j\) on \(\mathbb Z/4\), and the seam is the full horizontal
-waist. Measure position along it in units of \(k\) per square. For a
-reference shift \(s_0\) to be chosen below, put
-\(s_0=2jk+\varepsilon h\), with \(0\le h\le k\) and
-\(\varepsilon\in\{-1,1\}\), choosing the nearest multiple of \(2k\).
-A primitive torus slope \((p,q)\) with \(q\) odd induces the
-permutation \(v\mapsto-v+b\), \(b\equiv p\bmod2\). Each horizontal
-crossing adds a unit and each vertical crossing reverses the sheet
-label. Hence a generic circle of the slope has a lifted component of
-degree \(e=1\) for even \(p\), or \(e=2\) for odd \(p\). Its image
-on the torus has nonzero homology, so the lift is essential.
-
-\begin{center}\small
-\begin{tabular}{clrr}
-\toprule Choice & \((p,q)\) & \(eq\) & \(e|qs_0-kp|\)\\
-\midrule
+\begin{tabular}{lccc}\toprule
+ & \((p,q)\) & seam crossings \(eq\) & reference displacement\\ \midrule
 1 & \((2j,1)\) & 1 & \(h\)\\
 2 & \((6j+2\varepsilon,3)\) & 3 & \(|3h-2k|\)\\
-3 & \((2j+\varepsilon,1)\) & 2 & \(2(k-h)\)\\
-\bottomrule
+3 & \((2j+\varepsilon,1)\) & 2 & \(2(k-h)\)\\ \bottomrule
 \end{tabular}
 \end{center}
-\clearpage
-To obtain the last column, put the horizontal displacement of the test slope into the
-seam collar. Inside the horizontal cylinder slide each strand horizontally
-at each height, fixing its ends at the square identifications, until its
-pieces outside the collar are vertical. Thus each of the \(eq\) strands
-advances by \(kp/q\) in the collar. Their total absolute displacement
-relative to the reference shift is \(e|qs_0-kp|\).
-This construction uses real band widths and an actual simple test
-curve \(z\). It works whether or not the reference shift closes to a
-single integral curve.
 
-\paragraph{Transfer back to the integer diagram.}
-Use the same four main band routes for \(z\) on the cut surface. Place
-each end at the same fraction of its main band as in the reference,
-reversing the fraction on the mate. The strands of \(z\) and \(b\)
-can then be drawn disjoint outside the collar. A band of width zero
-still admits a parallel test arc in its empty strip. Perturb the test
-curve to avoid ties. Write \(C_T,C_B\) for the midpoints between the
-maximum and minimum of \(F_T,F_B\), using the compatible collar
-orientations. Given the actual shift \(s\), choose
-\(s_0=s-C_B+C_T\). The centered endpoint errors are at most
-\(R_T/2,R_B/2\). Place the integer strands at the midpoints of
-unit subintervals in each band. Counting ends before a fractional
-position then rounds its coordinate to the nearest integer, with error
-at most \(1/2\) on either boundary.
-
-A test strand running from lifted gap \(A\) to lifted gap \(B\)
-crosses exactly \(|B-A-s|\) of the straight collar strands of \(b\).
-Indeed these strands are ordered in the strip, and the gap indices
-on the two sides differ by that amount after the shift. Periods of
-the two partitions are both \(N\), so comparing lifted endpoints
-introduces no additional error for a strand that wraps. For one
-strand, the absolute change in the displacement relative to the shift
-is therefore at most \(E=(R_T+R_B)/2+1\le5\Delta/4+1\).
-The three choices have respective crossing bounds
+\paragraph{Controlling the error on the sheets.}
+Let \(A_T(x),A_B(x)\) be the positions on the actual top and bottom
+boundaries corresponding to position \(x\) in the reference diagram.
+Within a through band these are the actual prefix width plus its width
+times the fractional position. Lift them with period increment \(N\).
+Write \(F_T(x)=A_T(x)-kx,\ F_B(x)=A_B(x)-kx\), both periodic, and put
 \[
-        h+E,\qquad |3h-2k|+3E,\qquad 2(k-h)+2E .
+ C=\tfrac14\int_0^4(F_B-F_T),\qquad s_0=s-C .
 \]
-One is always at most \(k/2+2E\). Use the first if \(h\le k/2+E\)
-and the third if \(h\ge3k/4\). In the remaining interval \(E<k/4\)
-and \(|3h-2k|\le k/2-E\), so the second suffices.
-The chosen circle has \(i(a,z)\le3<L_3\), hence \(d(a,z)\le2\).
-Then \(d(z,b)\ge n-2\), giving \(m_{n-2}\le N/8+5(N-2t)/2+2\).
-Rearranging proves \eqref{stablebound}.
+For each of the three slopes, the mean of
+\(\lvert F_B(y)-F_T(x)-C\rvert\) over the retained sheets and their
+strands is at most \(\Delta/2\). This average is what allows a smaller
+error than bounding the two ends separately.
 
-\paragraph{Sharper use of the three slopes.}
-Write \(u=m_{n-2}\). On \(3h\le2k\), the lesser of the first and
-second costs is at most \((k+3E)/2\), their value at
-\(h=(k+E)/2\). On \(3h\ge2k\), the lesser of the second and third
-is at most \((2k+12E)/5\), their value at \(h=(4k-E)/5\).
-In each case one affine function increases and the other decreases.
-Substitute \(k=N/4,\ E\le5(N-2t)/4+1\). At least one of
-\begin{equation}\label{branches}
-  16N\ge30t+8u-12,\qquad 31N\ge60t+10u-24
-\end{equation}
-holds. If \(N\ge3t\), both follow from \(2u\le t\).
-With \(b_j=m_j-1\), each alternative implies its homogeneous
-version for \(b\). The smaller positive characteristic root of the
-two recurrences is \(\rho=(60+\sqrt{4840})/62=2.08984046\ldots\);
-the other is \((30+\sqrt{1412})/32\). Taking
-\(C=\min(b_3/\rho^3,b_4/\rho^4)>0\), induction gives
-\(m_n\ge1+C\rho^n\) in either branch. Jin and Menasco's published
-genus-two estimate gives \(12\cdot2^{n-4}\) for \(n\ge4\)
+\clearpage
+Here are the finite calculation and its justification. When \(\Delta=0\)
+all deviations vanish. Otherwise rescale to \(\Delta=1\). The deviations
+of the four main widths from \(k\) are \(v/2-1/4\pm\alpha\) and
+\(w/2-1/4\pm\beta\). On both boundaries, add the deviations as prefix
+sums and interpolate within each through band. In chart 2 the full band
+lists are \(012452\) and \(035431\); in chart 4 they are \(0352\)
+and \(04215431\), using the compatible bottom direction.
+If a through band starts at deviation \(a\) and has width deviation \(b\),
+its contribution to the mean of \(F\) is \((2a+b)/8\).
+Each centered strand error before taking absolute values is linear in the
+width deviations. Its mean absolute value is convex. It suffices to check
+\((v,w,c)=(1,0,0),(0,1,0),(0,0,1/2)\), omitting the last for chart 4,
+and the four diamond vertices
+\((\alpha,\beta)=(\pm(1/2+c),0),(0,\pm(1/2+c))\) at each.
+These vertices generate the polytope because the diamond radius is affine
+in \(c\). The sheet recurrence above gives the following maxima;
+\(p\) is taken modulo \(4q\).
+\begin{center}\small
+\begin{tabular}{c|cccccccc}\toprule
+\((p,q)\)&\((0,1)\)&\((2,1)\)&\((1,1)\)&\((3,1)\)&\((2,3)\)&\((4,3)\)&\((8,3)\)&\((10,3)\)\\\midrule
+Chart 2 & \(1/2\)&\(1/2\)&\(1/4\)&\(1/2\)&\(5/12\)&\(5/12\)&\(1/2\)&\(1/2\)\\
+Chart 4 & \(1/2\)&\(1/2\)&\(1/4\)&\(1/4\)&\(1/3\)&\(1/3\)&\(1/3\)&\(1/3\)\\\bottomrule
+\end{tabular}
+\end{center}
+For example, take chart 2, \(c=1/2,\alpha=1,\beta=0\) and slope
+\((2,3)\). The two returning lifts have centered errors
+\((-1/4,-1/4,-1/4)\) and \((1/12,1/12,1/12)\); their mean absolute
+error is \(1/6\). The \filelink{computations/minimum/midpoint_slopes.py}{rational replay}
+computes every entry from the original side pairings.
+
+\paragraph{Passing to integer intersections.}
+For an actual collar strand with real coordinates \(A,B\), use one
+common offset \(r\in(0,1)\) to place the equally spaced ends on both
+boundary circles. Its crossing count is
+\(\lvert\lfloor B+r\rfloor-\lfloor A+r\rfloor-s\rvert\).
+The four main bands join opposite sides in the same fractional order,
+so using the same offset keeps test strands parallel to the original
+arcs outside the collar. Ignore the finitely many ties.
+Since \(s\) is integral, monotonicity of the floor makes the signed
+difference have the weak sign of \(B-A-s\).
+Its mean absolute value over \(r\) is exactly \(|B-A-s|\), since
+\(\int_0^1\lfloor v+r\rfloor\,dr=v\). Apply this to every strand of
+every retained lift. Some lift and some common offset realize at most
+the average cost. The three resulting crossing bounds are therefore
+\[
+       h+E,\qquad |3h-2k|+3E,\qquad 2(k-h)+2E,\qquad E=\Delta/2.
+\]
+Each circle meets the seam at most three times, hence has distance at
+most two from it. Its distance from the second endpoint is at least
+\(n-2\), so \(u\) is at most each of the three upper bounds.
+Their minimum is at most \(k/2+2E\): use the first for
+\(h\le k/2+E\), the third for \(h\ge3k/4\), and the second in between.
+Substitution gives \eqref{stablebound}. On \(3h\le2k\), the first and
+second bounds cross at \(h=(k+E)/2\), giving \(u\le(k+3E)/2\).
+On \(3h\ge2k\), the second and third cross at \(h=(4k-E)/5\),
+giving \(u\le(2k+12E)/5\). This proves \eqref{branches}.
+
+The smaller positive characteristic root of the last two recurrences is
+\(\rho=(24+\sqrt{1096})/26=2.19638041\ldots\); the other is
+\((12+\sqrt{368})/14\). With \(D=\min(m_3/\rho^3,m_4/\rho^4)>0\),
+induction gives \(m_n\ge D\rho^n\) in either branch.
+Jin and Menasco give \(12\cdot2^{n-4}\) for \(n\ge4\)
 \cite[Theorem 1.3]{JM}.
-The \filelink{computations/minimum/square_shortcut.py}{square-cover replay}
-constructs the indicated integral test curve and returns its actual
-lifted gaps for any admissible input in charts 2 and 4.
+
 
 \clearpage
 \section{Every distance and the exponential rate}
@@ -695,7 +685,7 @@ and the last intersection count is \(J=9080^8/160\). Further folds
 of power 43 give distances \(2+40\cdot2^j\) and intersection
 counts \((43J)^{2^j}/43\). Taking roots in this subsequence yields
 \[
-          2.08984 < \rho \ \le\ H\ \le\ (43J)^{1/40}<5.989.
+          2.19638 < \rho \ \le\ H\ \le\ (43J)^{1/40}<5.989.
 \]
 The bounds \(m_r^2\le q_{2r-2}\le\min(2r-4,43)m_r^2\) give the same
 rate \(H\) for the even twist minima upon taking \((2r-2)\)-th roots.
@@ -757,7 +747,7 @@ limit from above by the first paragraph. This proves both claims.
 \end{proof}
 \filelink{proof/TranslationRatio.lean}{Lean proof of the limit from the two finite inequalities}.
 
-\begin{thebibliography}{11}\small\setlength{\itemsep}{1pt}
+\begin{thebibliography}{11}\footnotesize\setlength{\itemsep}{0pt}
 \bibitem{Ratio} T. Aougab and S. J. Taylor,
 \href{https://arxiv.org/abs/1510.00995}{Pseudo-Anosovs optimizing the ratio of Teichm\"uller to curve graph translation length}.
 \bibitem{BK} H. Baik and C. Kim,

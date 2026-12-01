@@ -49,5 +49,12 @@
     ["glue", "That makes a hundred and thirty-two crossings. Slide one boundary thirteen places and glue it to the other. The arcs join into one curve. Its distance from the first is exactly six."],
     ["lower", "Could we take away one more crossing? We counted all the ways to glue the smaller diagrams. In every case, the curves could reach each other in at most five moves."],
     ["result", "On the double torus, forty crossings suffice for distance five. For distance six, the least possible number is a hundred and thirty-two."]
+  ],
+  "MoreHandles": [
+    ["question", "Could adding another handle bring the minimum below a hundred and thirty-two?"],
+    ["loop", "Cut along one curve and group parallel strands into bands. In this seventeen-crossing example, the highlighted loop crosses two strands here and three here. It is disjoint from the first curve and meets the second only five times."],
+    ["fraction", "In genus three, a theorem on weighted graphs always gives a loop costing at most three eighths of the crossings. From a pair six moves apart, this leaves at least five moves to the other endpoint."],
+    ["count", "The genus-three census excludes every distance-five pair below fifty crossings. So three eighths of the original count must be at least fifty. Rounding up gives a hundred and thirty-four."],
+    ["answer", "With four or more handles the lower bound is two hundred and sixty-seven. The double torus attains a hundred and thirty-two. That is the minimum on any closed orientable surface."]
   ]
 }

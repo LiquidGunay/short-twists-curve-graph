@@ -2,6 +2,7 @@
 // Compile as a separate C++17 executable. See paper/progressive-bounds.tex.
 #define CURVE_CENSUS_LIBRARY
 #include "certify_lower.cpp"
+#include <limits>
 #include <set>
 #include <sstream>
 
@@ -193,21 +194,26 @@ class SizeSieve {
     SeamShortcuts seams;
     Gluings gluing;
     List word, inverse;
+    template <bool reduce = true>
     void examine(const Six &w) {
         for (unsigned mask : chart.masks)
             if (cost(mask, w) < t)
                 return;
-        int stabilizer = 0;
-        for (const Six &permutation : symmetries) {
-            int e = 0;
-            while (e < 6 && w[permutation[e]] == w[e])
-                ++e;
-            if (e == 6)
-                ++stabilizer;
-            else if (w[permutation[e]] < w[e])
-                return;
+        if constexpr (reduce) {
+            int stabilizer = 0;
+            for (const Six &permutation : symmetries) {
+                int e = 0;
+                while (e < 6 && w[permutation[e]] == w[e])
+                    ++e;
+                if (e == 6)
+                    ++stabilizer;
+                else if (w[permutation[e]] < w[e])
+                    return;
+            }
+            totals.widths += symmetries.size() / stabilizer;
+        } else {
+            ++totals.widths;
         }
-        totals.widths += symmetries.size() / stabilizer;
         ++totals.representatives;
         seams.mark_one(w);
         bool ready = false, have_gluing = false;
@@ -253,6 +259,7 @@ class SizeSieve {
         : chart(c), type(chart_id), n(size), t(lower[lower.size() - 2]), target(lower.size() - 1),
           paths(p), totals(r), audit_only(only), symmetries(edge_symmetries(c)),
           seams(c, size, lower), gluing(c, size), inverse(size) {}
+    void fixed(const Six &widths) { examine<false>(widths); }
     void run() {
         if (type == 2 || type == 4) {
             for (int c = 0; c <= (type == 2 ? (n - 2 * t) / 2 : 0); ++c)
@@ -284,6 +291,37 @@ class SizeSieve {
 
 int main(int argc, char **argv) {
     try {
+        if (argc == 9 && std::string(argv[1]) == "widths-eight") {
+            int type = std::stoi(argv[2]);
+            if (type < 0 || type >= 6) throw std::runtime_error("expected chart 0..5");
+            Six w;
+            for (int i = 0; i < 6; ++i) {
+                w[i] = std::stoi(argv[3+i]);
+                if (w[i] < 0) throw std::runtime_error("negative band width");
+            }
+            long long size = std::accumulate(w.begin(), w.end(), 0LL);
+            if (!size || size > std::numeric_limits<int>::max()/4)
+                throw std::runtime_error("unsupported diagram size");
+            int n = static_cast<int>(size);
+            Circuits bank;
+            Chart chart(triangulations[type],bank);
+            for (const auto &circle : chart.circles) {
+                int total = 0;
+                for (int p : circle) total += w[chart.scheme.band[p]];
+                if (total != n) throw std::runtime_error("unbalanced band ends");
+            }
+            const List lower{0,0,0,4,12,40,132,454,0};
+            ShortPaths paths(bank,lower);
+            Results r;
+            SizeSieve(chart,type,n,paths,r,false,lower).fixed(w);
+            Count circuit = r.representatives ? 0 : n;
+            if (circuit+r.one+r.rays+r.disconnected+r.paths+r.survivors != Count(n))
+                throw std::runtime_error("incomplete fixed-width row");
+            std::cout << "WIDTH " << n << " circuit " << circuit << " one " << r.one
+                << " rays " << r.rays << " disconnected " << r.disconnected
+                << " paths " << r.paths << " survivors " << r.survivors << std::endl;
+            return 0;
+        }
         if (argc == 2 && std::string(argv[1]) == "short-seven") {
             Circuits bank;
             ShortPaths paths(bank, {0, 0, 0, 4, 12, 40, 132, 454, 0});
