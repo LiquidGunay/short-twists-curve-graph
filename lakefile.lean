@@ -12,4 +12,4 @@ lean_lib ShortTwists where
   roots := #[`CurveDistance, `FiniteDiagrams, `IsotopyGraph, `MarkedCylinder,
     `CollarCrossings, `CrossingOrder, `MarkedFamily, `MarkedEmbeddings, `CircleLifts,
     `EssentialMarking, `SearchSemantics, `FillingEuler, `SmallCensus, `CensusCoverage,
-    `SurfaceExamples, `MinimumExamples, `IntersectionBounds, `SevenExample]
+    `SurfaceExamples, `MinimumExamples, `IntersectionBounds, `SevenExample, `ProgressiveBounds]

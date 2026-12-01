@@ -27,7 +27,25 @@ Each output directory contains one transcript per intersection count and a combi
 
 The proof only needs the implication that a short path found by the program exists in the surface graph. For each connected pair the code computes the ribbon genus or follows explicit embedded circuits through parallel bands. An established threshold at a smaller target can finish the path argument early. The target being proved is disabled as an input threshold. No width-vector symmetry reduction is used in this verifier.
 
-## Distance seven
+## Distances seven and eight
+
+The minimum at distance seven is 454. The C++17 checker measures short loops in the weighted dual graph, then tests remaining connected gluings for a short path. At distance seven the ledger covers every integer from 301 through 453. At distance eight doubling gives 908, and the next ledger excludes 908 through 1,000. [Proof](../../paper/progressive-bounds.pdf) · [Distance-seven rows](seven-seams.csv) · [Distance-eight rows](eight-seams.csv)
+
+~~~sh
+c++ -std=c++17 -O3 computations/minimum/seam_sieve.cpp -o seam_sieve
+./seam_sieve 301 453
+./seam_sieve --next 908 1000 4 12 40 132 454
+./seam_sieve probe 2 100 102 25 25 100 102 205
+python computations/minimum/progress.py
+python computations/minimum/progress.py --diagram 2 100 102 25 25 100 102 90
+python computations/minimum/upper_bounds.py --through 12
+python computations/minimum/overlay_ribbons.py
+python computations/minimum/twist_lower.py --direct ./certify_lower --seam ./seam_sieve
+python computations/minimum/boundary_orbits.py --checker ./certify_lower
+python computations/minimum/square_shortcut.py 132 2 77 78 20 20 77 78 159
+~~~
+
+For larger exclusions, the syntax is `seam_sieve --next FIRST LAST LOWER3 LOWER4 ... LOWERprevious`. Each supplied number must be a proved lower bound for the corresponding minimum on this surface. The program tests every crossing count from `FIRST` through `LAST`. Any surviving gluing needs its own distance test. The optional `probe` command uses the distance-seven bounds. The Python ledger checker also verifies the unrestricted width counts independently and evaluates the rational polytope vertices in the proof. The square-cover command prints an explicit short test curve for a diagram in the near-doubling range.
 
 The direct verifier rules out all sizes from 264 through 300, with 275,458,418 connected presentations and zero survivors. Below 264 the doubling inequality applies. An independent width sum checks the coverage of both remaining charts at every size. To verify the 454-crossing example, the endpoint audit disables all intersection thresholds, uses the BMM bounds, and counts terminal faces directly on the uncut four-valent graph. Five explicit normal moves leave one crossing. Two moves via the boundary of a one-holed torus finish the seven-edge path. [Proof, chart inequalities and coordinates](../../paper/distance-questions.pdf) · [Seven-distance ledger](seven-census.csv) · [Endpoint transcript](seven-audit.txt)
 
@@ -41,6 +59,8 @@ python computations/minimum/seven.py --checker ./discovery --atlas atlas.txt
 ~~~
 
 The last command reconstructs the marked pair from the chart. It reports 2,583,544 filling terminals at budget two. Add `--word` to print all 454 signed labels. The optional `generic` argument asks the lower verifier to enumerate all six charts before filtering by their original circuit inequalities.
+
+The separate distance-eight twist calculation uses the direct checker to enumerate eligible ordered seeds. It twists each representative once and uses the proved distance-seven threshold to find short paths. The resulting restricted lower bound is 2,304 crossings. [Seed counts](twist-eight-seeds.csv) · [Positive paths for the two 40-crossing orders](five_twists.py)
 
 ## Reproduce the separate discovery computation at distances five and six
 

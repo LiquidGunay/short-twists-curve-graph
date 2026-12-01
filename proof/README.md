@@ -41,6 +41,8 @@ Lean verifies that six listed triangulation types cover the eligible labeled sid
 
 The distance-questions note adds two modules. Given the geometric neighbor-halving lemma, Lean proves that an at-least-distance minimizer has exact distance and that successive minima at least double. For the marked 454-crossing example, a separate verifier checks its ribbon profile and all five normal-coordinate moves leading to the terminal two-edge test. The exclusion of all six-step shortcuts for this example runs in C++. [Growth deductions](IntersectionBounds.lean) · [Seven-edge positive certificate](SevenExample.lean) · [Topological arguments and numerical bounds](../paper/distance-questions.pdf)
 
+Lean reads the distance-seven and distance-eight CSV files at compile time, checks every expected crossing count, verifies that the categories add up and checks that each row has zero survivors. It also computes the mixed strip diagrams at distances nine and eleven, verifies the metric argument under its projection hypotheses, and proves the scalar inequalities for the three test slopes. The topological coverage argument and the generation of the large census are in the paper and the C++ code. [Theorems and CSV checks](ProgressiveBounds.lean) · [Proof and finite calculations](../paper/progressive-bounds.pdf)
+
 Run these commands in the directory containing `lakefile.lean` and `lean-toolchain`. The cache command downloads precompiled mathlib dependencies. The build checks the local proof sources.
 
 ~~~sh

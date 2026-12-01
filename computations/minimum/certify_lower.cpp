@@ -212,12 +212,16 @@ struct Level {
 };
 
 class ShortPaths {
-    std::array<Level,7> levels;
+    std::vector<Level> levels;
     Circuits &library;
-    const std::array<int,8> &threshold;
+    const std::vector<int> threshold;
 
 public:
-    ShortPaths(Circuits &bank, const std::array<int,8> &lower) : library(bank), threshold(lower) {}
+    template<class Range>
+    ShortPaths(Circuits &bank, const Range &lower)
+        : levels(lower.size()-1), library(bank), threshold(lower.begin(),lower.end()) {}
+    ShortPaths(Circuits &bank, std::initializer_list<int> lower)
+        : levels(lower.size()-1), library(bank), threshold(lower) {}
 
     bool found(const List &word, int budget) {
         if (static_cast<int>(word.size()) < threshold[budget+1]) return true;
@@ -428,6 +432,7 @@ public:
     }
 };
 
+#ifndef CURVE_CENSUS_LIBRARY
 int main(int argc, char **argv) {
     try {
         if (argc<4 || argc>6) throw std::runtime_error("usage: certify_lower DISTANCE FIRST LAST [first|all] [generic]");
@@ -461,3 +466,4 @@ int main(int argc, char **argv) {
         }
     } catch (const std::exception &e) {std::cerr << e.what()<<std::endl;return 1;}
 }
+#endif
