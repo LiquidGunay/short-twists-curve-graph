@@ -17,7 +17,8 @@
 Let \(m_d(g)\) be the least geometric intersection number of vertices
 at distance \(d\) in the curve graph of a closed orientable surface of
 genus \(g\ge2\). On the genus-three surface \(m_4(3)=17\). Exactly
-eighteen unordered pairs attain it up to homeomorphism. Across
+eighteen unordered pairs attain it up to homeomorphism. In genus three
+the least cost of a Dehn twist power at distance six is 400. Across
 all \(g\ge2\), the least intersection number at distance six is
 \(\mathbf{132}\). A genus-two example attains it. A weighted graph
 systole estimate and a second genus-three census show that higher
@@ -228,7 +229,7 @@ intervals. A single entry denotes an exact value.
 \begin{tabular}{lrrr}\toprule
 Surface or family & Distance six & Distance seven & Distance eight\\\midrule
 Genus two & 132 & 454 & \([1{,}025,2{,}304]\)\\
-Genus three & \([136,1{,}156]\) & \(\ge363\) & \(\ge968\)\\
+Genus three & \([136,400]\) & \(\ge363\) & \(\ge968\)\\
 Genus at least four & \(\ge267\) & \(\ge890\) & \(\ge2{,}967\)\\
 Minimum over all genera & 132 & \([363,454]\) & \([968,2{,}304]\)\\\bottomrule
 \end{tabular}
@@ -250,7 +251,9 @@ For distance six, twist our 17-crossing distance-four pair four times.
 Its folded path has six edges. Any path meeting the one-neighborhood
 of the axis uses at least three edges on either side. Any path avoiding
 that neighborhood has length at least six by annular projection
-\cite[Eq.~(2.6)]{MM}. This gives the upper bound \(4\cdot17^2=1{,}156\).
+\cite[Eq.~(2.6)]{MM}. This gives an initial upper bound of
+\(4\cdot17^2=1{,}156\). The one-turn witness in
+Theorem~\ref{threeTwist} lowers this to 400.
 
 \paragraph{Requiring a twist.} If
 \(d(x,T_c^jx)=6\) with \(j\ne0\), the folded path gives \(d(x,c)\ge4\).
@@ -261,6 +264,83 @@ or eight the axis must be at distance at least five, so outside
 genus two the twist cost is at least \(50^2\). The genus-two twists
 of costs 1,600 and 2,304 at distances seven and eight are therefore
 globally optimal. \codefile{paper/progressive-bounds.pdf}{Distance-seven and eight proofs}.
+
+\clearpage
+\section{One twist of the genus-three minimizers}
+Let \(q_d(g)\) be the least \(i(x,T_c^j x)\) among all curves \(x,c\)
+and all nonzero powers \(j\) with \(d(x,T_c^jx)=d\). For intersecting
+\(x,c\) at distance \(r\), the neighbor of \(c\) on a geodesic from \(x\)
+is fixed by the twist. Following the path to that neighbor and reversing
+its twisted image gives \(d(x,T_c^jx)\le2r-2\).
+Hence displacement five or six requires \(r\ge4\), and in genus three
+Theorem~\ref{four} forces \(i(x,c)\ge17\).
+
+\begin{theorem}\label{threeTwist}
+On the genus-three surface, every marked distance-four pair attaining
+the minimum of 17 intersections gives distance five after one twist.
+There are also distance-four pairs with 18 intersections that give five.
+The least costs of twist powers are \(q_5(3)=289\) and \(q_6(3)=400\).
+\end{theorem}
+\begin{proof}
+Enumerate as in Section~2. Adjacency of \(x\) to a simpler curve with
+a two-edge path to \(c\) rules out every omitted seed at target four.
+A separating endpoint needs at least 23 crossings. On each retained
+word mark the axis, allowing either endpoint, and identify cyclic
+relabellings, reversals of the circles and simultaneous homeomorphisms
+of the surface. Keep the order of the two curves fixed. The following
+are counts of presentations before and after identifying such symmetries.
+\begin{center}\small
+\begin{tabular}{rrrrl}\toprule
+Seed crossings & Connected & Retained & Marked classes & One-turn result\\\midrule
+17 & 104,420 & 128 & 31 & all exactly five\\
+18 & 459,362 & 488 & 143 & all exactly five\\
+19 & 1,659,082 & 3,516 & 1,075 & all at most five\\\bottomrule
+\end{tabular}
+\end{center}
+Trace the strands through the twist collar to obtain the signed word
+of length \(i(x,c)^2\). For each marked class in the table the path
+verifier makes disjoint moves to a nonfilling pair and thereby gives
+a path of length at most five. At 17 and 18 it also exhausts every
+possible first move of a four-edge geodesic by Proposition~3.7 of
+Birman--Margalit--Menasco, using original-band and polygon-diagonal
+bounds as in the \codefile{paper/square-bound.pdf}{square-bound note}.
+Across the 31 classes all 445,291 terminal diagrams fill. Across
+the 143 classes at 18 all 2,134,753 terminal diagrams fill.
+A one-turn displacement of five implies \(r\ge4\), and the
+genus-three bound \(L_5(3)\ge51\) gives \(r=4\) for these seeds.
+The argument also covers negative twists, since
+\(d(x,T_c^{-1}x)=d(x,T_cx)\).
+
+The cost formula \(i(x,T_c^j x)=|j|i(x,c)^2\) now gives
+\(q_5(3)=17^2=289\). At distance six, powers with \(|j|\ge2\)
+cost at least \(2\cdot17^2=578\). A unit twist requires at least
+20 seed crossings by the table, hence at least 400 endpoint crossings.
+This is attained by one turn on the following signed seed:
+\[
+ (1,14,9,-18,-11,-16,5,20,-7,-2,-17,4,19,-8,-13,-6,15,10,3,-12).
+\]
+Its eight squares and eight hexagons give genus three. A route leaving
+six and one crossing gives four edges, and all 29 first moves of a
+three-edge shortcut leave filling pairs. Folding this four-edge path
+about its last neighbor of the axis gives six edges after twisting.
+The twisted ribbon has 388 squares and eight hexagons. At budget five
+the original bands give 6,338 possible first neighbors, each excluded
+at budget four. The signed-diagram audit makes 2,783,106 calls at
+budget three and 58,357,014 at budget two, with every child tested anew.
+Thus the folded path is geodesic.
+\codefile{computations/minimum/genus_three_six.py}{Witness verifier} and
+\codefile{computations/minimum/genus-three-six-branches.csv}{signed first-move ledger}.
+\end{proof}
+Mahanta's March 2023 conjecture asks whether minimum intersection at
+distance four suffices for a one-turn displacement of five. All the
+genus-three minimizing classes satisfy this implication. The version
+in August gives the reverse implication. All 143 classes at 18 crossings
+supply genus-three counterexamples to that version.
+\href{https://arxiv.org/pdf/2211.15290v2#page=2}{March wording},
+\href{https://arxiv.org/pdf/2211.15290v3#page=2}{August wording},
+\codefile{computations/minimum/genus-three-twists.csv}{17-crossing checks},
+\codefile{computations/minimum/genus-three-eighteen-twists.csv}{18-crossing checks}
+and \codefile{computations/minimum/genus-three-nineteen-paths.csv}{19-crossing paths}.
 
 \clearpage
 \section*{Appendix. Integer certificates for the width search}

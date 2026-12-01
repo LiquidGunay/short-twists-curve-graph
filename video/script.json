@@ -56,5 +56,12 @@
     ["fraction", "In genus three, a theorem on weighted graphs always gives a loop costing at most three eighths of the crossings. From a pair six moves apart, this leaves at least five moves to the other endpoint."],
     ["count", "The genus-three census excludes every distance-five pair below fifty crossings. So three eighths of the original count must be at least fifty. Rounding up gives a hundred and thirty-four."],
     ["answer", "With four or more handles the lower bound is two hundred and sixty-seven. The double torus attains a hundred and thirty-two. That is the minimum on any closed orientable surface."]
+  ],
+  "SquareBound": [
+    ["square", "In Mahanta's example, twelve strands cross twelve strands after one turn. That makes a square of a hundred and forty-four crossings."],
+    ["question", "She asked whether the minimum at distance five is always at most the square of the minimum at four, however many handles the surface has."],
+    ["four", "Take four handles. Every distance-four pair has at least twenty-four crossings. We found a distance-five pair with five hundred and sixty. That fits below twenty-four squared."],
+    ["general", "The answer is yes in every genus from two onward. It even works at every distance from three onward. A twist builds a long geodesic, and short loops in the cut surface bring the crossing count down."],
+    ["example", "On the double torus, the square bound allows a hundred and forty-four at distance five. The actual minimum is forty."]
   ]
 }

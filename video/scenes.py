@@ -583,6 +583,73 @@ class MoreHandles(Timed):
         self.finish()
 
 
+class SquareBound(Timed):
+    def construct(self):
+        self.add(strip_title('Why does a square appear?'))
+        self.cue('square')
+        xs = np.linspace(-4.85,-1.65,12)
+        ys = np.linspace(-1.7,1.5,12)
+        horizontal = VGroup(*(stroke(pos(xs[0]-.17,y),pos(xs[-1]+.17,y),AQUA,2.6) for y in ys))
+        vertical = VGroup(*(stroke(pos(x,ys[0]-.17),pos(x,ys[-1]+.17),CORAL,2.6) for x in xs))
+        self.play(LaggedStart(*(Create(e) for e in horizontal),lag_ratio=.07),run_time=.9)
+        self.play(LaggedStart(*(Create(e) for e in vertical),lag_ratio=.07),run_time=.9)
+        self.cue('square',.5)
+        self.play(FadeIn(words('12 × 12 = 144',2.81,.4,62,GOLD,True)),
+                  FadeIn(words('crossings after one turn',2.81,-.55,26,MUTED)),run_time=.7)
+
+        self.cue('question')
+        self.play(FadeOut(Group(*self.mobjects)),run_time=.35)
+        self.add(strip_title('Mahanta’s question'))
+        self.play(FadeIn(words('Fewest crossings at distance five',0,1.01,38,AQUA,True)),
+                  FadeIn(words('≤',0,.01,65,GOLD,True)),
+                  FadeIn(words('(fewest crossings at distance four)²',0,-1.08,38,WHITE,True)),
+                  run_time=1.1)
+        self.cue('question',.78)
+        self.play(FadeIn(words('On every closed orientable surface of genus at least two?',0,-2.24,25,MUTED)),run_time=.5)
+
+        self.cue('four')
+        self.play(FadeOut(Group(*self.mobjects)),run_time=.35)
+        self.add(strip_title('The four-handle case'))
+        self.play(FadeIn(words('Distance four',-3.35,1.35,31,MUTED)),
+                  FadeIn(words('at least 24',-3.35,.2,51,AQUA,True)),run_time=.65)
+        self.cue('four',.49)
+        self.play(FadeIn(words('Distance five',3.35,1.35,31,MUTED)),
+                  FadeIn(words('at most 560',3.35,.2,51,CORAL,True)),run_time=.65)
+        self.cue('four',.78)
+        self.play(FadeIn(words('560 < 24² = 576',0,-1.56,51,GOLD,True)),run_time=.65)
+
+        self.cue('general')
+        self.play(FadeOut(Group(*self.mobjects)),run_time=.35)
+        self.add(strip_title('The cost of one more move'))
+        formula = VGroup(words('m',-1.48,1.22,70,GOLD,True,True),
+                         words('n + 1',-.77,.95,28,GOLD,True,True),
+                         words('≤',.13,1.24,60,GOLD,True),
+                         words('m',1.24,1.22,70,GOLD,True,True),
+                         words('n',1.69,.95,30,GOLD,True,True),
+                         words('2',1.69,1.54,30,GOLD,True))
+        self.play(FadeIn(formula),
+                  FadeIn(words('m counts the fewest crossings at the indicated distance.',0,.13,28,WHITE)),
+                  run_time=.8)
+        self.cue('general',.32)
+        self.play(FadeIn(words('Every genus g ≥ 2     ·     Every distance n ≥ 3',0,-1.18,32,AQUA,True)),run_time=.65)
+
+        self.cue('example')
+        self.play(FadeOut(Group(*self.mobjects)),run_time=.35)
+        self.add(strip_title('Back on the double torus'))
+        start,end = -5.05,5.05
+        def at(n): return start+(end-start)*n/155
+        base = stroke(pos(start,.09),pos(end,.09),LINE,4)
+        limit = dot(pos(at(144),.09),CORAL,.12)
+        self.play(Create(base),FadeIn(limit),FadeIn(words('144',at(144),.78,48,CORAL,True)),
+                  FadeIn(words('square bound',at(144),-.56,24,MUTED)),run_time=.8)
+        self.cue('example',.67)
+        actual = dot(pos(at(40),.09),GOLD,.15)
+        self.play(Create(stroke(pos(at(40),.09),pos(at(144),.09),GOLD,5)),
+                  FadeIn(actual),FadeIn(words('40',at(40),.78,54,GOLD,True)),
+                  FadeIn(words('proved minimum',at(40),-.56,26,WHITE)),run_time=1.05)
+        self.finish()
+
+
 class Poster(Scene):
     def construct(self):
         self.camera.background_color=BG

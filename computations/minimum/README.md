@@ -134,6 +134,36 @@ tail -1 computations/minimum/genus-three-upper.txt | cut -d ' ' -f 2- | ./surfac
 
 Appending `bands` uses the first-neighbor bound on each original arc in Birman–Margalit–Menasco, Proposition 3.7. For edge budget $B$, some first neighbor crosses each original band representative at most $B-2$ times. An added diagonal divides a complementary polygon into two lists of $p$ and $q$ original sides. Draw the neighbor’s disjoint segments as chords. Each crossing of that diagonal uses one chord endpoint on each list, so there are at most $(B-2)\min(p,q)$ crossings. The normal-curve enumeration uses those separate bounds and requires one closed component. This variant also covers polygons larger than triangles. [Proposition 3.7](https://arxiv.org/pdf/1408.4133#page=24)
 
+## Reproduce the genus-three twist census
+
+The axis is marked, so exchanging the two curves can change the class. Every one of the 31 marked 17-crossing minimizing pairs and all 143 classes from the 18-crossing row have one-turn distance five. The program traces each twisted curve, constructs a path of at most five edges, and exhausts all four-edge shortcuts. At 19 crossings explicit paths suffice for all 1,075 retained marked classes. These three rows give the genus-three lower bound of 400 for a twist at distance six. Output CSV paths below are relative to the directory from which the commands run. [Proof, page 5](../../paper/minimum-across-genera.pdf#page=5) · [17-crossing release](genus-three-twists.csv) · [18-crossing release](genus-three-eighteen-twists.csv) · [19-crossing release](genus-three-nineteen-paths.csv)
+
+~~~sh
+./genus_three 3 18 18 > seeds18.txt
+./genus_three 3 19 19 > seeds19.txt
+python computations/minimum/genus_three_witness.py --twist-ledger twist17.csv --distance-checker ./surface_distance
+python computations/minimum/genus_three_witness.py --eighteen --twist-ledger twist18.csv --distance-checker ./surface_distance
+python computations/minimum/genus_three_witness.py --shorter-twists seeds19.txt twist19.csv
+~~~
+
+A 20-crossing seed realizes equality in the lower bound of 400. Its twisted ribbon has 388 squares and eight hexagons, so every root coordinate bound at budget five is three. The Python checker matches the full signed word of each of the 6,338 first neighbors to its SHA-256 entry. The ledger records 2,783,106 calls at budget three and 58,357,014 terminal tests for a two-edge path. To reproduce every row, use `--replay`. The `--check` option starts the native verifier directly on the twisted pair. Both runs reran every child and reproduced all three totals. [Witness and verifier](genus_three_six.py) · [All 6,338 results](genus-three-six-branches.csv)
+
+~~~sh
+python computations/minimum/genus_three_six.py
+python computations/minimum/genus_three_six.py --check ./surface_distance
+python computations/minimum/genus_three_six.py --replay ./surface_distance
+~~~
+
+## Reproduce the genus-four witness for Mahanta's square-bound question
+
+The 560-crossing example has a five-edge path. The first program tries all 9,215 possible first neighbors of a four-edge shortcut and all 712,752 resulting terminal diagrams. For the second check Python reconstructs the first neighbors, then a C++ program pairs marked sides of the untriangulated complementary polygons and counts cycles on four darts per crossing. Both calculations give the same totals and every terminal pair fills. [Three-page proof](../../paper/square-bound.pdf) · [Signed word](genus-four-five.word) · [Coordinates and replay](genus_four.py) · [Independent polygon verifier](polygon_three.cpp)
+
+~~~sh
+c++ -O3 -std=c++17 computations/minimum/surface_distance.cpp -o surface_distance
+c++ -O3 -std=c++17 computations/minimum/polygon_three.cpp -o polygon_three
+python computations/minimum/genus_four.py --distance-checker ./surface_distance --polygon-checker ./polygon_three
+~~~
+
 ## Reproduce the separate discovery computation at distances five and six
 
 ~~~sh

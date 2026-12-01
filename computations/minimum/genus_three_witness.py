@@ -98,6 +98,8 @@ def verify_upper():
 
 def audit_twists(words, path, checker=None):
     ordered = {ordered_key(v): v for word in words for v in (word, transposed(word))}
+    n = len(words[0])
+    assert all(len(word)==n for word in words)
     summary = Counter()
     with path.open("w", encoding="ascii", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
@@ -105,14 +107,14 @@ def audit_twists(words, path, checker=None):
                          "budget4_calls","budget3_calls","budget2_calls","five_path_residuals"))
         for j, (_, seed) in enumerate(sorted(ordered.items())):
             twisted = curves.twist_diagram(seed,1)
-            assert len(seed)==17 and len(twisted)==289
+            assert len(twisted)==n*n
             if checker is None:
                 calls = Counter()
                 short = curves.reachable(twisted,4,genus=3,stats=calls,audit=True)
             else:
                 result = subprocess.check_output([str(checker.resolve()),"3","4","bands"],
                     input=" ".join(map(str,twisted))+"\n",text=True).split()
-                assert result[:4]==["crossings","289","within","4"] and result[5]=="calls"
+                assert result[:4]==["crossings",str(n*n),"within","4"] and result[5]=="calls"
                 assert len(result)==9 and result[4] in ("0","1")
                 short = result[4]=="1"
                 calls = dict(zip((4,3,2),map(int,result[6:])))
@@ -123,11 +125,31 @@ def audit_twists(words, path, checker=None):
                 raise ValueError(f"five-edge path missing for class {j}")
             # Mahanta's lower bound for the twist of a filling pair is four.
             distance = 4 if short else 5
-            writer.writerow((j,17,289,distance,calls[4],calls[3],calls[2]," ".join(map(str,steps))))
+            writer.writerow((j,n,n*n,distance,calls[4],calls[3],calls[2]," ".join(map(str,steps))))
             stream.flush()
             summary[distance] += 1
-    assert sum(summary.values())==31
-    print("One positive twist of the 31 marked genus-three minimizers:", dict(sorted(summary.items())))
+    assert sum(summary.values())=={17:31,18:143}[n]
+    print(f"One positive twist of {len(ordered)} marked {n}-crossing pairs:", dict(sorted(summary.items())))
+
+
+def shorter_twists(source, output):
+    ledger, words = read_ledger(source.read_text(encoding="ascii"))
+    assert len(ledger)==1
+    n = next(iter(ledger))
+    ordered = {ordered_key(v): v for w in words for v in (w,transposed(w))}
+    with output.open("w",encoding="ascii",newline="") as stream:
+        writer = csv.writer(stream,lineterminator="\n")
+        writer.writerow(("ordered_class","axis_crossings","endpoint_crossings","swapped","residuals"))
+        for j,(_,seed) in enumerate(sorted(ordered.items())):
+            tw = curves.twist_diagram(seed,1)
+            for swapped,w in ((0,tw),(1,transposed(tw))):
+                path = elementary(w,5)
+                if path is not None:
+                    writer.writerow((j,n,n*n,swapped," ".join(map(str,path))))
+                    break
+            else:
+                raise ValueError(f"no elementary five-edge path at size {n}, ordered class {j}")
+    print(f"Constructed paths of at most five edges for all {len(ordered)} marked pairs at {n} crossings.")
 
 
 def main():
@@ -137,10 +159,13 @@ def main():
     p.add_argument("--five-girth", type=Path, help="independently finish the five-girth transcript for 46..49")
     p.add_argument("--upper", action="store_true", help="verify the genus-three distance-five upper examples")
     p.add_argument("--twist-ledger", type=Path, help="audit one turn of every marked 17-crossing minimizer")
+    p.add_argument("--eighteen", action="store_true", help="use the 18-crossing boundary for the twist ledger")
     p.add_argument("--distance-checker", type=Path, help="use compiled surface_distance.cpp for the twist exclusions")
+    p.add_argument("--shorter-twists", nargs=2, type=Path, metavar=("SEEDS","CSV"),
+                   help="construct short paths for every marked gluing in a one-size seed census")
     args = p.parse_args()
-    if args.distance_checker and not args.twist_ledger:
-        p.error("--distance-checker requires --twist-ledger")
+    if (args.distance_checker or args.eighteen) and not args.twist_ledger:
+        p.error("--distance-checker and --eighteen require --twist-ledger")
     text = (HERE/"genus-three-four.txt").read_text(encoding="ascii")
     rows, words = read_ledger(text)
     assert set(rows) == {14,15,16,17}
@@ -172,7 +197,12 @@ def main():
     if args.upper:
         verify_upper()
     if args.twist_ledger:
+        if args.eighteen:
+            extra,words = read_ledger((HERE/"genus-three-eighteen.txt").read_text(encoding="ascii"))
+            assert set(extra)=={18} and extra[18]==(114852,2067336,459362,458874,488)
         audit_twists(words,args.twist_ledger,args.distance_checker)
+    if args.shorter_twists:
+        shorter_twists(*args.shorter_twists)
 
 
 if __name__ == "__main__":

@@ -24,7 +24,7 @@ struct Triangulation {
 };
 
 struct Workspace {
-    Word pos, neg, next, joined, sides, position, polygon, diagonal_span, child;
+    Word pos, neg, next, joined, sides, position, polygon, diagonal_span, child, by_arc;
     std::vector<unsigned char> seen;
     std::vector<Triple> hits;
     Triangulation triangulation;
@@ -107,6 +107,21 @@ struct Workspace {
         for (auto hit:hits) child.push_back(hit[2]);
         return child;
     }
+
+    // At the last move the band bound is one. Each actual arc can
+    // therefore contribute at most one hit, already ordered by its index.
+    const Word &single_neighbor(const Route &route,std::size_t n) {
+        by_arc.assign(n,0);
+        int label=0;
+        for (const auto &step:route) for (int dart:triangulation.bands[step[0]]) {
+            if (by_arc[dart/2]) throw std::runtime_error("original arc used twice at budget three");
+            ++label;
+            by_arc[dart/2]=dart%2 ? -label : label;
+        }
+        child.clear();
+        for (int a:by_arc) if (a) child.push_back(a);
+        return child;
+    }
 };
 
 std::vector<Route> normal_routes(const Word &opp,const Word &limits) {
@@ -180,8 +195,11 @@ struct Search {
             limits[i]=(budget-2)*tr.original_sides[i];
         auto [it,inserted]=cache.try_emplace({tr.opposite,limits});
         if (inserted) it->second=normal_routes(tr.opposite,limits);
-        for (const auto &route:it->second)
-            if (within(s.neighbor(route),budget-1)) return true;
+        for (const auto &route:it->second) {
+            const auto &child=(use_bands && budget==3)
+                ? s.single_neighbor(route,word.size()) : s.neighbor(route);
+            if (within(child,budget-1)) return true;
+        }
         return false;
     }
 };

@@ -49,6 +49,8 @@ Lean reads the distance-seven and distance-eight CSV files at compile time, chec
 
 The fixed-twist module derives the symmetric geodesic length from projection gates at its two interior vertices. It then proves the displacement spectrum from the two parity seeds and verifies the four-crossing seed and its sixteen-crossing twist. The surface projection theorem and the uniform intersection estimates are proved or cited in the accompanying note. [Fixed-twist theorems](FixedTwist.lean) · [Surface argument](../paper/one-twist-at-every-distance.pdf)
 
+The successive-minima module proves the square bound in all genera and at every distance from three onward, given the geometric inequalities and the three small-genus estimates stated in its theorem. It also reads the 560-crossing genus-four word and reconstructs its five-edge path. The weighted-spine and annular-projection arguments establishing the geometric inputs are in the paper. [Square-bound deductions](SquareBound.lean) · [Geometric proof](../paper/square-bound.pdf)
+
 Run these commands in the directory containing `lakefile.lean` and `lean-toolchain`. The cache command downloads precompiled mathlib dependencies. The build checks the local proof sources.
 
 ~~~sh

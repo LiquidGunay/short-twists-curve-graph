@@ -1,0 +1,3 @@
+Four handles, 560 crossings. A five-edge path leaves 77, 11 and 1.
+crossings 560 within 4 0 calls 1 9215 712752
+Independent polygon enumeration: first_moves 9215 filling_terminals 712752

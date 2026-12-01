@@ -19,6 +19,7 @@ CHAPTERS={
     'Bounds':'The annular lower bound','Search':'Excluding five moves',
     'Census':'Why fourteen is sharp','AnyDistance':'Seven and beyond',
     'Minimum':'The unrestricted minimum','MoreHandles':'Can another handle do better?',
+    'SquareBound':"Mahanta's square-bound question",
 }
 
 
