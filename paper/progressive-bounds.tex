@@ -12,7 +12,7 @@
 \newcommand{\lastsize}{453}
 \newcommand{\eightbase}{454}
 \newcommand{\eightstart}{908}
-\newcommand{\eightend}{1010}
+\newcommand{\eightend}{1024}
 \setlength{\parskip}{3pt}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
@@ -29,11 +29,13 @@ classes, distinguished by absolute algebraic intersection 0 and 226.
 If one endpoint must be a twist power of the other, the distance-seven
 minimum is 1,600. One twist of either member of a minimizing
 distance-five pair realizes it. At distance eight the
-minimum lies between 1,011 and 9,600 crossings. At distance nine
+minimum lies between 1,025 and 9,600 crossings. At distance nine
 we improve the upper bound from 69,696 to 39,804 by superimposing
 two marked diagrams and changing one diagonal. For every prescribed
 distance we give computable two-sided bounds and show that the
 intersection minima have a well-defined exponential growth rate.
+For every closed orientable genus at least two, its logarithm equals the
+infimum of Teichm\"uller-to-curve-graph translation-length ratios.
 \end{abstract}
 
 \section{Which minimum?}
@@ -65,11 +67,11 @@ supply the numerical bounds.
 Distance & Lower bound & Upper bound & Upper construction\\
 \midrule
 7 & \(\lseven\) & 454 & marked seven-edge example\\
-8 & 1,011 & 9,600 & six twists of a distance-five pair\\
-9 & 2,103 & 39,804 & two marked systems and one diagonal flip\\
-10 & 4,396 & 139,392 & eight twists of a distance-six pair\\
-11 & 9,186 & 569,642 & two marked systems and two flips\\
-12 & 19,197 & 2,061,160 & ten twists of a distance-seven pair\\
+8 & 1,025 & 9,600 & six twists of a distance-five pair\\
+9 & 2,130 & 39,804 & two marked systems and one diagonal flip\\
+10 & 4,453 & 139,392 & eight twists of a distance-six pair\\
+11 & 9,306 & 569,642 & two marked systems and two flips\\
+12 & 19,448 & 2,061,160 & ten twists of a distance-seven pair\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -240,7 +242,7 @@ The respective crossing caps for the smoothing test become
 \((3,131),(11,39),(39,11),(131,3)\), giving shortcuts of length
 at most seven. The \filelink{computations/minimum/eight-seams.csv}{second
 ledger} excludes every size from \(\eightstart\) through \(\eightend\).
-Doubling covers the smaller sizes, giving \(m_8\ge1{,}011\).
+Doubling covers the smaller sizes, giving \(m_8\ge1{,}025\).
 Equations \eqref{stablebound} and \eqref{branches} supply the subsequent
 lower bounds. For the two alternatives in \eqref{branches} take the
 lesser integer ceiling.
@@ -492,7 +494,7 @@ distance eight must start with at least 48 crossings. Combining
 \[
                   2{,}304\le q_8\le9{,}600 .
 \]
-The unrestricted minimum \(m_8\) retains the lower bound 1,011.
+The unrestricted minimum \(m_8\) retains the lower bound 1,025.
 One remaining candidate has chart-2 widths \((5,10,9,9,5,10)\)
 and shift 27 before the twist. Its starting distance is five
 (three disjoint moves give \(15,5,1\) crossings and the endpoint
@@ -700,7 +702,66 @@ rate \(H\) for the even twist minima upon taking \((2r-2)\)-th roots.
 The \filelink{paper/one-twist-at-every-distance.pdf}{fixed-twist companion}
 proves this on both parities with a prescribed nonseparating axis and exponent one.
 
-\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\clearpage
+\section{A characterization by pseudo-Anosov maps}
+Fix any closed orientable surface \(S_g\) of genus \(g\ge2\). For a
+pseudo-Anosov map \(f\), let \(\lambda(f)>1\) be its stretch factor and
+\(\tau(f)=\lim_{j\to\infty}d(x,f^jx)/j>0\) its stable curve-graph
+translation length. The latter is independent of \(x\). The infimum of
+\(\log\lambda(f)/\tau(f)\) is the translation-length ratio studied by
+Aougab and Taylor \cite{Ratio}. Baik and Kim compute \(\tau\) exactly for
+large alternating twist powers and use that calculation to optimize the
+ratio as surface complexity varies \cite[Theorems 3.1 and 4.4]{BK}.
+Their formula also identifies the exact asymptotic invariant of each fixed surface.
+
+\begin{lemma}
+Write \(m_n(g)=\min_{d(v,w)=n}i(v,w)\). Then
+\[
+ \lim_{n\to\infty}\frac{\log m_n(g)}n
+       =\inf_{f\ {\rm pseudo\text{-}Anosov\ on}\ S_g}
+            \frac{\log\lambda(f)}{\tau(f)} .
+\]
+The infimum is unchanged if one uses only \(T_a^K T_b^{-K}\) for filling
+pairs \(a,b\) and one sufficiently large integer \(K\) fixed in advance.
+\end{lemma}
+\begin{proof}
+For a fixed \(f,x\) there is a constant \(C\) with
+\(i(x,f^jx)\le C\lambda(f)^j\). Indeed, choose an embedded annulus about
+a representative of \(x\) avoiding the singularities of the invariant
+flat metric. Its boundary circles have positive distance \(w\). A curve
+of length \(L\) has at most \(L/w\) passages across this annulus. Arcs
+returning to the same boundary can be homotoped off the core, so the
+number of passages bounds its geometric intersection with \(x\). Use a
+rectifiable representative of \(x\). The pseudo-Anosov representative
+stretches lengths by at most \(\lambda(f)\) at each step.
+
+Subadditivity gives \(d(x,f^jx)\ge j\tau(f)\). Take
+\(j=\lceil n/\tau(f)\rceil\). The halving lemma for all \(g\ge2\)
+identifies \(m_n(g)\) with the minimum over distances at least \(n\)
+\cite{DQ}. Hence the upper limit of \(\log m_n(g)/n\) is at most
+\(\log\lambda(f)/\tau(f)\) for each \(f\), and is finite.
+
+Conversely, take a minimizing pair \(a,b\) at distance \(r\ge3\) and
+write \(I=m_r(g)\). Choose \(K>2M\), with \(M\) the constant of
+\cite[Theorem 3.1]{BK}. For \(F_r=T_a^K T_b^{-K}\) that theorem gives
+\(\tau(F_r)=2(r-2)\). Thurston's two-curve matrices, recalled in
+\cite[Theorem 2.3]{BK}, have product trace \(2+(KI)^2\) and determinant
+one. Thus \(1<\lambda(F_r)<2+(KI)^2\). Write \(R_K\) for the infimum
+over the indicated products. Since \(I\ge1\), for every \(r\ge3\)
+\[
+     (r-2)R_K\le \log m_r(g)+\tfrac12\log(K^2+2).
+\]
+Dividing by \(r\) shows that \(R_K\) is at most the lower limit.
+The unrestricted infimum is at most \(R_K\) and bounds the upper
+limit from above by the first paragraph. This proves both claims.
+\end{proof}
+\filelink{proof/TranslationRatio.lean}{Lean proof of the limit from the two finite inequalities}.
+
+\begin{thebibliography}{11}\small\setlength{\itemsep}{1pt}
+\bibitem{Ratio} T. Aougab and S. J. Taylor,
+\href{https://arxiv.org/abs/1510.00995}{Pseudo-Anosovs optimizing the ratio of Teichm\"uller to curve graph translation length}.
+\bibitem{BK} H. Baik and C. Kim,
+\href{https://arxiv.org/abs/2212.09891}{On translation lengths of pseudo-Anosov maps on the curve graph}, Theorems 2.3 and 3.1.
 \bibitem{AT} T. Aougab and S. J. Taylor,
 \href{https://arxiv.org/abs/1310.4711}{Small intersection numbers in the curve graph},
 especially \S2 and Lemma 5.1.

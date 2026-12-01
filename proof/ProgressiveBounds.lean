@@ -174,7 +174,7 @@ def eightLedger : String := include_str "../computations/minimum/eight-seams.csv
 
 theorem ledger_accounting :
     olderSeven oldLedger && seamAccounting sevenLedger 301 453 &&
-    seamAccounting eightLedger 908 1010 = true := by native_decide
+    seamAccounting eightLedger 908 1024 = true := by native_decide
 
 #print axioms upper_from_two
 #print axioms seven_twist_lower

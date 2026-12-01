@@ -29,12 +29,12 @@ The proof only needs the implication that a short path found by the program exis
 
 ## Distances seven and eight
 
-The minimum at distance seven is 454. The C++17 checker measures short loops in the weighted dual graph, then tests remaining connected gluings for a short path. At distance seven the ledger covers every integer from 301 through 453. At distance eight doubling gives 908, and the next ledger excludes 908 through 1,010. [Proof](../../paper/progressive-bounds.pdf) · [Distance-seven rows](seven-seams.csv) · [Distance-eight rows](eight-seams.csv)
+The minimum at distance seven is 454. The C++17 checker measures short loops in the weighted dual graph, then tests remaining connected gluings for a short path. At distance seven the ledger covers every integer from 301 through 453. At distance eight doubling gives 908, and the next ledger excludes 908 through 1,024. [Proof](../../paper/progressive-bounds.pdf) · [Distance-seven rows](seven-seams.csv) · [Distance-eight rows](eight-seams.csv)
 
 ~~~sh
 c++ -std=c++17 -O3 computations/minimum/seam_sieve.cpp -o seam_sieve
 ./seam_sieve 301 453
-./seam_sieve --next 908 1010 4 12 40 132 454
+./seam_sieve --next 908 1024 4 12 40 132 454
 ./seam_sieve probe 2 100 102 25 25 100 102 205
 python computations/minimum/progress.py
 python computations/minimum/progress.py --diagram 2 100 102 25 25 100 102 90
@@ -68,6 +68,24 @@ python computations/minimum/five_twists.py --checker ./discovery --atlas atlas.t
 ~~~
 
 The separate distance-eight twist calculation uses the direct checker to enumerate eligible ordered seeds. It twists each representative once and uses the proved distance-seven threshold to find short paths. The resulting restricted lower bound is 2,304 crossings. [Seed counts](twist-eight-seeds.csv) · [Positive paths for the two 40-crossing orders](five_twists.py)
+
+### Checking the 48-crossing seed
+
+In chart 2 use widths $(5,10,9,9,5,10)$ and shift 27. The starting curves have distance five. After a unit twist their 2,304-crossing diagram admits six disjoint moves leaving 720, 237, 52, 17, 4 and 1 crossings with the other endpoint. A curve meeting the endpoint once has a common neighbor with it, so the route uses eight edges. Lean independently constructs this path. It also enumerates 402 possible first moves for a seven-edge shortcut. [Witness replay](twist_eight.py) · [Lean checks](../../proof/EightExample.lean)
+
+~~~sh
+python computations/minimum/atlas.py atlas.txt
+c++ -std=c++17 -O3 -pthread computations/minimum/branch_audit.cpp -o branch_audit
+python computations/minimum/twist_eight.py --word eight.word
+./branch_audit atlas.txt eight.word 7 8 > branches.txt
+python computations/minimum/twist_eight.py --audit-log branches.txt --ledger checked.csv --compare-roots ./branch_audit --atlas atlas.txt
+~~~
+
+The fourth command tests whether an efficient first move leaves a route of at most six edges. Jobs can be split by appending a half-open interval such as `0 100` after the thread count. The last command accepts multiple logs, requires an answer for every index and independently compares the complete signed child diagrams across the Python and C++ enumerations.
+
+The checker groups homeomorphic root diagrams only after comparing their cyclic sequences of signed crossing-label differences. The differences and one choice of initial label recover the entire signed word. At deeper levels it may reuse a completed exclusion for a homeomorphic pair. Cutting the first curve puts the ends of the second curve's arcs on two boundary circles. On each interval of parallel strands the matching advances one position per crossing, forward on opposite sides and backward on the same side. The stored interval lengths, starting images on both circles and side labels reconstruct the entire matching. Matching keys are compared in full. Capping the complementary disks extends a ribbon isomorphism to a surface homeomorphism.
+
+At a two-edge budget the test asks whether the two curves fill. A bigon needs adjacent labels of opposite signs along both curves. In the absence of bigons, two intersecting simple curves on a torus can be straightened. Their signs are then constant and their crossing labels advance by a constant increment modulo their number of crossings. A word failing both the bigon and torus tests already carries two handles. All other cases use the original ribbon face count. To replay every root with the original child constructor and face count throughout, run `./branch_audit atlas.txt eight.word 7 8 0 402 reference`. This mode also disables all cached exclusions and root grouping. [Branch checker](branch_audit.cpp) · [Birman–Margalit–Menasco, Proposition 3.7](https://arxiv.org/pdf/1408.4133#page=24)
 
 ## Construct examples at any fixed-twist displacement of at least four
 

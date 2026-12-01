@@ -480,6 +480,7 @@ bool census(int n, int target, int cutoff, int onlyShape, int modulus, int resid
          << chrono::duration<double>(chrono::steady_clock::now() - start).count() << endl;
     return found;
 }
+#ifndef CURVE_DISCOVERY_LIBRARY
 int main(int argc, char **argv) {
     try {
         if (argc < 3)
@@ -534,3 +535,4 @@ int main(int argc, char **argv) {
         return 1;
     }
 }
+#endif
