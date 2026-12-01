@@ -43,6 +43,8 @@ Given the geometric neighbor-halving lemma, Lean proves that an at-least-distanc
 
 Lean reads the distance-seven and distance-eight CSV files at compile time, checks every expected crossing count, verifies that the categories add up and checks that each row has zero survivors. It also computes the mixed strip diagrams at distances nine and eleven, verifies the metric argument under its projection hypotheses, and proves the scalar inequalities for the three test slopes. The topological coverage argument and the generation of the large census are in the paper and the C++ code. [Theorems and CSV checks](ProgressiveBounds.lean) · [Proof and finite calculations](../paper/progressive-bounds.pdf)
 
+The fixed-twist module derives the symmetric geodesic length from projection gates at its two interior vertices. It then proves the displacement spectrum from the two parity seeds and verifies the four-crossing seed and its sixteen-crossing twist. The surface projection theorem and the uniform intersection estimates are proved or cited in the accompanying note. [Fixed-twist theorems](FixedTwist.lean) · [Surface argument](../paper/one-twist-at-every-distance.pdf)
+
 Run these commands in the directory containing `lakefile.lean` and `lean-toolchain`. The cache command downloads precompiled mathlib dependencies. The build checks the local proof sources.
 
 ~~~sh

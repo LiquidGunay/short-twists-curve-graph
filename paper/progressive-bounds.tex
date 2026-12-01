@@ -12,7 +12,7 @@
 \newcommand{\lastsize}{453}
 \newcommand{\eightbase}{454}
 \newcommand{\eightstart}{908}
-\newcommand{\eightend}{1000}
+\newcommand{\eightend}{1010}
 \setlength{\parskip}{3pt}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
@@ -29,7 +29,7 @@ classes, distinguished by absolute algebraic intersection 0 and 226.
 If one endpoint must be a twist power of the other, the distance-seven
 minimum is 1,600. One twist of either member of a minimizing
 distance-five pair realizes it. At distance eight the
-minimum lies between 1,001 and 9,600 crossings. At distance nine
+minimum lies between 1,011 and 9,600 crossings. At distance nine
 we improve the upper bound from 69,696 to 39,804 by superimposing
 two marked diagrams and changing one diagonal. For every prescribed
 distance we give computable two-sided bounds and show that the
@@ -65,11 +65,11 @@ supply the numerical bounds.
 Distance & Lower bound & Upper bound & Upper construction\\
 \midrule
 7 & \(\lseven\) & 454 & marked seven-edge example\\
-8 & 1,001 & 9,600 & six twists of a distance-five pair\\
-9 & 2,084 & 39,804 & two marked systems and one diagonal flip\\
-10 & 4,356 & 139,392 & eight twists of a distance-six pair\\
-11 & 9,103 & 569,642 & two marked systems and two flips\\
-12 & 19,024 & 2,061,160 & ten twists of a distance-seven pair\\
+8 & 1,011 & 9,600 & six twists of a distance-five pair\\
+9 & 2,103 & 39,804 & two marked systems and one diagonal flip\\
+10 & 4,396 & 139,392 & eight twists of a distance-six pair\\
+11 & 9,186 & 569,642 & two marked systems and two flips\\
+12 & 19,197 & 2,061,160 & ten twists of a distance-seven pair\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -240,7 +240,7 @@ The respective crossing caps for the smoothing test become
 \((3,131),(11,39),(39,11),(131,3)\), giving shortcuts of length
 at most seven. The \filelink{computations/minimum/eight-seams.csv}{second
 ledger} excludes every size from \(\eightstart\) through \(\eightend\).
-Doubling covers the smaller sizes, giving \(m_8\ge1{,}001\).
+Doubling covers the smaller sizes, giving \(m_8\ge1{,}011\).
 Equations \eqref{stablebound} and \eqref{branches} supply the subsequent
 lower bounds. For the two alternatives in \eqref{branches} take the
 lesser integer ceiling.
@@ -492,7 +492,7 @@ distance eight must start with at least 48 crossings. Combining
 \[
                   2{,}304\le q_8\le9{,}600 .
 \]
-The unrestricted minimum \(m_8\) retains the lower bound 1,001.
+The unrestricted minimum \(m_8\) retains the lower bound 1,011.
 One remaining candidate has chart-2 widths \((5,10,9,9,5,10)\)
 and shift 27 before the twist. Its starting distance is five
 (three disjoint moves give \(15,5,1\) crossings and the endpoint
@@ -695,16 +695,12 @@ counts \((43J)^{2^j}/43\). Taking roots in this subsequence yields
 \[
           2.08984 < \rho \ \le\ H\ \le\ (43J)^{1/40}<5.989.
 \]
-This proves existence and bounds for the rate. Its numerical value
-and the minima above the finite computations require further work.
+The bounds \(m_r^2\le q_{2r-2}\le\min(2r-4,43)m_r^2\) give the same
+rate \(H\) for the even twist minima upon taking \((2r-2)\)-th roots.
+The \filelink{paper/one-twist-at-every-distance.pdf}{fixed-twist companion}
+proves this on both parities with a prescribed nonseparating axis and exponent one.
 
-The even-distance twist minima have the same exponential rate.
-Indeed the square lower bound and the single-axis construction give
-\(m_r^2\le q_{2r-2}\le\min(2r-4,43)m_r^2\) for \(r\ge3\).
-Taking \((2r-2)\)-th roots and letting \(r\) tend to infinity gives
-\(\lim_{r\to\infty}q_{2r-2}^{1/(2r-2)}=H\).
-
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
 \bibitem{AT} T. Aougab and S. J. Taylor,
 \href{https://arxiv.org/abs/1310.4711}{Small intersection numbers in the curve graph},
 especially \S2 and Lemma 5.1.

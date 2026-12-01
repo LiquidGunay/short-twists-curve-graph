@@ -29,12 +29,12 @@ The proof only needs the implication that a short path found by the program exis
 
 ## Distances seven and eight
 
-The minimum at distance seven is 454. The C++17 checker measures short loops in the weighted dual graph, then tests remaining connected gluings for a short path. At distance seven the ledger covers every integer from 301 through 453. At distance eight doubling gives 908, and the next ledger excludes 908 through 1,000. [Proof](../../paper/progressive-bounds.pdf) · [Distance-seven rows](seven-seams.csv) · [Distance-eight rows](eight-seams.csv)
+The minimum at distance seven is 454. The C++17 checker measures short loops in the weighted dual graph, then tests remaining connected gluings for a short path. At distance seven the ledger covers every integer from 301 through 453. At distance eight doubling gives 908, and the next ledger excludes 908 through 1,010. [Proof](../../paper/progressive-bounds.pdf) · [Distance-seven rows](seven-seams.csv) · [Distance-eight rows](eight-seams.csv)
 
 ~~~sh
 c++ -std=c++17 -O3 computations/minimum/seam_sieve.cpp -o seam_sieve
 ./seam_sieve 301 453
-./seam_sieve --next 908 1000 4 12 40 132 454
+./seam_sieve --next 908 1010 4 12 40 132 454
 ./seam_sieve probe 2 100 102 25 25 100 102 205
 python computations/minimum/progress.py
 python computations/minimum/progress.py --diagram 2 100 102 25 25 100 102 90
@@ -68,6 +68,14 @@ python computations/minimum/five_twists.py --checker ./discovery --atlas atlas.t
 ~~~
 
 The separate distance-eight twist calculation uses the direct checker to enumerate eligible ordered seeds. It twists each representative once and uses the proved distance-seven threshold to find short paths. The resulting restricted lower bound is 2,304 crossings. [Seed counts](twist-eight-seeds.csv) · [Positive paths for the two 40-crossing orders](five_twists.py)
+
+## Construct examples at any fixed-twist displacement of at least four
+
+To generate a curve moved a prescribed number of edges by one fixed nonseparating Dehn twist, use `fixed_twist.py N` for any $N\ge4$. It starts with a certified example of the correct parity. The `--from-base` flag starts at four or five and performs successive extensions. The run below finds a distance-six example with 18 axis crossings. The sharp example has 14. Large targets can require extensive efficient-geodesic searches. [Construction and termination proof](../../paper/one-twist-at-every-distance.pdf)
+
+~~~sh
+python computations/minimum/fixed_twist.py 6 --from-base
+~~~
 
 ## Reproduce the separate discovery computation at distances five and six
 

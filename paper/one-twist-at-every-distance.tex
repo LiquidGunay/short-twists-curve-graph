@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{pine}{RGB}{17,85,83}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\CG}{\mathcal C}
+\newcommand{\repo}{https://github.com/LiquidGunay/short-twists-curve-graph}
+\newcommand{\codefile}[2]{\href{\repo/blob/main/#1}{#2}}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Which distances can one fixed Dehn twist realize?}\\[7pt]
+{\small Research note \(\cdot\) 2 December 2026}
+\end{center}
+\begin{abstract}
+Let \(T\) be one positive Dehn twist about a fixed nonseparating curve
+on the closed orientable surface of genus two. As \(x\) ranges over
+curve-graph vertices, \(d(x,Tx)\) takes precisely the values
+\(0,2,4,5,6,\ldots\). Mahanta's distance-five example supplies the odd
+starting point. Subsurface projection lets us extend a geodesic at both
+ends while keeping the same twist. We also compare crossing numbers.
+For every sufficiently large \(n\), the least \(i(x,Tx)\) at distance
+\(n\) is at most a constant times the square of an unrestricted
+intersection minimum at approximately half the distance. In particular
+the fixed-twist and unrestricted minima have the same exponential rate.
+\end{abstract}
+
+\section{The spectrum and the short distances}
+Let \(S\) be the closed double torus. A vertex of \(\CG(S)\) is the
+isotopy class of an essential simple closed curve. An edge joins
+distinct vertices with disjoint representatives. Write \(d\) for the
+resulting graph distance and \(i\) for geometric intersection number.
+Fix a nonseparating curve \(c\) once and for all and put \(T=T_c\).
+
+\begin{theorem}\label{spectrum}
+The displacement set of \(T\) is \(\{0,2\}\cup\{n\in\mathbb N:n\ge4\}\).
+Each of these values has a nonseparating witness \(x\). The same statement
+holds for the negative twist.
+\end{theorem}
+
+The identity \(i(x,Tx)=i(x,c)^2\) excludes distance one.
+Curves disjoint from \(c\) are fixed. If \(i(x,c)=1\), then \(x\) and
+\(Tx\) meet once in a one-holed torus, and its essential boundary is
+a common neighbor. This gives distance two. If \(x,c\) fail to fill,
+a common disjoint vertex is fixed by \(T\) whenever \(x\) meets \(c\).
+In that case \(d(x,Tx)\le2\). If \(x,c\) fill, Mahanta's
+Proposition~1 gives \(d(x,Tx)\ge4\) \cite{Mah}. This excludes three.
+Negative powers with exponent \(-1\) give the same distance by applying
+the isometry \(T\) and exchanging the endpoints.
+
+For the odd starting value, Mahanta's Figure~18 gives \(d(x,T_cx)=5\)
+\cite[Fig.~18 and \S6]{Mah}. Both seed curves are nonseparating. In
+the signed crossing word
+\[
+ (1,-8,-3,-10,5,6,7,-2,-9,-4,11,12)
+\]
+there are consecutive equal signs both in the displayed order and in
+order of absolute label. Crossing an oriented separating curve forces
+alternating signs along the other curve. Thus a homeomorphism can
+carry the axis in this example to our chosen \(c\).
+The following argument extends the even and odd starting values.
+
+For comparison, the sharp crossing costs on this surface are
+\[
+\begin{array}{c|rrrr}
+ d(x,Tx)&4&5&6&7\\ \hline
+ \min i(x,Tx)&16&144&196&1{,}600\\
+ \min_{d(v,w)=d(x,Tx)}i(v,w)&12&40&132&454 .
+\end{array}
+\]
+Allowing other axes or nonzero twist powers gives the same first row.
+Indeed \(d(x,T_b^j x)\le2d(x,b)-2\) when \(x,b\) intersect and
+\(i(x,T_b^j x)=|j|i(x,b)^2\). The four- and twelve-crossing seeds
+give the first two costs. At six a unit turn needs at least fourteen
+seed crossings, and higher powers cost at least \(2\cdot12^2\).
+The distance-seven computation and the marked examples are in
+\cite{Bounds}. All four displayed fixed-twist examples have
+nonseparating axes, so they can be transported to the prescribed \(c\).
+
+\clearpage
+\section{Extending both ends of one geodesic}
+For a nonseparating vertex \(a\), let \(Y_a\) be the complement of an
+open annular collar of \(a\). It is a genus-one surface with two boundary
+components. Every vertex of \(\CG(S)\) except \(a\) has nonempty
+subsurface projection to \(\CG(Y_a)\). We use the standard projection
+obtained from the essential curves or arcs of intersection with \(Y_a\).
+Write \(d_Y(v,w)\) for the diameter of the union of the two projection
+sets. These diameters obey the triangle inequality when all three
+projections are nonempty. The bounded geodesic image theorem supplies
+a constant \(M\) such that a geodesic avoiding \(a\) has projected
+diameter at most \(M\) \cite[Theorem~3.1]{MMII}. Enlarge \(M\) if
+necessary to include single-vertex projections.
+
+\begin{lemma}\label{extend}
+Let \(F\) be a homeomorphism, let \(a\) be nonseparating and put
+\(D=d(a,Fa)\ge2\). Suppose \(u\ne a\) satisfies
+\[
+ d_{Y_a}(u,Fa)>2M,\qquad d_{Y_a}(u,F^{-1}a)>2M.
+\]
+If \(k=d(u,a)\), then \(d(u,Fu)=2k+D\).
+\end{lemma}
+\begin{proof}
+A geodesic from \(a\) to \(u\) cannot contain \(Fa\) or \(F^{-1}a\).
+If it did, its segment from that vertex to \(u\) would avoid \(a\)
+and violate the relevant projection inequality. Applying \(F\) and
+\(F^{-1}\) shows that geodesics from \(Fa\) to \(Fu\) and from
+\(F^{-1}a\) to \(F^{-1}u\) avoid \(a\). Their projections to \(Y_a\)
+have diameter at most \(M\). The triangle inequality now gives
+\(d_{Y_a}(u,Fu)>M\) and \(d_{Y_a}(u,F^{-1}u)>M\).
+Thus every geodesic from \(u\) to \(Fu\) contains \(a\). Applying \(F\)
+to the corresponding assertion for \(F^{-1}u,u\) shows that it also
+contains \(Fa\). Moreover the segment from \(u\) to \(Fa\) must contain
+\(a\), since \(d_{Y_a}(u,Fa)>M\). The vertices occur in order
+\(u,a,Fa,Fu\), at successive distances \(k,D,k\). Conversely,
+concatenating geodesics of those lengths gives a path.
+\end{proof}
+
+For \(k=1\), choose a nonseparating curve \(u\) in \(Y_a\) far from
+both fixed projection sets. Such curves exist. Positive powers of a
+pseudo-Anosov on \(Y_a\) send any fixed nonseparating curve arbitrarily
+far in \(\CG(Y_a)\) \cite{MMI}. The resulting \(u\) stays nonseparating
+in \(S\) and satisfies both hypotheses of Lemma~\ref{extend}. Applying
+the lemma repeatedly with \(F=T\) increases the displacement by two
+at each step. Starting at two and at Mahanta's five proves
+Theorem~\ref{spectrum}.
+
+This uses the nonseparating endpoint extension of Birman and Menasco
+\cite[Thm.~1(A)]{BM} and the projection method of Ido, Jang and
+Kobayashi \cite[Lemma~2.1 and \S4]{IJK}. The extra condition on
+\(F^{-1}a\) makes the extension at the second endpoint exactly the
+\(F\)-image of the first. Lustig and Moriah had already obtained
+arbitrarily large lower bounds under a single twist in a Heegaard
+disk-set construction \cite[Thm.~1.1 and Rem.~1.2]{LM}. The spectrum
+here specifies exact distances for one fixed map. We make no priority
+claim for the underlying extension method.
+
+\clearpage
+\section{How many crossings does the restriction cost?}
+Let \(m_s=\min_{d(v,w)=s}i(v,w)\). For \(n\ge4\) write
+\[
+ p_n(c)=\min_{d(x,Tx)=n} i(x,Tx),\qquad
+ q_n=\min_{\substack{d(x,T_b^j x)=n\\j\ne0}} i(x,T_b^j x).
+\]
+In \(q_n\) the axis \(b\) can also be separating. By definition
+\(m_n\le q_n\le p_n(c)\).
+
+\begin{lemma}\label{controlled}
+There is a surface constant \(C\ge1\) such that for each \(k\ge7\)
+there are nonseparating \(v,w\) at distance \(k\) with
+\(i(v,w)\le C m_{k-2}\).
+\end{lemma}
+\begin{proof}
+Two observations give uniform constants. First, given intersecting
+\(a,b\), cut along \(a\). The \(i(a,b)\) proper arcs of \(b\) have
+only finitely many possible supports up to homeomorphism, where
+support means the system after deleting parallel copies. Indeed a
+disjoint essential arc system extends to an ideal triangulation on
+each component, and a fixed surface has finitely many combinatorial
+triangulations of this size. Boundary labels or side choices add
+only finitely many possibilities. In one marked copy of each type
+choose a nonseparating curve \(z\) in a positive-genus component of
+the cut surface. It meets each representative arc at most a fixed
+number \(C_0\). Taking parallel copies gives
+\(i(z,b)\le C_0 i(a,b)\), with \(z\) disjoint from \(a\).
+Gluing back preserves nonseparation of \(z\).
+
+Second, if \(a\) is nonseparating, we can choose such a \(z\) with
+\(d(z,b)=d(a,b)+1\). In each marked copy, the projection of \(b\) to
+\(Y_a\) depends only on its arc support. Choose \(z\) far enough from
+this finite set that \(d_{Y_a}(z,b)>M\). Every geodesic from \(z\) to
+\(b\) goes through \(a\). Taking a maximum over the finitely many
+chosen curves still gives a uniform \(C_0\).
+
+Start with an unrestricted minimizer at \(k-2\). Replace a separating
+endpoint by the first construction, repeating at the other endpoint
+if needed. At most two edges were spent, so the resulting distance
+\(b\) lies between \(k-4\) and \(k\). It is at least three throughout
+the two replacements when \(k\ge7\), so the required intersections
+are positive. Apply the second construction \(k-b\le4\) times.
+Each operation increases the crossing bound by a factor at most
+\(C_0\). Taking \(C=\max(1,C_0)^6\) proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{rate}
+For \(D=2,5\) there is a constant \(A_D\) such that, for \(k\ge7\),
+\[
+     m_{D+2k}\ \le\ q_{D+2k}\ \le\ p_{D+2k}(c)\
+     \le A_D\, m_{k-2}^{\,2}.
+\]
+Consequently all three sequences have the same exponential rate.
+\end{theorem}
+
+\clearpage
+\begin{proof}[Proof of Theorem~\ref{rate}]
+Choose one fixed nonseparating seed \(a\) with \(d(a,Ta)=D\) as on
+page 1. Take \(v,w\) from Lemma~\ref{controlled}. By a homeomorphism
+send \(v\) to \(a\). Within \(Y_a\) put the resulting arcs of \(w\)
+in one of the finitely many marked supports used in that lemma.
+This adjustment preserves the isotopy class of \(a\). Write
+\(I=i(v,w)\). The projection of the adjusted \(w\) ranges over a
+finite set of curve classes, independently of \(I\). A single fixed
+sufficiently large power of a pseudo-Anosov on \(Y_a\) moves every
+one of them more than \(2M\) from both \(\pi_{Y_a}(Ta)\) and
+\(\pi_{Y_a}(T^{-1}a)\). Extend this homeomorphism by the identity
+near the collar. After the adjustment and this translation, the
+possible arc supports still form a finite family.
+
+We can choose the remaining twisting about \(a\) to ensure
+\(i(w,c)\le B_D I\) for a fixed constant \(B_D\). Here are the
+details. In \(Y_a\), place the finitely many support arcs transversely
+to the fixed arcs of \(c\). If their largest intersection count with
+\(c\) is \(b_0\), parallel copies cost at most \(b_0 I\). In the
+collar, number the \(I\) strand ends on the two boundary circles in
+cyclic order. Disjoint strands joining the circles match the two
+orders by a cyclic shift and an integer number of common full turns.
+Change the latter by a twist about \(a\) so the shift lifted to the
+ordered ends is in \(\{0,\ldots,I-1\}\). In circumference-one
+coordinates each strand then travels less than two turns between its
+chosen ends. Against the fixed finite collar strands of \(c\), straight
+representatives have a uniform crossing bound per strand. This proves
+the estimate. The collar adjustment fixes projections to \(Y_a\)
+and preserves \(d(a,w)=k\).
+
+Call the resulting curve \(u\). Lemma~\ref{extend} gives
+\(d(u,Tu)=D+2k\). The twist formula gives
+\(i(u,Tu)=i(u,c)^2\le (B_D C)^2m_{k-2}^2\).
+This proves the inequality with \(A_D=(B_D C)^2\).
+The companion note proves that \(H=\lim_s m_s^{1/s}\) exists
+\cite{Bounds}. Taking \((D+2k)\)-th roots gives an upper limit \(H\)
+on each parity because \(2(k-2)/(D+2k)\to1\). The lower bound
+\(m_n\le q_n\le p_n(c)\) finishes the squeeze.
+\end{proof}
+
+\paragraph{Effective witnesses.}
+For an actual crossing word one can avoid estimating \(M\). Start
+with the four-crossing filling word \((1,2,4,3)\) at displacement four,
+or Figure~18 at five. Given a filling seed \((a,c)\) at displacement
+\(D\), enumerate connected normal curves \(u\) in \(Y_a\) in
+increasing order of their largest triangulation coordinate. Keep
+nonseparating \(u\) that fill with \(c\). Form the ribbon word
+\((u,Tu)\) and test for a path of length at most \(D+1\) by the
+efficient-geodesic algorithm \cite{BMM}. A negative result certifies
+\(D+2\) because the route through \(a,Ta\) has that length.
+The preceding existence proof guarantees termination at each stage.
+The running time can be large. \codefile{computations/minimum/fixed_twist.py}{Witness generator}.
+
+\begin{thebibliography}{10}\small
+\bibitem{BM} J. Birman and W. Menasco, \href{https://arxiv.org/abs/1210.6698}{The curve complex has dead ends}.
+\bibitem{BMM} J. Birman, D. Margalit and W. Menasco, \href{https://arxiv.org/abs/1408.4133}{Efficient geodesics and an effective algorithm for distance in the complex of curves}.
+\bibitem{IJK} A. Ido, Y. Jang and T. Kobayashi, \href{https://msp.org/agt/2014/14-3/agt-v14-n3-p06-p.pdf}{Heegaard splittings of distance exactly \(n\)}.
+\bibitem{LM} M. Lustig and Y. Moriah, \href{https://arxiv.org/abs/0711.4492}{Horizontal Dehn surgery and genericity in the curve complex}.
+\bibitem{Mah} K. Mahanta, \href{https://arxiv.org/pdf/2211.15290v3}{Distance 5 curves in the curve graph of closed surfaces}.
+\bibitem{MMI} H. Masur and Y. Minsky, \href{https://arxiv.org/abs/math/9804098}{Geometry of the complex of curves I}, arXiv Proposition 3.6.
+\bibitem{MMII} H. Masur and Y. Minsky, \href{https://arxiv.org/abs/math/9807150}{Geometry of the complex of curves II}, Theorem 3.1.
+\bibitem{Bounds} \codefile{paper/progressive-bounds.pdf}{The minimum intersection number at distance seven on the double torus}, companion computational note.
+\end{thebibliography}
+\end{document}
