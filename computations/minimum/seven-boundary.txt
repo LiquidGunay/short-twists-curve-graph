@@ -1,0 +1,5 @@
+SURVIVOR 454 chart 2 widths 100 103 24 24 101 102 shift 204
+SURVIVOR 454 chart 2 widths 100 102 25 25 100 102 shift 205
+SURVIVOR 454 chart 2 widths 30 102 36 36 161 89 shift 250
+SURVIVOR 454 chart 2 widths 30 102 95 95 30 102 shift 59
+ROW 454 widths 233985530 representatives 57385435 one 15551862720 rays 10453194253 disconnected 34744091 paths 13186422 survivors 4

@@ -24,8 +24,11 @@
 \begin{abstract}
 On the closed orientable surface of genus two, the minimum geometric
 intersection number of two vertices at distance seven is exactly 454.
-A seven-edge witness attains the minimum. An exhaustive cut-surface
-census excludes all smaller crossing counts. At distance eight the
+An exhaustive cut-surface census gives exactly two unordered minimizing
+classes, distinguished by absolute algebraic intersection 0 and 226.
+If one endpoint must be a twist power of the other, the distance-seven
+minimum is 1,600. One twist of either member of a minimizing
+distance-five pair realizes it. At distance eight the
 minimum lies between 1,001 and 9,600 crossings. At distance nine
 we improve the upper bound from 69,696 to 39,804 by superimposing
 two marked diagrams and changing one diagonal. For every prescribed
@@ -79,9 +82,9 @@ calculation is independent of the lower-bound census.
 
 Running the exclusion through the extremal sizes also classifies the
 minimizers. Up to homeomorphisms of either orientation and interchange
-of the two curves, there is one minimizing class at distance five and
-exactly two at distance six. The latter have absolute algebraic
-intersection 48 and 96.
+of the two curves, the numbers of minimizing classes at distances
+five, six and seven are respectively one, two and two. The absolute
+algebraic intersections at six are 48 and 96, and at seven are 0 and 226.
 
 \clearpage
 \section{A short curve through the seam}
@@ -254,16 +257,33 @@ two curves to be exchanged. The resulting unordered keys match one
 and two previously certified examples respectively. Both sizes have
 two ordered classes. \filelink{computations/minimum/boundary_orbits.py}{Extremal-row replay}.
 
+At 454 crossings, 57,385,435 width orbits each admit 454 shifts.
+Exactly four gluings survive. In chart 2 the four ordered classes
+are paired under exchange as follows. The last column gives geometric
+intersections after each of five disjoint moves in the first marking.
+\begin{center}\small
+\begin{tabular}{rlll}
+\toprule
+\( |a\mathbin{\cdot}b| \) & Widths and shift & Exchanged widths and shift & Path counts\\
+\midrule
+0   & \((100,102,25,25,100,102);205\) & \((30,102,95,95,30,102);59\) & 202,47,20,5,1\\
+226 & \((100,103,24,24,101,102);204\) & \((30,102,36,36,161,89);250\) & 203,47,21,4,1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each last pair meets once and has a common neighbor. The two uncut
+ribbon audits exclude every six-edge path, with respectively
+2,583,544 and 2,585,984 filling terminal nodes. The absolute signed
+sum is invariant under either orientation and under exchanging the curves.
+\filelink{computations/minimum/boundary_seven.py}{Class and endpoint replay}.
+
 As a sample accounting row, at \(N=314\) there are 1,650,077
 admissible labeled widths and 405,158 orbits. Of the \(127,219,612\)
 representative shifts, 80,004,262 have a single-crossing shortcut,
 47,215,151 pass the repeated-crossing shortcut test, 173 are
 disconnected and the remaining 26 have positive short paths. These
-categories record the first successful test. The inequalities below
-132 crossings help find shortcuts in the census. The separate BMM
-replay of the 454-crossing witness disables all intersection cutoffs
-and examines 2,583,544 terminal nodes at remaining budget two.
-All of them fill.
+categories record the first successful test. The endpoint audits above
+disable all crossing cutoffs and apply the BMM bounds directly.
 
 The following commands start at the repository root. The first two
 replay integer checks without compiling the census. The third and
@@ -428,9 +448,7 @@ intersection formula gives \(i(x,T_c^j x)=|j|\,i(x,c)^2\). Thus
              q_n\ \ge\ m_{\lceil(n+2)/2\rceil}^{\,2}\qquad(n\ge3).
 \]
 At distance seven this gives \(q_7\ge 1{,}600\), since \(r\ge5\)
-and \(m_5=40\). In particular the pair realizing the unrestricted
-minimum of 454 cannot be the image of one endpoint under any power
-of a Dehn twist about a simple closed curve.
+and \(m_5=40\).
 
 Consider the unique unordered 40-crossing minimizing pair. There
 are two choices for the axis. For either choice, one full twist
@@ -449,11 +467,14 @@ Exchange the curves & \(520,\ 163,\ 36,\ 13,\ 2\) & two crossings\\
 \bottomrule
 \end{tabular}
 \end{center}
-In both cases fewer than four intersections guarantee a common
-neighbor on the double torus. The positive and negative twists
-have the same graph distance because \(T_c\) acts by isometries.
-The \filelink{computations/minimum/five_twists.py}{replay}
-prints the five normal-coordinate routes for each marking.
+Fewer than four intersections guarantee a common neighbor on the
+double torus. For each marking the full BMM search at budget six
+visits \(1,192,14{,}712,429{,}456,2{,}576{,}736\) nodes at
+budgets six through two. Every terminal pair fills. Thus both paths
+are geodesics. Applying the inverse twist shows that the same holds
+for the other sign. Consequently \(\boxed{q_7=1{,}600}\), attained
+with either axis in the unique unordered minimizing distance-five pair.
+\filelink{computations/minimum/five-twist-audit.txt}{Both endpoint audits}.
 
 At distance eight the lower estimate from the square is again
 1,600. Equality would require \(i(x,c)=40\) and \(|j|=1\).
@@ -676,6 +697,12 @@ counts \((43J)^{2^j}/43\). Taking roots in this subsequence yields
 \]
 This proves existence and bounds for the rate. Its numerical value
 and the minima above the finite computations require further work.
+
+The even-distance twist minima have the same exponential rate.
+Indeed the square lower bound and the single-axis construction give
+\(m_r^2\le q_{2r-2}\le\min(2r-4,43)m_r^2\) for \(r\ge3\).
+Taking \((2r-2)\)-th roots and letting \(r\) tend to infinity gives
+\(\lim_{r\to\infty}q_{2r-2}^{1/(2r-2)}=H\).
 
 \begin{thebibliography}{9}\small
 \bibitem{AT} T. Aougab and S. J. Taylor,

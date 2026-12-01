@@ -52,7 +52,51 @@ theorem seven_upper_of_geometry {X : Type*} [TopologicalSpace X]
     (G : GeometricSearch X) {a b : Vertex X} (h : G.represents exampleSeven a b) :
     Within a b 7 := (search_iff_walk G 5 h).mp seven_positive_search
 
+def otherSeven := exampleWord 454 [100,103,24,24,101,102] 204
+
+def otherSteps : List (Array Nat) :=
+  [#[0,0,0,1,1,0], #[1,0,1,1,0,1], #[1,1,0,0,0,0],
+   #[1,0,1,1,0,1], #[0,0,0,0,1,1]]
+
+theorem seven_algebraic_counts :
+    (signedTotal exampleSeven).natAbs = 0 ∧
+    (signedTotal otherSeven).natAbs = 226 ∧ otherSeven.size = 454 := by native_decide
+
+theorem other_seven_positive : Search 5 otherSeven :=
+  checkPath_sound otherSteps otherSeven (by native_decide)
+
+def exchangeCurves (w : Code) : Code := Id.run do
+  let mut result := Array.mkArray w.size (0 : Int)
+  for j in [:w.size] do
+    let v := w[j]!
+    let i : Int := Int.ofNat (j+1)
+    result := result.set! (v.natAbs-1) (if v > 0 then i else -i)
+  return result
+
+def firstFoldSteps : List (Array Nat) :=
+  [#[0,0,0,1,1,0], #[0,1,1,0,0,0], #[0,0,0,1,1,0],
+   #[0,0,0,1,0,1], #[0,0,0,1,1,0]]
+
+def otherFoldSteps : List (Array Nat) :=
+  [#[0,0,0,0,1,1], #[0,0,0,1,1,0], #[1,0,1,0,0,0],
+   #[0,0,0,1,1,0], #[0,0,0,0,1,1]]
+
+theorem minimal_five_twist_sizes :
+    (twist exampleFive 1).size = 1600 ∧
+    (twist (exchangeCurves exampleFive) 1).size = 1600 := by native_decide
+
+theorem first_five_twist_path : Search 5 (twist exampleFive 1) :=
+  checkPath_sound firstFoldSteps _ (by native_decide)
+
+theorem exchanged_five_twist_path : Search 5 (twist (exchangeCurves exampleFive) 1) :=
+  checkPath_sound otherFoldSteps _ (by native_decide)
+
 #print axioms checkPath_sound
 #print axioms seven_ribbon
 #print axioms seven_upper_of_geometry
+#print axioms seven_algebraic_counts
+#print axioms other_seven_positive
+#print axioms minimal_five_twist_sizes
+#print axioms first_five_twist_path
+#print axioms exchanged_five_twist_path
 end ShortTwists.Minimum

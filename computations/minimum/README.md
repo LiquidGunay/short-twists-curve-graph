@@ -60,6 +60,13 @@ python computations/minimum/seven.py --checker ./discovery --atlas atlas.txt
 
 The last command reconstructs the marked pair from the chart. It reports 2,583,544 filling terminals at budget two. Add `--word` to print all 454 signed labels. The optional `generic` argument asks the lower verifier to enumerate all six charts before filtering by their original circuit inequalities.
 
+The complete row at 454 leaves four ordered gluings in two unordered homeomorphism classes. The following commands replay that entire row and both six-edge exclusions, then verify both 1,600-crossing one-twist examples. Omitting the optional executables replays the stored 454 row and the positive paths. [454-crossing row](seven-boundary.txt) · [Six-edge exclusions for both twists](five-twist-audit.txt)
+
+~~~sh
+python computations/minimum/boundary_seven.py --seam ./seam_sieve --checker ./discovery --atlas atlas.txt
+python computations/minimum/five_twists.py --checker ./discovery --atlas atlas.txt
+~~~
+
 The separate distance-eight twist calculation uses the direct checker to enumerate eligible ordered seeds. It twists each representative once and uses the proved distance-seven threshold to find short paths. The resulting restricted lower bound is 2,304 crossings. [Seed counts](twist-eight-seeds.csv) · [Positive paths for the two 40-crossing orders](five_twists.py)
 
 ## Reproduce the separate discovery computation at distances five and six

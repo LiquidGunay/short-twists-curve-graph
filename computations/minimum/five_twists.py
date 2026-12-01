@@ -28,6 +28,7 @@ def main():
             result = subprocess.check_output(
                 [str(args.checker.resolve()),str(args.atlas.resolve()),"audit","6"],
                 input=" ".join(map(str,twisted)),text=True)
+            assert "within 6 0" in result.splitlines()
             print(result,end="",flush=True)
 
 
