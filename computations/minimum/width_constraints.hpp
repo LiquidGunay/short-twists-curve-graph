@@ -46,20 +46,13 @@ struct WidthDomains {
     }
 };
 
-inline bool restrict_widths(const Rows &cycles,const Row &balance,int t,int first,int last,WidthDomains &out) {
-    int edges=int(balance.size()),count=int(cycles.size()),vars=count+2+edges;
-    std::vector<std::vector<double>> tab(edges+1,std::vector<double>(vars+1));
-    Row basis(edges); int balance_sum=std::accumulate(balance.begin(),balance.end(),0);
-    for(int e=0;e<edges;++e) {
-        basis[e]=count+2+e;tab[e][basis[e]]=1;tab[e][vars]=1;
-        tab[e][count]=balance[e];tab[e][count+1]=-balance[e];
-    }
-    for(int j=0;j<count;++j) {
-        for(int e:cycles[j]) tab[e][j]=1;
-        tab[edges][j]=int(cycles[j].size())-t;
-    }
-    tab[edges][count]=balance_sum;tab[edges][count+1]=-balance_sum;
-    for(int iteration=0;iteration<150;++iteration) {
+using Tableau = std::vector<std::vector<double>>;
+
+// The slack columns give an initial feasible basis. Callers validate the
+// rounded proposal using their own integer inequality before pruning.
+inline Row propose_multipliers(Tableau &tab,Row basis,int dual_vars,int iterations) {
+    int edges=int(basis.size()),vars=dual_vars+edges;
+    for(int iteration=0;iteration<iterations;++iteration) {
         int enter=0;
         while(enter<vars && tab[edges][enter]>=-1e-9) ++enter;
         if(enter==vars) break;
@@ -78,11 +71,28 @@ inline bool restrict_widths(const Rows &cycles,const Row &balance,int t,int firs
         }
         basis[leave]=enter;
     }
-    Row multiplier(count+2);
-    for(int i=0;i<edges;++i) if(basis[i]<count+2 && std::isfinite(tab[i][vars])) {
+    Row multiplier(dual_vars);
+    for(int i=0;i<edges;++i) if(basis[i]<dual_vars && std::isfinite(tab[i][vars])) {
         double bounded=std::clamp(tab[i][vars],0.,10.);
         multiplier[basis[i]]=int(std::round(3600*bounded));
     }
+    return multiplier;
+}
+
+inline bool restrict_widths(const Rows &cycles,const Row &balance,int t,int first,int last,WidthDomains &out) {
+    int edges=int(balance.size()),count=int(cycles.size()),vars=count+2+edges;
+    Tableau tab(edges+1,std::vector<double>(vars+1));
+    Row basis(edges); int balance_sum=std::accumulate(balance.begin(),balance.end(),0);
+    for(int e=0;e<edges;++e) {
+        basis[e]=count+2+e;tab[e][basis[e]]=1;tab[e][vars]=1;
+        tab[e][count]=balance[e];tab[e][count+1]=-balance[e];
+    }
+    for(int j=0;j<count;++j) {
+        for(int e:cycles[j]) tab[e][j]=1;
+        tab[edges][j]=int(cycles[j].size())-t;
+    }
+    tab[edges][count]=balance_sum;tab[edges][count+1]=-balance_sum;
+    Row multiplier=propose_multipliers(tab,basis,count+2,150);
     // For positive widths put x_e=w_e-1. The dual constraints require the
     // total load on each x_e to be <= den. Increase den until all are valid.
     int balance_multiplier=multiplier[count]-multiplier[count+1];

@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=24mm,top=21mm,bottom=21mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,xcolor}
 \definecolor{pine}{RGB}{17,85,83}
 \usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -18,7 +18,8 @@ Let \(m_d(g)\) be the least geometric intersection number of vertices
 at distance \(d\) in the curve graph of a closed orientable surface of
 genus \(g\ge2\). On the genus-three surface \(m_4(3)=17\). Exactly
 eighteen unordered pairs attain it up to homeomorphism. In genus three
-the least cost of a Dehn twist power at distance six is 400. Across
+the unrestricted distance-six minimum lies between 141 and 400, and
+the least cost of a Dehn twist power at this distance is 400. Across
 all \(g\ge2\), the least intersection number at distance six is
 \(\mathbf{132}\). A genus-two example attains it. A weighted graph
 systole estimate and a second genus-three census show that higher
@@ -219,8 +220,9 @@ and 45,789,050 shifts. All 9,983,165 connected presentations have a
 path of length at most four. Thus \(L_5(3)\ge51\) and
 \(L_6(3)\ge136\). \codefile{computations/minimum/genus-three-extra.txt}{Additional census row}.
 
-Multiplication by \(8/3\) with upward rounding now gives \(L_7(3)\ge363\)
-and \(L_8(3)\ge968\). In genus at least four, multiplication by
+Section~\ref{sixcensus} excludes every size from 136 through 140, so
+\(L_6(3)\ge141\). Multiplication by \(8/3\) with upward rounding gives
+\(L_7(3)\ge376\) and \(L_8(3)\ge1{,}003\). In genus at least four, multiplication by
 \(10/3\) gives \(L_7(g)\ge890\) and \(L_8(g)\ge2{,}967\).
 Combine these bounds with the genus-two results to obtain the following
 intervals. A single entry denotes an exact value.
@@ -229,9 +231,9 @@ intervals. A single entry denotes an exact value.
 \begin{tabular}{lrrr}\toprule
 Surface or family & Distance six & Distance seven & Distance eight\\\midrule
 Genus two & 132 & 454 & \([1{,}025,2{,}304]\)\\
-Genus three & \([136,400]\) & \(\ge363\) & \(\ge968\)\\
+Genus three & \([141,400]\) & \(\ge376\) & \(\ge1{,}003\)\\
 Genus at least four & \(\ge267\) & \(\ge890\) & \(\ge2{,}967\)\\
-Minimum over all genera & 132 & \([363,454]\) & \([968,2{,}304]\)\\\bottomrule
+Minimum over all genera & 132 & \([376,454]\) & \([1{,}003,2{,}304]\)\\\bottomrule
 \end{tabular}
 \end{center}
 In particular only genus three can improve on the genus-two value at
@@ -343,9 +345,96 @@ supply genus-three counterexamples to that version.
 and \codefile{computations/minimum/genus-three-nineteen-paths.csv}{19-crossing paths}.
 
 \clearpage
+\section{Testing the lower end at distance six}\label{sixcensus}
+\begingroup\small
+The bound \(L_5(3)\ge51\) gives a necessary condition on both
+endpoints of a distance-six pair. Cut at either endpoint. If any simple
+circuit in the weighted spine has weight below 51, its curve is
+disjoint from the cut endpoint and has distance at most four from the
+other, giving a path of at most five edges. Thus every simple circuit
+must have weight at least 51. For a separating endpoint, the genus-two
+side of the cut gives \(2N/9\ge51\), hence \(N\ge230\).
+
+We can therefore use the two-boundary spines from Section~2 throughout
+the following range. Impose the total width \(N\), balance of the two
+boundaries and the lower bound 51 on every simple circuit. Only the
+weight vectors passing this test enter the first numerical column.
+For each vector and each gluing shift, retain a single second curve,
+then cut at this second curve and repeat the short-cycle test.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+\(N\)&Widths on first cut&Connected gluings&Pass both cuts&Unordered classes\\\midrule
+136&0&0&0&0\\
+137&40&1,580&0&0\\
+138&2,296&77,360&0&0\\
+139&38,608&1,260,996&36&3\\
+140&337,780&10,727,794&148&19\\\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{A parity obstruction at 136.}
+The integer bounds in the appendix leave only four oriented spines for
+the entire range. Each has the same underlying graph: an eight-cycle
+with four rungs joining opposite vertices. This is the rank-five
+M\"obius ladder appearing in the sharp systole example of
+\cite[\S2.2]{KWW}. The \codefile{computations/minimum/genus-three-six-spines.txt}{four edge lists}
+let one check the identifications directly. Write \(r_i\) for rim
+weights, \(s_i=s_{i+4}\) for rung weights, with indices modulo eight.
+Write \(A_i=r_i+r_{i+4}+s_i+s_{i+1}\) for the four square lengths
+and \(P_i=r_i+r_{i+1}+r_{i+2}+r_{i+3}+s_i\) for the eight pentagon
+lengths. Directly counting edge occurrences gives
+\[
+  2\sum_{i=0}^3 A_i+\sum_{i=0}^7 P_i=6N,
+  \qquad 2(r_i+s_i)=A_{i\bmod4}+P_i-P_{i+1}.
+\]
+At \(N=136\) the first identity is equality in the sum of sixteen
+lower bounds of 51. Every length is therefore 51. The second identity
+would give \(2(r_i+s_i)=51\), impossible for integer weights.
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\foreach \j in {0,...,7}{\coordinate (v\j) at ({90-45*\j}:1.06);}
+\draw[pine,thick] (v0)--(v1)--(v2)--(v3)--(v4)--(v5)--(v6)--(v7)--cycle;
+\foreach \i/\j in {0/4,1/5,2/6,3/7}
+  \draw[brown,densely dashed] (v\i) to[bend left=12] (v\j);
+\foreach \j in {0,...,7}{\node[fill=white,inner sep=.8pt] at (v\j) {\(\j\)};}
+\node[anchor=west] at (1.55,.42) {A solid rim edge has weight \(r_i\). A dashed rung has weight \(s_i\).};
+\node[anchor=west] at (1.55,0) {The square \(0,1,5,4,0\) has weight \(A_0\).};
+\node[anchor=west] at (1.55,-.42) {The pentagon \(0,1,2,3,4,0\) has weight \(P_0\).};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Checking the next four sizes.}
+The same identities give an independent count of every width column.
+Put \(u_i=A_i-51\) and \(v_i=P_i-51\). Enumerate the nonnegative
+integer solutions of \(2\sum u_i+\sum v_i=6(N-136)\).
+The total rim weight is \(R=(\sum_i P_i)/2-N\), hence
+\(2s_i=P_i+P_{i+4}-R\). Recover each \(r_i\) by the second identity.
+Keep positive integral widths satisfying boundary balance and the
+remaining simple-cycle inequalities. This calculation reproduces even
+the 337,780 widths at 140.
+\codefile{computations/minimum/ladder_widths.py}{Independent width count}.
+
+At 137 and 138 every connected gluing has a circuit of weight below
+51 on the second cut. At 139 and 140, build a short path for every
+remaining class. Two disjoint moves suffice to reach a pair with a
+common disjoint curve. All these ribbons have eight hexagons and only
+squares otherwise, so Proposition~3.7 of \cite{BMM} decides distance
+three by trying connected curves that use each band at most once.
+All three classes at 139 have distance three. At 140, fifteen classes
+have distance three and four have distance four. Lean checks all 184
+presentations before taking the quotient by homeomorphisms.
+In particular \(L_6(3)\ge141\).
+\codefile{computations/minimum/genus-three-six-lower.txt}{Complete counts and retained words}
+and \codefile{proof/ThreeHandleTurn.lean}{Lean path checks}.
+\endgroup
+
+\clearpage
 \section*{Appendix. Integer certificates for the width search}
+\small
 For each vertex-simple circuit \(C\), a candidate positive width \(w\)
-must satisfy \(\sum_{e\in C} w_e\ge t\), with \(t=17\) at target five.
+must satisfy \(\sum_{e\in C} w_e\ge t\), with \(t=17\) at target five
+and \(t=51\) at target six.
 The balance equation is \(\sum b_e w_e=0\), where \(b_e\) is the
 number of ends of \(e\) on the first boundary minus one.
 Put \(x_e=w_e-1\ge0\), and write \(E\) for the number of edges.
@@ -366,6 +455,15 @@ upper bounds on individual widths and circuit sums. The implementation
 uses a simplex tableau to propose multipliers, rounds them to integers,
 then sets \(D=\max(3600,\max_e\ell_e)\). The displayed identity
 justifies each exclusion for \emph{any} proposed multipliers.
+
+For target six also shift the individual width intervals to
+\(0\le z_e\le h_e\), and express all inequalities as \(Az\ge b\).
+Let \(y\) be any nonnegative integer vector, set \(D=3600\) and put
+\(r=A^Ty-D\mathbf e_k\). Then
+\(Dz_k\ge y^Tb-\sum_e\max(0,r_e)h_e\). Integer upward rounding
+gives a lower bound on \(z_k\). Reflecting its interval gives an
+upper bound by the same identity.
+\codefile{computations/minimum/coordinate_intervals.hpp}{Coordinate certificates}.
 
 Finally impose the circumference range, balance, and all the circuit
 inequalities. On an integer box, bound a variable using the largest

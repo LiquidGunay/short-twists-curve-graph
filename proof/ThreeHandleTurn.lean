@@ -36,6 +36,61 @@ def agrees : Bool := Id.run do
 
 theorem full_first_move_sizes_and_ledger : agrees = true := by native_decide
 
+/-- Try disjoint moves using each edge of a cut triangulation at most
+    once. A positive result only needs the one route actually found. -/
+def shortPath : Nat → Code → Bool
+  | 0, w => w.isEmpty || w.size < (originalFaces w).size+4
+  | k+1, w => Id.run do
+    if w.isEmpty || w.size < (originalFaces w).size+4 then return true
+    let tr := triangulate (cutFaces w) w.size
+    let rs := BoundedNormals.bounded tr.opp (Array.mkArray (tr.opp.size/2) 1)
+    let children := (rs.map (neighbor tr)).qsort (fun a b => a.size < b.size)
+    return children.any (shortPath k)
+
+def exchange (w : Code) : Code := Id.run do
+  let mut out := Array.mkArray w.size 0
+  for j in [:w.size] do
+    let a := w[j]!
+    let i : Int := j+1
+    out := out.set! (a.natAbs-1) (if a>0 then i else -i)
+  return out
+
+def lowerLog : String := include_str "../computations/minimum/genus-three-six-lower.txt"
+
+/-- Read every retained signed presentation, including repetitions.
+    The empty option represents an invalid word or a missing path. -/
+def checkedPresentations (log : String) : Option (List (Nat × Nat)) := do
+  let mut distances := []
+  for line in (log.splitOn "\n").map String.trim do
+    if line.startsWith "SURVIVOR" then
+      let "SURVIVOR" :: count :: "word" :: letters := line.splitOn " " | none
+      let n ← count.toNat?
+      let w := (← letters.mapM String.toInt?).toArray
+      guard (w.size == n && (w.map Int.natAbs).qsort (·<·) == (Array.range n).map (·+1))
+      -- Only squares and hexagons occur. Every reduced triangulation
+      -- edge is an original band, so bound one exhausts a three-edge path.
+      guard (faceProfile w == (n-4,n-12,8))
+      let three := shortPath 1 w
+      guard (three || shortPath 2 w || shortPath 2 (exchange w))
+      distances := (n,if three then 3 else 4) :: distances
+  return distances
+
+theorem lower_census_counts : GenusThree.counts lowerLog =
+    [[136,0,0,0,0,0], [137,40,5480,1580,1580,0],
+     [138,2296,316848,77360,77360,0], [139,38608,5366512,1260996,1260960,36],
+     [140,337780,47289200,10727794,10727646,148]] ∧
+    (GenusThree.counts lowerLog).all GenusThree.account = true := by native_decide
+
+theorem paths_for_all_presentations :
+    (checkedPresentations lowerLog).map (fun ds =>
+      ds.length :: ([(139,3),(139,4),(140,3),(140,4)] : List (Nat × Nat)).map
+        (fun entry => (ds.filter (fun d => d == entry)).length)) =
+    some [184,36,0,132,16] := by native_decide
+
+theorem higher_distance_bounds {six seven eight : Nat} (base : 141 ≤ six)
+    (one : 8*six ≤ 3*seven) (two : 8*seven ≤ 3*eight) :
+    376 ≤ seven ∧ 1003 ≤ eight := by omega
+
 /-- The surface argument forces at least 17 axis crossings. At one turn
     the exclusions through 19 force at least 20. -/
 theorem cost_lower {k i : Nat} (hk : 1 ≤ k) (hi : 17 ≤ i)
@@ -51,5 +106,8 @@ theorem cost_lower {k i : Nat} (hk : 1 ≤ k) (hi : 17 ≤ i)
 
 #print axioms seed_and_image
 #print axioms full_first_move_sizes_and_ledger
+#print axioms lower_census_counts
+#print axioms paths_for_all_presentations
+#print axioms higher_distance_bounds
 #print axioms cost_lower
 end ThreeHandleTurn

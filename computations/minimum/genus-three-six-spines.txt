@@ -1,0 +1,5 @@
+SPINE 21799 edges 0 1 0 2 0 3 1 4 1 5 2 4 2 6 3 5 3 7 4 7 5 6 6 7 balance 1 0 0 0 0 1 0 -1 0 0 0 -1
+SPINE 21807 edges 0 1 0 2 0 3 1 4 1 5 2 4 2 6 3 6 3 7 4 7 5 7 5 6 balance 0 -1 0 1 0 0 0 0 1 0 0 -1
+SPINE 21811 edges 0 1 0 2 0 3 1 4 1 5 2 4 2 6 3 7 3 6 4 7 5 6 5 7 balance 0 -1 0 1 0 0 0 -1 0 0 1 0
+SPINE 21819 edges 0 1 0 2 0 3 1 4 1 5 2 6 2 4 3 5 3 7 4 7 5 6 6 7 balance 1 0 0 0 0 0 -1 -1 0 0 0 1
+CHARTS 21819 rooted 384168 complete 1

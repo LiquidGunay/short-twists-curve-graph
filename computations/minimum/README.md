@@ -154,6 +154,36 @@ python computations/minimum/genus_three_six.py --check ./surface_distance
 python computations/minimum/genus_three_six.py --replay ./surface_distance
 ~~~
 
+## Test smaller crossing counts at distance six in genus three
+
+A genus-three pair needs at least 51 intersections to have distance five. A curve disjoint from either endpoint of a distance-six pair must therefore cross the other endpoint at least 51 times. On each cut surface, a simple circuit in the weighted dual graph supplies such a curve. The graph bound gives a first possible size of 136. A separating endpoint would require at least 230 crossings. [Proof and census table](../../paper/minimum-across-genera.pdf#page=6)
+
+The first command below enumerates the 21,819 two-boundary ribbon graphs, positive integer widths, and cyclic gluings in the indicated range. It prints each connected diagram that passes the short-cycle test on both ends. The second command constructs a path of at most five disjoint moves for each remaining unordered class. The released file includes the full signed words so that the path checks can also run without repeating the census. [Completed enumeration](genus-three-six-lower.txt) · [Path checker](genus_three_six.py)
+
+~~~sh
+c++ -O3 -std=c++17 computations/minimum/genus_three.cpp -o genus_three
+./genus_three 3 136 140 six-girth > six-lower.txt
+python computations/minimum/genus_three_six.py --lower six-lower.txt
+~~~
+
+At 139 crossings all three retained classes have distance three. At 140, fifteen classes have distance three and four have distance four. Python checks each class. Lean reconstructs a shortcut from the signed word of every one of the 184 presentations, with 168 three-edge and 16 four-edge cases. [Lean proof](../../proof/ThreeHandleTurn.lean)
+
+The width solver combines the circumference, balance and cycle constraints to give an integer certificate for each coordinate bound. In shifted coordinates every width variable satisfies $0\le z_e\le h_e$. For lower bound constraints $Az\ge b$ and any nonnegative integer multipliers $y$, let $D=3600$ and $r=A^Ty-D\mathbf{e}_k$. Then $Dz_k\ge y^Tb-\sum_e\max(0,r_e)h_e$. This identity validates each proposed bound even if the floating-point optimizer returns a poor choice of multipliers. Reflecting a coordinate in its interval gives the upper bound. The alternative mode `six-reference` independently tests the second cut by listing its simple circuits, including loops and pairs of parallel edges. [Integer bound checker](coordinate_intervals.hpp)
+
+These two cycle tests produced identical counts at every size and identical multisets of all 184 signed presentations.
+
+~~~sh
+./genus_three 3 136 140 six-reference > six-reference.txt
+python computations/minimum/genus_three_six.py --lower six-lower.txt --compare-lower six-reference.txt
+~~~
+
+Four labeled ribbon graphs pass the preliminary width bounds for the entire range. Each is an eight-cycle with four rungs between opposite vertices. The following two commands export their edge lists and independently count their integral widths using the four square and eight pentagon lengths. The second command compares the totals with the released census, including all 337,780 widths at 140. [Spine edge lists and balance equations](genus-three-six-spines.txt) · [Parity proof and derivation](../../paper/minimum-across-genera.pdf#page=6)
+
+~~~sh
+./genus_three 3 136 140 six-spines > spines.txt
+python computations/minimum/ladder_widths.py spines.txt
+~~~
+
 ## Reproduce the genus-four witness for Mahanta's square-bound question
 
 The 560-crossing example has a five-edge path. The first program tries all 9,215 possible first neighbors of a four-edge shortcut and all 712,752 resulting terminal diagrams. For the second check Python reconstructs the first neighbors, then a C++ program pairs marked sides of the untriangulated complementary polygons and counts cycles on four darts per crossing. Both calculations give the same totals and every terminal pair fills. [Three-page proof](../../paper/square-bound.pdf) · [Signed word](genus-four-five.word) · [Coordinates and replay](genus_four.py) · [Independent polygon verifier](polygon_three.cpp)

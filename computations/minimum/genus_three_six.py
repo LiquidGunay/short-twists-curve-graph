@@ -6,7 +6,7 @@ import hashlib
 from pathlib import Path
 import subprocess
 
-from genus_three_witness import curves, elementary
+from genus_three_witness import curves, elementary, read_ledger, transposed, unordered_key
 
 SEED = (1,14,9,-18,-11,-16,5,20,-7,-2,-17,4,19,-8,-13,-6,15,10,3,-12)
 LEDGER = Path(__file__).with_name("genus-three-six-branches.csv")
@@ -16,11 +16,51 @@ def signed_line(word):
     return " ".join(map(str,word))+"\n"
 
 
+def lower_records(source):
+    raw = source.read_bytes()
+    encoding = "utf-16" if raw[:2] in (b"\xff\xfe",b"\xfe\xff") else "utf-8-sig"
+    return read_ledger(raw.decode(encoding))
+
+
+def verify_lower(source,comparison):
+    rows,words = lower_records(source)
+    if comparison is not None:
+        other,retained = lower_records(comparison)
+        assert rows==other and Counter(words)==Counter(retained)
+        print("The two censuses agree on every row and every signed word with multiplicity.",flush=True)
+    classes = {unordered_key(w):w for w in words}
+    checked = Counter()
+    for w in classes.values():
+        faces = curves.ribbon_face_lengths(w)
+        assert len(faces)==len(w)-4 and min(faces)>=4
+        if curves.reachable(w,3,genus=3,audit=True):
+            checked[len(w),3] += 1
+            continue
+        for budget in (4,5):
+            if any(elementary(order,budget) is not None for order in (w,transposed(w))):
+                checked[len(w),budget] += 1
+                break
+        else:
+            raise ValueError(f"no five-edge path found for {w}")
+    for n in sorted(rows):
+        widths,_,connected,_,retained = rows[n]
+        three,four,five = (checked[n,b] for b in (3,4,5))
+        print(f"{n} crossings: {widths} widths, {connected} connected, "
+              f"{retained} retained presentations. Unordered classes: {three} at distance 3, "
+              f"{four} at distance 4, {five} additional classes with a path of at most 5.",flush=True)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--check",type=Path,help="run compiled surface_distance on the entire twisted diagram")
     p.add_argument("--replay",type=Path,help="recompute each ledger row using compiled surface_distance")
+    p.add_argument("--lower",type=Path,help="construct a path of at most five edges for each retained six-girth class")
+    p.add_argument("--compare-lower",type=Path,help="compare all counts and words with a second lower census")
     args = p.parse_args()
+    if args.compare_lower and not args.lower:
+        p.error("--compare-lower needs a primary --lower census")
+    if args.lower:
+        verify_lower(args.lower,args.compare_lower)
     assert Counter(curves.ribbon_face_lengths(SEED))=={4:8,6:8}
     visits = Counter()
     assert not curves.reachable(SEED,3,genus=3,stats=visits,audit=True)

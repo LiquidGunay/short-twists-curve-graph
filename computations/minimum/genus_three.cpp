@@ -16,6 +16,7 @@ using Row = std::vector<int>;
 using Rows = std::vector<Row>;
 using Count = std::uint64_t;
 #include "width_constraints.hpp"
+#include "coordinate_intervals.hpp"
 
 struct Map {
     Row turn, mate, vertex, edge;
@@ -113,6 +114,42 @@ struct Cut {
         if (count<n+2-2*genus) throw std::runtime_error("ribbon exceeds the ambient genus");
         return count==n+2-2*genus;
     }
+    bool has_light_circuit(int genus,int threshold) const {
+        if(!fills(genus)) return true;
+        Row polygon(2*n,-1), ports;
+        int vertices=0;
+        for(int p=0;p<2*n;++p) if(parallel[p]<0 && polygon[p]<0) {
+            int q=p;
+            do { polygon[q]=vertices; ports.push_back(q); q=next[q]; } while(q!=p);
+            ++vertices;
+        }
+        Rows edge(vertices,Row(vertices,threshold));
+        Row used(2*n,0);
+        for(int p:ports) if(!used[p]) {
+            int q=p, weight=0;
+            for(;;) {
+                q=partner[q]; ++weight;
+                if(parallel[q]<0) break;
+                q=parallel[q];
+            }
+            used[p]=used[q]=1;
+            int a=polygon[p], b=polygon[q];
+            if(a==b) {if(weight<threshold) return true; continue;}
+            if(weight+edge[a][b]<threshold) return true;
+            edge[a][b]=edge[b][a]=std::min(edge[a][b],weight);
+        }
+        // For a cycle through at least three vertices, choose its largest
+        // vertex k. The other two neighbors of k must be joined by a path
+        // whose intermediate vertices are smaller than k.
+        Rows distance=edge;
+        for(int k=0;k<vertices;++k) {
+            for(int i=0;i<k;++i) for(int j=0;j<i;++j)
+                if(edge[k][i]+distance[i][j]+edge[k][j]<threshold) return true;
+            for(int i=0;i<vertices;++i) for(int j=0;j<i;++j)
+                distance[i][j]=distance[j][i]=std::min(distance[i][j],distance[i][k]+distance[k][j]);
+        }
+        return false;
+    }
     bool within(int genus,int budget,int four_min,bool girth_only=false) const {
         if (!fills(genus)) return true;
         if (budget==2) return false;
@@ -159,17 +196,19 @@ struct Totals {
 
 struct Census {
     const int genus, first, last, target, previous_min;
-    const bool stop, use_domains, girth_only;
+    const bool stop, use_domains, girth_only, reference, list_spines;
     Map map;
     std::set<std::string> seen;
     std::vector<Totals> rows;
     Count rooted=0;
     bool finished=false;
 
-    Census(int g,int lo,int hi,bool stop_at_first,int distance,bool domains,bool only_girth)
+    Census(int g,int lo,int hi,int distance,const std::string &mode)
         : genus(g), first(lo), last(hi), target(distance),
-          previous_min(distance==5 ? 17 : (g==2?4:2*g-1)),
-          stop(stop_at_first),use_domains(domains),girth_only(only_girth),rows(hi+1) {}
+          previous_min(distance==6 ? 51 : (distance==5 ? 17 : (g==2?4:2*g-1))),
+          stop(mode=="first"),use_domains(distance>=5 || mode=="four-dual"),
+          girth_only(mode=="five-girth" || distance==6),reference(mode=="six-reference"),
+          list_spines(mode=="six-spines"),rows(hi+1) {}
 
     void gluings(const Rows &circles,const Row &width,int n) {
         ++rows[n].widths;
@@ -197,7 +236,8 @@ struct Census {
             Row inverse(n);
             for(int j=0;j<n;++j) inverse[std::abs(word[j])-1]=(word[j]>0?j+1:-j-1);
             int known_four = target==5 ? 17 : 0;
-            bool short_path=girth_only ? Cut(inverse).within(genus,4,17,true) :
+            bool short_path=(target==6 && !reference) ? Cut(inverse).has_light_circuit(genus,previous_min) :
+                girth_only ? Cut(inverse).within(genus,target-1,previous_min,true) :
                 (Cut(word).within(genus,target-1,known_four) ||
                  Cut(inverse).within(genus,target-1,known_four));
             if(short_path) {
@@ -222,10 +262,20 @@ struct Census {
                  *std::min_element(balance.begin(),balance.end())<0)) return;
             for(auto &route:routes) for(int &p:route) p=map.edge[p];
             WidthDomains domains;
-            if(restrict_widths(routes,balance,previous_min,first,last,domains))
-                domains.enumerate(domains.low,domains.high,[&](const Row &w) {
-                    gluings(circles,w,std::accumulate(w.begin(),w.end(),0));
-                });
+            if(!restrict_widths(routes,balance,previous_min,first,last,domains)) return;
+            if(target==6 && !tighten_coordinates(domains)) return;
+            if(list_spines) {
+                std::cout<<"SPINE "<<seen.size()<<" edges";
+                for(int p=0;p<int(map.mate.size());++p) if(p<map.mate[p])
+                    std::cout<<' '<<map.vertex[p]<<' '<<map.vertex[map.mate[p]];
+                std::cout<<" balance";
+                for(int b:balance) std::cout<<' '<<b;
+                std::cout<<std::endl;
+                return;
+            }
+            domains.enumerate(domains.low,domains.high,[&](const Row &w) {
+                gluings(circles,w,std::accumulate(w.begin(),w.end(),0));
+            });
             return;
         }
         // Longer vertex-simple cycles already have enough positive weight.
@@ -291,6 +341,7 @@ struct Census {
             }
         }
         std::cout<<"CHARTS "<<seen.size()<<" rooted "<<rooted<<" complete "<<(!finished)<<std::endl;
+        if(list_spines) return;
         for(int n=first;n<=last;++n) {
             const auto &r=rows[n];
             std::cout<<"ROW "<<n<<" widths "<<r.widths<<" shifts "<<r.shifts
@@ -301,13 +352,14 @@ struct Census {
 
 int main(int argc,char **argv) {
     try {
-        if(argc<4 || argc>5) throw std::runtime_error("genus_three GENUS FIRST LAST [first|four-dual|five|five-girth]");
+        if(argc<4 || argc>5) throw std::runtime_error("genus_three GENUS FIRST LAST [first|four-dual|five|five-girth|six-girth|six-reference|six-spines]");
         int genus=std::stoi(argv[1]),first=std::stoi(argv[2]),last=std::stoi(argv[3]);
         std::string mode=argc==5 ? argv[4] : "";
         bool five=(mode=="five" || mode=="five-girth");
-        if((genus!=2 && genus!=3) || first<1 || first>last || last>80
-            || (mode!="" && mode!="first" && mode!="four-dual" && !five) || (five && genus!=3))
+        bool six=mode=="six-girth" || mode=="six-reference" || mode=="six-spines";
+        if((genus!=2 && genus!=3) || first<1 || first>last || last>(six ? 400 : 80)
+            || (mode!="" && mode!="first" && mode!="four-dual" && !five && !six) || ((five || six) && genus!=3))
             throw std::runtime_error("invalid arguments");
-        Census(genus,first,last,mode=="first",five ? 5 : 4,five || mode=="four-dual",mode=="five-girth").run();
+        Census(genus,first,last,six ? 6 : (five ? 5 : 4),mode).run();
     } catch(const std::exception &e) {std::cerr<<e.what()<<std::endl;return 1;}
 }

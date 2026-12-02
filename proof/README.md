@@ -53,6 +53,8 @@ The successive-minima module proves the square bound in all genera and at every 
 
 Lean independently evaluates the complete finite four-edge exclusion for the genus-four word. It reconstructs all 9,215 first moves and all 712,752 terminal diagrams, and finds that each fills by the Euler face count. For the 400-crossing genus-three twist, Lean constructs the seed, tests its distance-four recurrence, traces the twist, and matches the multiset of crossing counts of its 6,338 possible first moves to the ledger. The 58,357,014 terminal tests in that ledger run in C++. The geometric interpretation of the face counts and the efficient-geodesic theorem still enter through the paper. [Genus-four finite proof](FourHandleDistance.lean) · [Bounded normal curves](BoundedNormals.lean) · [Genus-three finite proof](ThreeHandleTurn.lean)
 
+For the genus-three distance-six lower bound, Lean starts from every signed word that survives the two short-cycle tests at 136 through 140 crossings. It checks all 184 words directly, drawing connected normal curves until a pair has a common disjoint curve. The coverage of all surface pairs by the 21,819 graphs and the enumeration of widths and gluings use the paper and the companion programs. [Lean path checks](ThreeHandleTurn.lean) · [Coverage and parity argument](../paper/minimum-across-genera.pdf#page=6) · [Signed words](../computations/minimum/genus-three-six-lower.txt)
+
 Run these commands in the directory containing `lakefile.lean` and `lean-toolchain`. The cache command downloads precompiled mathlib dependencies. The build checks the local proof sources.
 
 ~~~sh
